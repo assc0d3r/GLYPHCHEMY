@@ -417,3 +417,53 @@ Re-check any of them with:
 
 The command fails unless the log shows `applied: <name>`, so a clean exit here means the patch
 resolved and placed its edits on 18.8.1. Nothing below the APK level was checked.
+## The eight features still in progress, measured against 18.8.1
+
+`ProposeRetarget` run over the generated 18.6.3 table
+(`shared/generated/GboardVersionBindings.kt`) with the 18.8.1 APK:
+
+```
+targets:  252, unresolved 233
+bands:    probable 7 (>=0.85), review 51 (0.60-0.85), weak 11 (<0.60), no candidate 164
+```
+
+That is the input the eight ports need: most of their members are in the "no candidate" band, so
+each feature is a re-derivation rather than a rename. The per-feature tables already exist
+(`GboardOcrPatchTargets`, `GboardSplitKeyboardTargets`, `GboardEditingAccessPointsTargets`,
+`GboardLanguageModelTargets`, `GboardAccessPointContributionsTargets`, …); what is missing is their
+18.8 values, not the wiring.
+
+### Class names that survived into a different class
+
+The tool lists the descriptors that still exist but declare none of the members the bindings expect,
+which is what makes several bindings fail at once:
+
+```
+Lwim;  Lmmm;  Lmpb;  Lpbk;  Lfob;  Lfof;  Lfnz;  Lfnb;
+Lfnc;  Lfna;  Lju;   Lqpn;  Lcei;  Ljci;   Lgve;  Lgle;
+Lgoc;  Lpjp;
+```
+
+`Lpbk;` is the one to watch: it was the 18.6.3 IME service and carried 19 of the bindings, and in
+18.8.1 the name belongs to an unrelated class. Every lifecycle target written against it fails
+together.
+
+### Where each of the eight stops
+
+| Feature | First failure, with the tool's hint |
+| --- | --- |
+| AI Writing Tools | `Lgzz;->a(Lhai;)Lmcv;` - not in the table's projection, so the tool has no candidate for it. |
+| Advanced Voice Typing | `Lsmi;->a()Z` - "method exists as `(Ljava/lang/Object;)Lavvx;`", i.e. the name survived on the same class with a different prototype. |
+| Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
+| Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
+| Floating Web Search | `Lmob;->m(Context;Lnbt;Lnru;Lwim;Lwim;)Lmob;` - the access-point order factory is gone, along with `Lwim;`, `Lmmm;` and `Lmpb;`. |
+| Toolbar Editing Buttons | `Could not find class: Ljava/lang/Object;` - not a missing member. `GboardEditingAccessPointsTargets.validate` climbs superclasses until `InputMethodService`, and with `Lpbk;` no longer being the IME it climbs out of the dex and asks for `java/lang/Object`. The walk needs a terminal case before this patch can report its real target. |
+| iOS QWERTY layout | `GboardKeyboardDefCacheKeyFingerprint` does not match, so the cache-refresh dependency fails and both layout patches with it. This one is a fingerprint, not a table. |
+| iOS flick layout | Same fingerprint, same dependency. |
+
+### What this does not establish
+
+Nothing below the APK was checked, and none of the eight applies yet: each still fails with its own
+`ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
+at a time, filling its target table from the review band and above, and proving it with
+`./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
