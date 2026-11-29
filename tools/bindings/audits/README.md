@@ -467,3 +467,35 @@ Nothing below the APK was checked, and none of the eight applies yet: each still
 `ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
 at a time, filling its target table from the review band and above, and proving it with
 `./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
+### The iOS layout resource-id table
+
+`tools/map_resource_ids.py` is the mapper that `gboard-ios-layouts/ids/*.txt` names. It reads each
+build's `resources.arsc` and pivots through the 18.6.3 table, so no 18.5.4 APK is needed and the
+table can be regenerated for any build:
+
+```
+18.5.4 id --(table)--> 18.6.3 id --(arsc)--> key --(arsc)--> id in the target build
+```
+
+It is checked against the table already in the tree: generating for the 18.6.3 build reproduces all
+88 lines exactly, and `--check` re-verifies a checked-in table against a build. An incomplete run
+writes nothing, because the lookup accepts every line it is given.
+
+Two keys are used, because no single one survives a release:
+
+| Key | Works for | Why |
+| --- | --- | --- |
+| entry name | nothing across releases | 18.6.3 names entries `id_0x7f0b0412` (the name *is* the id) and 18.8.1 names them `0_resource_name_obfuscated`; only 464 of 10,652 ids keep a real name, and none of the 88 is among them. |
+| `res/...` path value | layout, xml, drawable, raw, … | a file-backed entry's value is its path, and 8,832 of 8,876 such paths are identical in both builds. |
+
+Against 18.8.1 the mapper resolves **21 of 88** lines this way. The remaining **67** are 40 `id`,
+24 `style` and 3 `attr` entries, and none of them can be keyed by name or value: an `id` carries no
+value at all, a `style` is a map whose bytes change between builds, and an `attr` likewise.
+
+So a complete 18.8.1 table needs a third pass that the tool does not have: match the layouts that
+*do* resolve by path, parse their binary XML, and align the ids and styles they reference. That is a
+reference-graph matcher, not a table lookup, and it is the next piece of work for these two patches.
+
+One further thing to decide before that table is worth generating: `GboardLayoutResourceIds.ref()`
+turns an id into `@type/name`, and on 18.8.1 those names are the obfuscation sentinel. Emitting a raw
+id instead (`@0x7f0e0abc`, which aapt2 accepts) would stop the patch depending on names at all.
