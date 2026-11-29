@@ -387,3 +387,33 @@ JAVA="/c/Users/…/tools/jdk-21.0.13+9/bin/java"
 
 Each prints `applied: <name>`; nothing was run on a device, so only resolution and smali placement
 are proven.
+## Twelve features still unported on 18.8.1
+
+Twelve features that do not apply on 18.8.1 are published with `name = null`, so the bundle does not
+offer them and selecting one cannot break a run. Each was run on its own with
+`./tools/apply-patch.sh` to record where its bindings stop. The binding below is the first one a
+patch reports; later bindings in the same patch may have moved too.
+
+| Feature | Failing binding, and what 18.8.1 offers instead |
+| --- | --- |
+| Add Gboard Signature Bypass | Wants exactly one `Lrzu;->a(Landroid/content/Context;Ljava/lang/String;)Z`. The dex has two of that shape, `Lakqp;->a` (static) and `Lancz;->a`, so the uniqueness check needs a discriminator before the target can be named. |
+| Clipboard Enhancements | `Lfnb;->call()Ljava/lang/Object;` - an anonymous `Callable`. 18.8.1 has 316 members with that exact shape, so the successor has to be found from a string or field reference rather than from the shape. |
+| Cursor trackpad mode | `Lqpn;->am(Ljava/lang/String;ZZ)Z`. Exactly one 18.8.1 method has that shape, `Lahws;->am`, but `Lqpn;` also backs the clipboard and cursor preference bindings in `GboardVersionBindings.kt`, so the rename has to be confirmed per binding instead of applied globally. |
+| Custom Symbols | `Lgva;->a(Landroid/view/inputmethod/EditorInfo;Z)Lwhe;`. No 18.8.1 method takes that shape and returns `Lwhe;`, so the owner and the key-data type both moved. |
+| Dictionaries & Predictions | `Lftj;->j(Ljava/util/Locale;Ljava/lang/String;)Lfui;` has no match, and neither does the `Lfui;` return type. |
+| Incognito Mode Toggle | `Lpbk;->onStartInput(Landroid/view/inputmethod/EditorInfo;Z)V`. The IME class is `Lafae;` in 18.8.1 and does carry `onStartInput`, `onStartInputView`, `onUpdateSelection(IIIIII)V` and `onWindowHidden()V`, so those three targets only need the new owner. Its other four - `Lesj;->I()Z`, `Lfok;->onPrimaryClipChanged()V`, `Luya;->aQ(Context;EditorInfo;Z)Z` and `Lsnd;->b(Leqh;ZZ)Lkql;` - have no match yet. |
+| Long-Press Editing Shortcuts | Applies on its own; `./tools/apply-patch.sh` prints `applied: Long-Press Editing Shortcuts`. It fails in a full run only while the eight ports that are still in progress are selected, so this is collateral damage rather than a broken binding. |
+| Simple Calculator | `Lpbk;->i:Lcom/google/android/libraries/inputmethod/inputview/InputView;`. The IME field `i` still exists but is typed `Laenz;`, and the patch refuses a host that does not inherit the frame layout type, so `Laenz;`'s superclass chain has to be confirmed before the type is swapped. |
+| Rounded Keyboard Panel | `Lrjv;->a:[F`. Many classes declare an `a:[F`, so the theme style-array holder has to be identified from its consumers first. |
+| Parakeet personal dictionary | Stops on a runtime check rather than a method target: `m()[B depends on the Lite recognizer`. |
+| Parakeet voice typing | Reaches the same check: `m()[B depends on the Lite recognizer`. |
+| Rambler contact names | `Expected one voice correction list import, found 0` - the import call it matches is not present in 18.8.1. |
+
+Re-check any of them with:
+
+```bash
+./tools/apply-patch.sh "<the 18.8.1 APK>" /tmp/out.apk "<name>"
+```
+
+The command fails unless the log shows `applied: <name>`, so a clean exit here means the patch
+resolved and placed its edits on 18.8.1. Nothing below the APK level was checked.
