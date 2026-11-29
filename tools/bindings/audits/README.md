@@ -458,8 +458,8 @@ together.
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
 | Floating Web Search | `Lmob;->m(Context;Lnbt;Lnru;Lwim;Lwim;)Lmob;` - the access-point order factory is gone, along with `Lwim;`, `Lmmm;` and `Lmpb;`. |
 | Toolbar Editing Buttons | `Could not find class: Ljava/lang/Object;` - not a missing member. `GboardEditingAccessPointsTargets.validate` climbs superclasses until `InputMethodService`, and with `Lpbk;` no longer being the IME it climbs out of the dex and asks for `java/lang/Object`. The walk needs a terminal case before this patch can report its real target. |
-| iOS QWERTY layout | `GboardKeyboardDefCacheKeyFingerprint` does not match, so the cache-refresh dependency fails and both layout patches with it. This one is a fingerprint, not a table. |
-| iOS flick layout | Same fingerprint, same dependency. |
+| iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
+| iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
 ### What this does not establish
 
@@ -564,3 +564,40 @@ The rebuild was checked in the output APK, not just in the log: `morpheNativeSpl
 `Lalyi;`, `morpheRequestZhTwMdd` in `Lakzk;`, `morpheZhTwFormatter` in `Lalhf;`, and `Lalzk;`'s
 constructor opens with the runtime seed and the `check-cast Ljava/util/Set;`. The suite is 69 of 76.
 Nothing was run on a device, so the flag overrides remain best-effort.
+
+### The keyboard-def cache key on 18.8.1
+
+`gboardKeyboardDefCacheRefreshPatch` appends a run-unique suffix to the key Gboard caches parsed
+keyboard definitions under, so an updated patched app re-parses them once. Its fingerprint filtered
+on the cache's key function call:
+
+    strings = "requestKeyboardDef(): getOrCreate from cache, info=%s"
+    filters = methodCall(name = "apply", returnType = "Ljava/lang/Object;")
+
+18.8.1 keeps the log line but inlines the key function: the key is built with a `StringBuilder` over
+the definition ids and then passed through a one-argument `(String)String` normaliser, and no `apply`
+call is left in the method, so the filter matched nothing. The fingerprint is now anchored on the
+log line alone, and the key register is derived from the instructions: after the log, the first
+`apply(Object)Object` (18.6.3) or `StringBuilder.toString()` followed by a `(String)String` call
+(18.8.1) leaves the key in a register, and the suffix goes in right after it.
+
+That removed the blocker it was meant to remove, and the failure moved to the next one: both layout
+patches now stop at `Gboard 18.8.1.1022711984-beta has no iOS layout resource-id table`.
+
+### Why the two layout patches still cannot apply
+
+`GboardLayoutResourceIds` resolves the bundled XML's placeholders through the 18.6.3 table. Of the
+71 ids that XML references, 18.8.1 admits almost none:
+
+| retargetable | count | which |
+| --- | --- | --- |
+| by `res/...` path value | 5 | the layouts and the xml file |
+| not at all | 66 | 41 `id`, 22 `style`, 3 `attr` |
+
+Names do not help (the whole build uses `0_resource_name_obfuscated`), ids carry no value at all,
+and `style`/`attr` are maps whose bytes change between builds. `ref()` then compounds it: it emits
+`@type/name` from `public.xml`, and on this build those names are the obfuscation sentinel.
+
+Filling the 66 by guessing is exactly what this repository forbids, so the patches stop at the table
+check. Porting them needs a real 18.8.1 table, which in turn needs the reference-graph pass described
+above (align the ids and styles the matched layouts reference), not another fingerprint.
