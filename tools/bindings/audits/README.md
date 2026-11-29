@@ -457,7 +457,7 @@ together.
 | Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
 | Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
-| Toolbar Editing Buttons | `Could not find class: Ljava/lang/Object;` - not a missing member. `GboardEditingAccessPointsTargets.validate` climbs superclasses until `InputMethodService`, and with `Lpbk;` no longer being the IME it climbs out of the dex and asks for `java/lang/Object`. The walk needs a terminal case before this patch can report its real target. |
+| Toolbar Editing Buttons | The masked error is fixed; it now reports its real first target, `Lmmm;->c()Lmmh;`, the descriptor factory. |
 | iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
 | iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
@@ -625,3 +625,11 @@ The descriptor half of the chain is located but **not** wired, because it is not
 where 18.6.3 had one) and three zero-argument factories on `Laadr;` return it where 18.6.3 had two,
 so `apDescriptorFactory` cannot be picked without more evidence. Split keyboard and Toolbar Editing
 need that half, plus their own tables.
+
+The Toolbar Editing lifecycle owner was `Lpbk;`, which on 18.8.1 is an unrelated class. Its
+superclass walk therefore climbed out of the dex and asked the patcher for
+`Ljava/lang/Object;`, which reported a missing class rather than the real fault. The owner is
+now `Lafae;` - the only `InputMethodService` subclass carrying both input callbacks, the same
+way field adaptation finds it - and the walk stops at `Object` so a wrong owner names itself.
+The patch now fails where it actually stands: `Lmmm;->c()Lmmh;`, the descriptor factory, which
+still needs the 18.8.1 builder/factory pair.

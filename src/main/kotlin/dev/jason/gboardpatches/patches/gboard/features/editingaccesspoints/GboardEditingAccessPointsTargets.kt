@@ -8,7 +8,13 @@ import dev.jason.gboardpatches.patches.gboard.shared.mutableClass
 
 /** Reviewed target shape. No editor policy belongs in this version adapter. */
 internal object GboardEditingAccessPointsTargets {
-    private const val OWNER = "Lpbk;"
+    // 18.6.3's IME was Lpbk;, which on 18.8.1 is an unrelated class: the service is Lafae;. It is the
+    // only InputMethodService subclass carrying both input callbacks, which is how the field
+    // adaptation patch finds it too.
+    private const val OWNER = "Lafae;"
+
+    private const val INPUT_METHOD_SERVICE = "Landroid/inputmethodservice/InputMethodService;"
+    private const val OBJECT = "Ljava/lang/Object;"
     val startView = lifecycle("onStartInputView", "Landroid/view/inputmethod/EditorInfo;", "Z")
     val resetMethods = listOf(
         startView,
@@ -34,12 +40,15 @@ internal object GboardEditingAccessPointsTargets {
     fun validate(context: BytecodePatchContext) {
         var owner: String? = OWNER
         val seen = mutableSetOf<String>()
-        while (owner != null && owner != "Landroid/inputmethodservice/InputMethodService;" &&
-            seen.add(owner)) {
+        // Stop at Object as well as at the service: an owner that is not the IME any more leaves the
+        // dex above Object, and asking the patcher for it reports "Could not find class:
+        // Ljava/lang/Object;" instead of what is actually wrong.
+        while (owner != null && owner != INPUT_METHOD_SERVICE && owner != OBJECT && seen.add(owner)) {
             owner = context.mutableClass(owner).superclass
         }
-        check(owner == "Landroid/inputmethodservice/InputMethodService;") {
-            "Editing buttons lifecycle owner must extend InputMethodService"
+        check(owner == INPUT_METHOD_SERVICE) {
+            "Editing buttons lifecycle owner $OWNER must extend InputMethodService, but its " +
+                "superclass chain ended at $owner"
         }
         (descriptorMethods + resetMethods.map { it to false }).forEach { (target, isStatic) ->
             val method = target.resolve(context)
