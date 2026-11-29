@@ -453,7 +453,7 @@ together.
 | Feature | First failure, with the tool's hint |
 | --- | --- |
 | AI Writing Tools | `Lgzz;->a(Lhai;)Lmcv;` - not in the table's projection, so the tool has no candidate for it. |
-| Advanced Voice Typing | `Lsmi;->a()Z` - "method exists as `(Ljava/lang/Object;)Lavvx;`", i.e. the name survived on the same class with a different prototype. |
+| Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
 | Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
 | Floating Web Search | `Lmob;->m(Context;Lnbt;Lnru;Lwim;Lwim;)Lmob;` - the access-point order factory is gone, along with `Lwim;`, `Lmmm;` and `Lmpb;`. |
@@ -463,7 +463,7 @@ together.
 
 ### What this does not establish
 
-Nothing below the APK was checked, and none of the eight applies yet: each still fails with its own
+Nothing below the APK was checked, and seven of the eight still fail with their own
 `ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
 at a time, filling its target table from the review band and above, and proving it with
 `./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
@@ -531,3 +531,36 @@ of failing closed, so an extra hit costs nothing.
 Checked with `Frosted Glass` in front (it merges the carrier) followed by At-mention suggestions,
 Per-app profiles, Field adaptation and the four Rambler patches: every one prints
 `INFO: Applied:`. The whole suite is unchanged at 68 of 76.
+
+### Advanced Voice Typing: the 18.8.1 chain
+
+`ProposeRetarget` cannot supply this table. It matches by name, and every class in the chain was
+renamed, so the best it can offer is the same name inside a class that is no longer the same class:
+for `Lsmi;->a()Z` it proposed `Lsmi;->a(Ljava/lang/Object;)Lavvx;` at 0.45, and 18.8.1's `Lsmi;`
+holds a `Locale` at `b` instead of a flag. Taking that candidate would have produced an injected
+call into an unrelated class.
+
+So each member was located by shape instead, with the 18.6.3 build as the control: a probe had to
+match exactly one class in the 18.6.3 APK (where the answer is known) and one in 18.8.1.
+
+| binding | 18.6.3 | 18.8.1 | shape that identified it |
+| --- | --- | --- | --- |
+| voiceNativeReadiness | `Lsmi;->a()Z` | `Lalyi;->a()Z` | the only `()Z` that reads a static holder, `get()`s it, unboxes `Boolean` and also consults a config gate |
+| voiceFlagHolderField | `Lsmi;->b:Lwbb;` | `Lalyi;->b:Latta;` | static field of that holder type on the same class |
+| voiceFlagGetter | `Lwbb;->get()Ljava/lang/Object;` | `Latta;->get()Ljava/lang/Object;` | the holder's single `get()` |
+| voiceEligibilityConstructor | `Lsmz;<init>(Context, .., Set)V` | `Lalzk;<init>(Context, .., Set)V` | 23 parameters, `Context` first and `Set` last |
+| voiceFormatterConstructor | `Lsgm;<init>(Locale, .., Executor)V` | `Lalhf;<init>(Locale, .., Executor)V` | `Locale` first, `Executor` last, `I` and `Z` at 3 and 4 |
+| voiceMddConstructor | `Lsdx;<init>(Context, Lsdy;, Lsdr;, Lacdy;)V` | `Lakzk;<init>(Context, Lakzm;, Lakyu;, Lbete;)V` | `(Context, ..)` constructor whose three class parameters are its own fields |
+| voiceMddManagerField | `Lsdx;->d:Lacdy;` | `Lakzk;->e:Lbete;` | that field, one letter later because the class gained a static field |
+| voiceMddRequest | `Labue;->bJ(Lacdy;, I, Labzl;, I)Lxkb;` | `Lbffa;->e(Lbete;, I, Lbeld;, I)Lavvx;` | the only static `(object, int, object, int)` returning an object |
+| voiceZhTwCallbackConstructor | `Lsdw;(Lsdx;, Locale, Labxm;)V` | `Lakzj;(Lakzk;, Locale, Lbeio;)V` | one of three `(downloader, Locale, x)` callbacks; this is the one carrying `MddDataProvider`'s request and log strings |
+| voiceConfigField | `Leqn;->c:Leqh;` | `Liee;->c:Lidr;` | the settings holder keeps the identical field layout |
+| voiceConfigSingleton | `Leqh;->a:Leqh;` | `Lidr;->a:Lidr;` | self-typed static |
+| voiceConfigGate | `Leqh;->H:Z` | `Lidr;->H:Z` | the same boolean; its name survived |
+
+`VOICE_CALLBACK_INTERFACE` moved with the chain, `Labzl;` -> `Lbeld;`.
+
+The rebuild was checked in the output APK, not just in the log: `morpheNativeSplitReady` is in
+`Lalyi;`, `morpheRequestZhTwMdd` in `Lakzk;`, `morpheZhTwFormatter` in `Lalhf;`, and `Lalzk;`'s
+constructor opens with the runtime seed and the `check-cast Ljava/util/Set;`. The suite is 69 of 76.
+Nothing was run on a device, so the flag overrides remain best-effort.
