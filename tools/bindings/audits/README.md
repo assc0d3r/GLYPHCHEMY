@@ -456,14 +456,14 @@ together.
 | Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
 | Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
-| Floating Web Search | `Lmob;->m(Context;Lnbt;Lnru;Lwim;Lwim;)Lmob;` - the access-point order factory is gone, along with `Lwim;`, `Lmmm;` and `Lmpb;`. |
+| Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
 | Toolbar Editing Buttons | `Could not find class: Ljava/lang/Object;` - not a missing member. `GboardEditingAccessPointsTargets.validate` climbs superclasses until `InputMethodService`, and with `Lpbk;` no longer being the IME it climbs out of the dex and asks for `java/lang/Object`. The walk needs a terminal case before this patch can report its real target. |
 | iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
 | iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
 ### What this does not establish
 
-Nothing below the APK was checked, and seven of the eight still fail with their own
+Nothing below the APK was checked, and six of the eight still fail with their own
 `ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
 at a time, filling its target table from the review band and above, and proving it with
 `./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
@@ -601,3 +601,27 @@ and `style`/`attr` are maps whose bytes change between builds. `ref()` then comp
 Filling the 66 by guessing is exactly what this repository forbids, so the patches stop at the table
 check. Porting them needs a real 18.8.1 table, which in turn needs the reference-graph pass described
 above (align the ids and styles the matched layouts reference), not another fingerprint.
+
+### The Access Point chain on 18.8.1
+
+Three features inject into the same subsystem, so it is ported once, in
+`shared/accesspoint/GboardAccessPointContributionsTargets.kt`. Each member was matched by shape with
+the 18.6.3 build as the control, and the control had to produce exactly one class:
+
+| member | 18.6.3 | 18.8.1 | shape |
+| --- | --- | --- | --- |
+| catalog | `Lwim;` | `Lauco;` | the only class with a **static** `(Collection)` copy returning itself, plus `serialVersionUID` and one field of the order type |
+| order type | `Lwhe;` | `Lauaz;` | the same class without that field |
+| order factory | `Lmob;->m(Context, nbt, nru, wim, wim)Lmob;` | `Laagb;->m(Context, aaiz, lackz, auco, auco)Laagb;` | the only `(Context, *, *, catalog, catalog)` method returning its own class |
+| controller | `Lmpq;(Context, Lmqw;)V` | `Laajh;(Context, Laalq;)V` | same field layout (context, `Laalq;`, order, `SoftKeyboardView`) and the same `g(descriptor, Z)V` registration |
+
+The catalog type was also hardcoded in the injected `check-cast`; it now comes from
+`CATALOG_TYPE`, so the next release only touches the targets file. Floating Web Search applies with
+that change alone (it was failing in the shared dependency, not in its own code), and the suite is
+70 of 76.
+
+The descriptor half of the chain is located but **not** wired, because it is not yet unambiguous on
+18.8.1: the builder is `Laadm;` (setters `q(String)`, `v(Runnable)`, but no `d:String` label field
+where 18.6.3 had one) and three zero-argument factories on `Laadr;` return it where 18.6.3 had two,
+so `apDescriptorFactory` cannot be picked without more evidence. Split keyboard and Toolbar Editing
+need that half, plus their own tables.
