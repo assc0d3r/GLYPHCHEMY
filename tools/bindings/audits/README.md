@@ -455,9 +455,9 @@ together.
 | AI Writing Tools | Ported: gate `Lohu;->a(Loig;)Logs;`, route intent `Loig;->f()Lbatv;`, `Lbatv;->c` = INTENT_AUTO_FIX, `Logs;->e` = COMMAND_AMBIGUITY_TYPE_UNAMBIGUOUS. |
 | Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
 | Enable OCR / Scan Text | Ported and applying. It reached the access point lifecycle through Toolbar Editing, so it failed only as that dependency. |
-| Enable split keyboard | `Lsze;` is on 18.8.1 an unrelated `Runnable` (emoji specializer), so the name/state pair must be found by body shape. `splitOrder` returned `Lwhe;`, a `List`, which is `Lauaz;` now, but twelve zero-argument methods return `Lauaz;` and nothing yet picks one. |
+| Enable split keyboard | **Ported and applying.** `Lsze;`/`Lmpb;`/`Lpks;`/`Lpmm;` are `Laadv;`/`Laaia;`/`Lafri;`/`Lafvk;`; see the derivation below. |
 | Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
-| Toolbar Editing Buttons | Ported and applying. Descriptor pair `Laadr;`/`Laadm;`, factory `Laadr;->m()Laadm;` (the keyboard path), concrete builder `Laaej;`. |
+| Toolbar Editing Buttons | **Ported and applying.** Descriptor pair `Laadr;`/`Laadm;`, factory `Laadr;->m()Laadm;` (the keyboard path), concrete builder `Laaej;` with the label stored in `Laaej;->q:Ljava/lang/String;`. The factory choice is now traced rather than inferred; see below. |
 | iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
 | iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
@@ -487,6 +487,74 @@ So the 21 copied `mlkit-google-ocr-models` files and both `libmlkit_google_ocr_p
 are inert: nothing loads them, and scan text still needs the Play Services module the patch claims
 to strip. That gap predates the 18.8.1 port.
 
+### The split keyboard port, and the descriptor factory the keyboard path takes
+
+Both patches print their own line: `INFO: Applied: Enable split keyboard` and
+`INFO: Applied: Toolbar Editing Buttons`, and the full 18.8.1 run leaves `failedPatches` empty.
+
+The descriptor factory was resolved by following the registration entry instead of counting
+callers. `Laajh;->g(Laadr;Z)V` is what the controller does with a finished descriptor: it stores it
+in its own map under `Laadr;->A()Ljava/lang/String;`, adds that name to the `Laaia;->e` set, calls
+`Laagb;->e(Ljava/lang/String;)V` to insert it into the order, and marks the descriptor with
+`Laadr;->B(Z)V`. Its only caller is `Laajx;->b()V`, which hands it a descriptor read back out of
+that same map through `Laajc;->a:Laadr;`, so the entry re-registers something that already exists
+and cannot be the construction site.
+
+Construction happens one level up. `Lkej;` is the text-editing action factory (it implements
+`Laaev;` and builds its descriptors in `f()` and `g(Ljava/lang/String;Z)`), and both start with
+`Laadr;->m()Laadm;`, set the label with `Laadm;->q(Ljava/lang/String;)V`, attach the action with
+`Laadm;->v(Ljava/lang/Runnable;)V` and finish with `Laadm;->b()Laadr;`. The other keyboard-side
+builders read the same way (`Labfe;->k/l`, `Lafqq;->d/e/f`, `Laihz;->g`, `Llhq;->t`, `Lkvv;->G`,
+`Lpsq;->b`, `Lstz;->t`, …), so `m()` is the factory the keyboard path takes. Of the instance
+factories, `n()` copies an existing descriptor into a fresh builder - its only callers are the
+update paths `Lppx;->e/i`, `Lnbq;->a` and `Lvuk;->a` - and it calls the abstract `l()`, whose only
+caller is `n()`.
+
+`m()` is also the only static factory of the three, which is why its target carries
+`isStatic = true` and `q`/`v`/`b`/`a` carry `false`.
+
+The label is no longer a field on the concrete builder class either: `Laadm;->q(String)` is
+abstract and `Laaej;->q(String)` is its only implementation, null-checking the argument and storing
+it in `Laaej;->q:Ljava/lang/String;`. That field is validated too, together with the `iput-object`
+that writes it, so a build that moves the label leaves the patch failing instead of silently
+targeting a dead slot.
+
+| binding | 18.6.3 | 18.8.1 | shape that identified it |
+| --- | --- | --- | --- |
+| splitEligibility | `Lpks;->av()Z` (37) | `Lafri;->aJ()Z` (30) | private final `()Z` whose two gates and guard order are identical: `iget-boolean G`, device gate, `iget-object w:Lcka; const/4 4` on the mode map, `Rect.width()` plus `iget-boolean q` for the width gate |
+| splitDeviceEligibility | `Lpmm;->w()Z` (23) | `Lafvk;->w()Z` (23) | the helper class moved as a block: every method letter and size survives, `q(Context,IZ)Z` included |
+| splitWidthEligibility | `Lpmm;->q(Context,IZ)Z` (22) | `Lafvk;->q(Context,IZ)Z` (22) | same 22 instructions, static, same signature |
+| splitModeAttach | `Lpks;->F(Lpjq;Loyq;Lpdr;Z)V` (125) | `Lafri;->T(Lafoo;Laeuj;Lafdi;Z)V` (132) | the first 23 instructions line up one for one, down to the `i/j/k/l` snapshot on the mode-holder field |
+| splitModeEnvironmentReload | `Lpks;->R()V` (18) | `Lafri;->ai()V` (17) | `iget-object i:Lnru; sget-object Lnru;->i`, `f:Lpjp;` interface call, `H()` twice around `Q()` |
+| splitAction | `Lpks;->X()V` (7) | `Lafri;->aa()V` (7) | `iput-object m:Lpao;` null store, then `ah(1,0,4)` - mode 4 is still the split constant; `Lafri;->X()` is the same body with mode 3, one-handed |
+| accessPointName | `Lsze;->d:Ljava/lang/Object;` | `Laadv;->c:Ljava/lang/String;` | the name field of the access point slot, now typed `String`; `Laadv;` has the identical four fields and `a(Z)V`/`b(I)V` bodies |
+| accessPointState | `Lsze;->e(I)V` | `Laadv;->b(I)V` | monitor-guarded state setter, same body |
+| accessPointOrder | `Lmpb;->c()Lwhe;` | `Laaia;->c()Lauaz;` | `Lmpb;` moved as a block to `Laaia;` (same nine fields in the same order) and its order accessor returns the new list type |
+
+`ORDER_RETURN_TYPE` moved with it, from `Lwhe;` to `Lauaz;`, so the `check-cast` the access point
+patch appends still names the returning type.
+
+### The split runtime is inert on 18.8.1, and already was on 18.6.3
+
+Three of the six entry points in `GboardSplitKeyboardRuntime` are pure Java -
+`applyDeviceEligibility`, `applyWidthEligibility` and `applyAccessPointState` only read preferences
+and the injected name string - and they work on any build. The other three resolve their
+collaborators reflectively, and those names were stale before the port:
+
+| entry point | looks for | 18.6.3 actually declares | 18.8.1 actually declares |
+| --- | --- | --- | --- |
+| `includeAccessPointInOrder` | `Lwns;` as the immutable list, `o(Collection)` | `Lwns;` is an `AbstractMap` | `Lwns;` is an unrelated `Lbecf;` subclass |
+| `afterModeEnvironmentChanged` | `au()`, `G()` | `au(Z)Z`, `G(Lpdr;)V` | `aJ()Z`, `ad()I` |
+| `interceptSplitAction` | `ag(IZZ)`, `O()` | `ag()Z`, `O(Loak;)V` | `aG(IZZ)Z`, `A()V` |
+
+Every one of those lookups throws `NoSuchMethodException` and is swallowed, so on both builds the
+preference still forces the access point state and both eligibility gates, while the order append
+and the automatic mode switch/restore never run. The native order builder already lists `split`
+among its candidates (`Laagw;->u` emits `…;split;floating_keyboard;…`), so the state forcing is what
+makes the entry usable; the runtime append is a safeguard that does nothing.
+
+Fixing that needs the extension dex rebuilt, and its gradle path is blocked, so this port leaves
+the runtime untouched and says so rather than claiming the automatic switch works.
 ### What this does not establish
 
 Nothing below the APK was checked, and four of the eight still fail with their own

@@ -1437,83 +1437,83 @@ internal object GboardVersionBindings {
     val `softKeyViewType` = GboardTypeTarget("Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;")
 
     val `splitAccessPointName` = GboardFieldTarget(
-        classType = "Lsze;",
-        name = "d",
-        type = "Ljava/lang/Object;",
+        classType = "Laadv;",
+        name = "c",
+        type = "Ljava/lang/String;",
     )
 
     val `splitDeviceEligibility` = GboardMethodTarget(
-        classType = "Lpmm;",
+        classType = "Lafvk;",
         name = "w",
         parameterTypes = emptyList(),
         returnType = "Z",
     )
 
     val `splitEligibility` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "av",
+        classType = "Lafri;",
+        name = "aJ",
         parameterTypes = emptyList(),
         returnType = "Z",
     )
 
     val `splitModeAttach` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "F",
-        parameterTypes = listOf("Lpjq;", "Loyq;", "Lpdr;", "Z"),
+        classType = "Lafri;",
+        name = "T",
+        parameterTypes = listOf("Lafoo;", "Laeuj;", "Lafdi;", "Z"),
         returnType = "V",
     )
 
     val `splitModeCurrent` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "H",
+        classType = "Lafri;",
+        name = "ad",
         parameterTypes = emptyList(),
         returnType = "I",
     )
 
     val `splitModeManual` = GboardMethodTarget(
-        classType = "Lpks;",
+        classType = "Lafri;",
         name = "X",
         parameterTypes = emptyList(),
         returnType = "V",
     )
 
     val `splitModeReload` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "R",
+        classType = "Lafri;",
+        name = "ai",
         parameterTypes = emptyList(),
         returnType = "V",
     )
 
     val `splitModeRestore` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "P",
+        classType = "Lafri;",
+        name = "A",
         parameterTypes = emptyList(),
         returnType = "V",
     )
 
     val `splitModeTransition` = GboardMethodTarget(
-        classType = "Lpks;",
-        name = "ah",
+        classType = "Lafri;",
+        name = "aG",
         parameterTypes = listOf("I", "Z", "Z"),
         returnType = "Z",
     )
 
     val `splitOrder` = GboardMethodTarget(
-        classType = "Lmpb;",
+        classType = "Laaia;",
         name = "c",
         parameterTypes = emptyList(),
-        returnType = "Lwhe;",
+        returnType = "Lauaz;",
     )
 
     val `splitState` = GboardMethodTarget(
-        classType = "Lsze;",
-        name = "e",
+        classType = "Laadv;",
+        name = "b",
         parameterTypes = listOf("I"),
         returnType = "V",
     )
 
     val `splitWidthEligibility` = GboardMethodTarget(
-        classType = "Lpmm;",
+        classType = "Lafvk;",
         name = "q",
         parameterTypes = listOf("Landroid/content/Context;", "I", "Z"),
         returnType = "Z",
