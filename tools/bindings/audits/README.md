@@ -454,10 +454,10 @@ together.
 | --- | --- |
 | AI Writing Tools | Ported: gate `Lohu;->a(Loig;)Logs;`, route intent `Loig;->f()Lbatv;`, `Lbatv;->c` = INTENT_AUTO_FIX, `Logs;->e` = COMMAND_AMBIGUITY_TYPE_UNAMBIGUOUS. |
 | Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
-| Enable OCR / Scan Text | **Ported.** Every target moved to a different class, so the table was re-derived by shape: provider `Laaby;`→`Lbaks;` (interface `Laabb;`→`Lbaje;`), thin recogniser `Laabn;`→`Lbajx;` (init is now `b()V`, release `c()V`), request holder `Laabt;`→`Lbakk;`, request builder `Lzer;->a`→`Lbaki;->a`, module request `Lkzf;`→`Lxli;`, `Task` `Llxk;`→`Lzdv;`, DI provider `Ljid;`→`Ltxa;`. `applied:` on 18.8.1. The runtime half is still unwired - see below. |
-| Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
+| Enable OCR / Scan Text | Ported and applying. It reached the access point lifecycle through Toolbar Editing, so it failed only as that dependency. |
+| Enable split keyboard | `Lsze;` is on 18.8.1 an unrelated `Runnable` (emoji specializer), so the name/state pair must be found by body shape. `splitOrder` returned `Lwhe;`, a `List`, which is `Lauaz;` now, but twelve zero-argument methods return `Lauaz;` and nothing yet picks one. |
 | Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
-| Toolbar Editing Buttons | The masked error is fixed; it now reports its real first target, `Lmmm;->c()Lmmh;`, the descriptor factory. |
+| Toolbar Editing Buttons | Ported and applying. Descriptor pair `Laadr;`/`Laadm;`, factory `Laadr;->m()Laadm;` (the keyboard path), concrete builder `Laaej;`. |
 | iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
 | iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
@@ -668,3 +668,18 @@ gates that return the ambiguity enum: 18.6.3 `Lgzz;->a/b(Lhai;)` with 6 and 7 re
 18.8.1 `Lohu;->a/b(Loig;)Logs;` with the same 6 and 7 and the same three helper calls. The
 one difference is that the route stopped exposing the intent as a field, so the injection
 reads it through `Loig;->f()Lbatv;` where the old shim used `iget-object Lhai;->a`.
+
+The access point descriptor pair resolved to `Laadr;` (built descriptor, holding the View)
+and `Laadm;` (builder). 18.6.3 had `Lmmm;->c()Lmmh;` as the static factory with three
+registers; `Laadr;->m()Laadm;` is the only static factory left and also has three, and its
+callers are the construction sites (`Laakd;->d`, `Laakk;-><init>`, `Laawt;->b`, `Labcz;->a`),
+each of which calls `Laadm;->q(String)` next to set the label - so `m` is the keyboard path's
+factory. Of the two instance factories `n` has four registers where 18.6.3's second (`d`) had
+four, so `n` is `d`; `l` with no registers is new.
+
+`Laadm;` is abstract (flags 0x401) and `Laaej;` is its only subclass, holding the label setter
+`q(String)` and the build `a()Laadr;` that 18.6.3 kept on one concrete builder. `v(Runnable)`
+kept its body in the base. Nothing injects into the six `(I)V` setters, so the 18.6.3 `i(I)`
+member is not guessed at and is no longer validated.
+
+Register call: `Lmpq;->g(Lmmm;Z)V` is `Laajh;->g(Laadr;Z)V`, called from `Laajx;->b()`.

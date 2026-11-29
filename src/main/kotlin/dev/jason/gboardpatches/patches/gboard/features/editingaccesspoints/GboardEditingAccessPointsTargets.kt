@@ -27,14 +27,35 @@ internal object GboardEditingAccessPointsTargets {
     private fun lifecycle(name: String, vararg parameters: String) =
         GboardMethodTarget(OWNER, name, parameters.toList(), "V")
 
+    /*
+     * The access point descriptor pair, matched by shape against the 18.6.3 build.
+     *
+     * 18.6.3 had Lmmm; (the built descriptor, holding the View the point belongs to) and Lmmh;
+     * (its builder). On 18.8.1 that pair is Laadr; and Laadm;.
+     *
+     * Lmmm;->c()Lmmh; was the static factory with three registers, and Laadr;->m()Laadm; is the
+     * only static factory left, with the same three. Its callers are the access point
+     * construction sites - Laakd;->d, Laakk;-><init>, Laawt;->b, Labcz;->a - and every one of
+     * them calls Laadm;->q(Ljava/lang/String;)V next to set the label, so m() is the factory the
+     * keyboard path takes. Of the two instance factories, n() has four registers where 18.6.3's
+     * second factory d() had four, so n() is d(); l() with no registers is new in 18.8.1.
+     *
+     * The builder also stopped being one concrete class: Laadm; is abstract (flags 0x401) and
+     * Laaej; is its only subclass, holding the two members 18.6.3 had inline - the label setter
+     * q(String) and the build a()Laadr;. v(Runnable), the only Runnable setter, kept its body in
+     * the base. The 18.6.3 i(I) setter is deliberately absent: the 18.8.1 builder has six (I)V
+     * setters and nothing injects into any of them, so picking one would be a guess.
+     */
+    private const val DESCRIPTOR = "Laadr;"
+    private const val BUILDER = "Laadm;"
+    private const val BUILDER_IMPL = "Laaej;"
+
     private val descriptorMethods = listOf(
-        GboardMethodTarget("Lmmm;", "c", emptyList(), "Lmmh;") to true,
-        GboardMethodTarget("Lmmh;", "l", listOf("Ljava/lang/String;"), "V") to false,
-        GboardMethodTarget("Lmmh;", "i", listOf("I"), "V") to false,
-        GboardMethodTarget("Lmmh;", "q", listOf("Ljava/lang/Runnable;"), "V") to false,
-        GboardMethodTarget("Lmmh;", "a", emptyList(), "Lmmm;") to false,
-        GboardMethodTarget("Lmpq;", "g", listOf("Lmmm;", "Z"), "V") to false,
-        GboardMethodTarget("Lwim;", "n", listOf("Ljava/util/Collection;"), "Lwim;") to true,
+        GboardMethodTarget(DESCRIPTOR, "m", emptyList(), BUILDER) to true,
+        GboardMethodTarget(BUILDER_IMPL, "q", listOf("Ljava/lang/String;"), "V") to false,
+        GboardMethodTarget(BUILDER, "v", listOf("Ljava/lang/Runnable;"), "V") to false,
+        GboardMethodTarget(BUILDER_IMPL, "a", emptyList(), DESCRIPTOR) to false,
+        GboardMethodTarget("Laajh;", "g", listOf(DESCRIPTOR, "Z"), "V") to false,
     )
 
     fun validate(context: BytecodePatchContext) {
@@ -50,6 +71,9 @@ internal object GboardEditingAccessPointsTargets {
             "Editing buttons lifecycle owner $OWNER must extend InputMethodService, but its " +
                 "superclass chain ended at $owner"
         }
+        check(context.mutableClass(BUILDER_IMPL).superclass == BUILDER) {
+            "$BUILDER_IMPL must stay the concrete builder for $BUILDER"
+        }
         (descriptorMethods + resetMethods.map { it to false }).forEach { (target, isStatic) ->
             val method = target.resolve(context)
             check(AccessFlags.STATIC.isSet(method.accessFlags) == isStatic) {
@@ -57,8 +81,10 @@ internal object GboardEditingAccessPointsTargets {
             }
             check(method.implementation != null) { "Missing body: ${target.reference}" }
         }
-        listOf("d").forEach { name ->
-            val field = GboardFieldTarget("Lmmh;", name, "Ljava/lang/String;").resolve(context)
+        // The builder no longer keeps the label in a String field: it keeps two value buckets. The
+        // label is therefore validated through its setter above, and the buckets only for shape.
+        listOf("a", "b").forEach { name ->
+            val field = GboardFieldTarget("Laadm;", name, "Laubf;").resolve(context)
             check(!AccessFlags.STATIC.isSet(field.accessFlags)) { "Unexpected builder field: $name" }
         }
     }
