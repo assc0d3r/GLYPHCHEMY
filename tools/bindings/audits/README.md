@@ -452,7 +452,7 @@ together.
 
 | Feature | First failure, with the tool's hint |
 | --- | --- |
-| AI Writing Tools | `Lgzz;->a(Lhai;)Lmcv;` - not in the table's projection, so the tool has no candidate for it. |
+| AI Writing Tools | Ported: gate `Lohu;->a(Loig;)Logs;`, route intent `Loig;->f()Lbatv;`, `Lbatv;->c` = INTENT_AUTO_FIX, `Logs;->e` = COMMAND_AMBIGUITY_TYPE_UNAMBIGUOUS. |
 | Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
 | Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
@@ -633,3 +633,12 @@ now `Lafae;` - the only `InputMethodService` subclass carrying both input callba
 way field adaptation finds it - and the walk stops at `Object` so a wrong owner names itself.
 The patch now fails where it actually stands: `Lmmm;->c()Lmmh;`, the descriptor factory, which
 still needs the 18.8.1 builder/factory pair.
+
+AI Writing Tools was found by shape with the 18.6.3 build as control. The enum constants
+survive obfuscation as strings, so INTENT_AUTO_FIX and
+COMMAND_AMBIGUITY_TYPE_UNAMBIGUOUS name the enums (`Lbatv;`, `Logs;`) and the fields the
+clinit stores them in (`c`, `e`). The manager is then the class holding two same-shape
+gates that return the ambiguity enum: 18.6.3 `Lgzz;->a/b(Lhai;)` with 6 and 7 registers,
+18.8.1 `Lohu;->a/b(Loig;)Logs;` with the same 6 and 7 and the same three helper calls. The
+one difference is that the route stopped exposing the intent as a field, so the injection
+reads it through `Loig;->f()Lbatv;` where the old shim used `iget-object Lhai;->a`.
