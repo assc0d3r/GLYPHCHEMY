@@ -329,10 +329,6 @@ Open this page on your Android phone and smash this button:
 
 | Shield Feature | What It Does | Vibe |
 | :--- | :--- | :---: |
-| **Block Trackers** | Disables Clearcut analytics, metrics, telemetry & crash reporters | `🔥 Active` |
-| **Stop Remote Updates**| Freezes Google from pushing silent server-side overrides | `🔥 Active` |
-| **Signature Bypass** | Allows full theme engine access on re-signed builds | `🔥 Active` |
-| **Offline Only** | Airgaps Gboard entirely; cuts all network permissions | `⚠️ Opt-In` |
 | **Disable Play Services**| Strips Google Play Services / microG dependency entirely | `⚠️ Opt-In` |
 | **Key Mapper Bridge** | Reconnects Shizuku system automation when halted | `⚠️ Opt-In` |
 
