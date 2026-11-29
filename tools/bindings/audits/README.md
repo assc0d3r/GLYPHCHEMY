@@ -499,3 +499,35 @@ reference-graph matcher, not a table lookup, and it is the next piece of work fo
 One further thing to decide before that table is worth generating: `GboardLayoutResourceIds.ref()`
 turns an id into `@type/name`, and on 18.8.1 those names are the obfuscation sentinel. Emitting a raw
 id instead (`@0x7f0e0abc`, which aapt2 accepts) would stop the patch depending on names at all.
+### Whole-dex shape scans versus our own extension code
+
+Per-app profiles broke when it ran next to a patch that pulls the extension carrier: its incognito
+scan walks every class and fails closed on a second match, and the merged helpers
+`AtMentionSafety.isSensitiveOrIncognitoField` and `GboardManualIncognitoPolicy.stockRequested` both
+test `imeOptions` for the flag. The scan was right to refuse; the candidates were ours.
+
+That is not one patch's problem. Every resolution that walks the whole dex, keys on a shape or a
+string instead of a known class, and refuses when it finds more than one has the same failure mode:
+it can only fail, never pass, once an extension is merged in. All of them were re-read. Those whose
+predicate our own code can satisfy now skip `Ldev/jason/gboardpatches/`,
+`Ldev/custom/gboardpatches/` and `Ldev/srwi/gintype/` (`dev/jason/…/shared/PatchOwnedTypes.kt`, and
+the per-app helper in `dev/custom`):
+
+| Patch | Scan | Fail-closed |
+| --- | --- | --- |
+| Per-app profiles | any `(EditorInfo)Z` / `()Z` method testing `imeOptions` against the incognito flag | yes (already fixed) |
+| At-mention suggestions | any class holding an `InputView` field under an InputMethodService; any class with a `textCandidatesUpdated(Z)V`-shaped method | two uniqueness checks |
+| Field adaptation | any class extending `InputMethodService` with both input callbacks | `check` |
+| Advanced Voice Typing | classes containing a Gboard log literal, then the method holding it | `singleOrNull` |
+| Rambler voice typing | classes containing the agentic-extension class literal | `singleOrNull` |
+| Rambler personal dictionary | dex-wide search for the loader calling the list helper and reading `MUSE_STATS` | `singleOrNull` |
+| Rambler stop after silence | classes containing the recognizer-callback literal, then `onTranscriptionUpdate` | `singleOrNull` |
+
+Left alone, because a shape inside a method they have already identified cannot be ours: Web
+Clipboard, Symbol Footer, Settings Homepage, AMOLED dark, rounded keyboard, split keyboard, access
+points. Also left alone: the carrier's own certificate scan, which loops over every match instead
+of failing closed, so an extra hit costs nothing.
+
+Checked with `Frosted Glass` in front (it merges the carrier) followed by At-mention suggestions,
+Per-app profiles, Field adaptation and the four Rambler patches: every one prints
+`INFO: Applied:`. The whole suite is unchanged at 68 of 76.
