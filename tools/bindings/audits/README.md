@@ -454,16 +454,42 @@ together.
 | --- | --- |
 | AI Writing Tools | Ported: gate `Lohu;->a(Loig;)Logs;`, route intent `Loig;->f()Lbatv;`, `Lbatv;->c` = INTENT_AUTO_FIX, `Logs;->e` = COMMAND_AMBIGUITY_TYPE_UNAMBIGUOUS. |
 | Advanced Voice Typing | **Ported.** `Lsmi;->a()Z` was not a prototype change: 18.8.1's `Lsmi;` is a different class, and the chain moved to `Lalyi;` / `Lalzk;` / `Lalhf;` / `Lakzk;` / `Lbffa;` / `Lakzj;` / `Liee;` + `Lidr;`. See the derivation below. |
-| Enable OCR / Scan Text | `Laaby;->b()Ljava/lang/String;` - no method of that name left in the class; the only same-class candidates are arity matches at 0.57, which are not evidence. |
+| Enable OCR / Scan Text | **Ported.** Every target moved to a different class, so the table was re-derived by shape: provider `Laaby;`→`Lbaks;` (interface `Laabb;`→`Lbaje;`), thin recogniser `Laabn;`→`Lbajx;` (init is now `b()V`, release `c()V`), request holder `Laabt;`→`Lbakk;`, request builder `Lzer;->a`→`Lbaki;->a`, module request `Lkzf;`→`Lxli;`, `Task` `Llxk;`→`Lzdv;`, DI provider `Ljid;`→`Ltxa;`. `applied:` on 18.8.1. The runtime half is still unwired - see below. |
 | Enable split keyboard | `Lsze;->d:Ljava/lang/Object;` - no such field; the other seven `split*` bindings (`splitEligibility`, `splitModeAttach`, `splitModeCurrent`, `splitModeManual`, `splitModeReload`, `splitModeRestore`, `splitState`) are all "no method of that name in the class", so the whole `Lpks;` mode chain moved. |
 | Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
 | Toolbar Editing Buttons | The masked error is fixed; it now reports its real first target, `Lmmm;->c()Lmmh;`, the descriptor factory. |
 | iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
 | iOS flick layout | Same table, same dependency: it now reaches the table check. |
 
+### The OCR runtime is still 18.6.3-only
+
+`Enable OCR / Scan Text` now applies on 18.8.1, but only its bytecode and resource halves. The
+runtime the injections call, `dev.jason.gboardpatches.extension.ocr.GboardOcrRuntime`, resolves its
+collaborators by hardcoded obfuscated names and those names were already one release stale before
+the port: on 18.6.3 the AIDL stubs it calls `aaic`/`aaib` are `Laabe;`/`Laabd;`, and on 18.8.1
+`Laaic;`, `Laaib;`, `Laaih;`, `Lemv;`, `Llpv;`, `Llpu;`, `Llpi;`, `Llfy;` and `Lzlw;` all name
+unrelated classes. The verified 18.8.1 equivalents are `Lbajh;`/`Lbajg;` (stubs), `Lhrf;` (parcel
+helpers), `Lyak;` (`IObjectWrapper`), `Lyaz;`/`Lyay;` (module loader and version policy), `Lbajq;`
+(payload), `Lxli;` (module request), `Lazjo;` (ML Kit context) and `Lbajx;` with the release method
+renamed `b()`→`c()`. Until those are rewritten, the config overrides still land but the bundled
+recogniser path cannot run.
+
+`GboardOcrBundledBridge`, the class the bundled-recogniser injection calls, does not exist in the
+extension dex at all. `unresolved` on the patched APK reports it:
+
+```
+UNRESOLVED class Ldev/jason/gboardpatches/extension/ocr/GboardOcrBundledBridge;
+  for Ldev/jason/gboardpatches/extension/ocr/GboardOcrBundledBridge;->createOptional()Ljava/lang/Object;
+  <- Ltxa;->a()Lj$/util/Optional;
+```
+
+So the 21 copied `mlkit-google-ocr-models` files and both `libmlkit_google_ocr_pipeline.so` copies
+are inert: nothing loads them, and scan text still needs the Play Services module the patch claims
+to strip. That gap predates the 18.8.1 port.
+
 ### What this does not establish
 
-Nothing below the APK was checked, and six of the eight still fail with their own
+Nothing below the APK was checked, and four of the eight still fail with their own
 `ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
 at a time, filling its target table from the review band and above, and proving it with
 `./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
