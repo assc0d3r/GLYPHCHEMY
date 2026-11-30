@@ -894,3 +894,28 @@ Replacing instructions rather than the method body keeps every Gboard decision a
 and visibility. Known deviation: the runtime ignores the shader's `globalAlpha` uniform, so the
 bar's fade-in and fade-out are approximated rather than reproduced. Unproven: no device run, so the
 painted result on screen is unverified.
+
+## Clear Unpinned Clipboard Button (18.8.1)
+
+Derived from `vortexnode/GboardSamsung`'s clipboard header runtime (same `dev.jason.gboardpatches`
+namespace); this tree did not have it. The upstream integration rode the clipboard grid patch,
+which is 18.5.3-only here, so the 18.8.1 entry is new work.
+
+- 18.8.1 binding: `Lcom/google/android/apps/inputmethod/libs/clipboard/ClipboardKeyboard;` still
+  owns `j : Landroid/support/v7/widget/RecyclerView;` (verified with a field dump of the stock dex).
+- Hooks: `at()V` (refresh) and `l(Lcom/google/android/libraries/inputmethod/metadata/KeyboardViewDef;)V`
+  (view build). Both receive `p0`, so the wide form is required:
+  `INVOKE_STATIC_RANGE Ldev/jason/gboardpatches/extension/clipboard/GboardClipboardClearAllEntry;->syncFromKeyboard`.
+- CLI proof: `INFO: Applied: Clear Unpinned Clipboard Button` (exclusive run, 18.8.1 stock APK).
+- Dex read-back of `build/clear-test.apk` (`classes5.dex`):
+  - `at()V` index 157: `INVOKE_STATIC_RANGE ...ClearAllEntry;->syncFromKeyboard`
+  - `l(KeyboardViewDef)V` index 6: same call
+  - `GboardClipboardClearAllEntry` and `GboardClipboardClearAllButton` present in `classes5.dex`.
+
+Deviations, stated plainly:
+- Upstream gates the button behind `pref_clipboard_clear_all_button` defaulting to `false`; here the
+  default is `true` and no settings-UI row was ported (the clipboard settings sections upstream carry
+  no such toggle either).
+- Deletion is strictly `item_type = 0`; pinned rows (`item_type = 1`) are untouched by construction.
+- No device run: the button's placement in the header and the delete tap path are unverified on-screen;
+  the runtime swallows failures, so a mis-timed sync degrades to no button rather than a crash.
