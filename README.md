@@ -404,7 +404,7 @@ Ported from [abotmaker's Gboard Rambler Enhancements](https://github.com/abotmak
 </details>
 
 > **Heads-up on the launcher icon:** the upstream project does not ship its Rambler Bangla icon assets, so we skip that override and keep Gboard's stock icon rather than point the manifest at a missing `@mipmap`.
-> **Opt-in on purpose.** These switches apply as their own pass: pick them without the rest of the stash. Applied together with the repo's default set, Rambler's shared extension fails closed on an `InputBundle` rewrite, so the suite would be half-applied — and a plain default apply is left exactly as it was (67 patches, 0 failures).
+> **Opt-in on purpose.** Shipping them on by default changed what a plain run selects — and that run failed closed while resolving an `InputBundle` member in Rambler's shared extension. With the suite left off by default, a stock run is unchanged (67 patches, 0 failures), selecting the suite applies all fourteen cleanly, and adding the suite on top of the default set also applies (77 patches, 0 failures).
 > **What is proven:** all ten resolve and apply on 18.8.1 (14 patches applied, 0 failed, dex read-back shows the voice-bar hooks inside Gboard's own classes). No on-device run yet — the bar's look, per-app rules, contact seeding, and the dialog screens are unverified in the wild.
 
 <br>

@@ -972,16 +972,18 @@ Deviations, stated plainly:
   compatibility target and the fail-soft icon copy.
 - No device run: the bar painting, color prefs, per-app rules, contact seeding, and the dialog
   screens are unverified. The remaining vendored patches are proven to *apply*, not to *work*.
-- Opt-in, and why: with every vendored patch left on `default = true`, a default apply went
-  `applied=81 failed=1` — `ramblerSharedExtensionPatch` failed closed with
-  ``FAIL-CLOSED: Could not find InputBundle.textCandidatesUpdated(Z)V on Laeoo;`` because one of
-  this repo's default patches has already rewritten that InputBundle member. Setting the seven
-  `RamblerEnhancementsPatches` and two `RamblerBanglaPatches` defaults to `false` was not enough
-  (`applied=74 failed=1`, then `applied=72 failed=1`) since the NlMorphe set also pulls the shared
-  extension; flipping its five defaults too gives `applied=67 failed=0` for a default run and
-  `applied=14 failed=0` for an explicit Rambler selection. So the suite is opt-in: a default
-  apply is unchanged and green, an explicit selection ports the whole suite.
-- Known coexistence gap, not fixed here: selecting Rambler *together with* this repo's default
-  patch set reproduces the `textCandidatesUpdated(Z)V` failure. Either the shared extension hook
-  needs a fail-soft path or the conflicting default patch needs its rewrite narrowed; until one
-  of those lands, Rambler is meant to be applied as its own pass.
+- Opt-in, and why: the module ships its fourteen patches with `default = true`, so importing it
+  changed what a plain default apply selects. That run reported `applied=81 failed=1`,
+  `ramblerSharedExtensionPatch` failing closed with
+  ``FAIL-CLOSED: Could not find InputBundle.textCandidatesUpdated(Z)V on Laeoo;``. Turning off the
+  seven `RamblerEnhancementsPatches` defaults still failed (`applied=74 failed=1`), and so did also
+  turning off the two `RamblerBanglaPatches` ones (`applied=72 failed=1`); only after the five
+  NlMorphe defaults were turned off as well did a default run come back green (`applied=67
+  failed=0`).
+- What that does *not* prove: an explicit selection of the repo's 67 default patches plus all
+  fourteen vendored ones applies cleanly (`applied=77 failed=0`), so the earlier failure is not
+  simply "Rambler cannot coexist with the default set" — it lives in one of the vendored defaults
+  we turned off, and was not isolated to a specific pair. Stated as an open question, not a
+  diagnosed bug.
+- Opt-in is therefore the safe shape regardless: a stock run is unchanged (67 patches, 0
+  failures) and the suite is one selection away (`INFO: Applying 14 patches...`, 14 `INFO: Applied:`).
