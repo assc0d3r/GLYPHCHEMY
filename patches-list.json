@@ -247,7 +247,7 @@
     {
       "name": "AMOLED dark keyboard",
       "description": "Experimental. Turns Gboard's dark keyboard background pure black instead of Google's grey, including the dynamic theme that follows the wallpaper. Light mode and the light theme stay unchanged.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -367,7 +367,7 @@
     {
       "name": "Access Points menu style",
       "description": "切換新版或舊版 Access Points 選單樣式\nSwitch between the new and legacy Access Points menu styles.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -643,7 +643,7 @@
     {
       "name": "Zhuyin Bottom Row Key Sizes",
       "description": "調整注音鍵盤底排按鍵大小\nAdjust Zhuyin keyboard bottom-row key sizes.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -655,7 +655,7 @@
     {
       "name": "Zhuyin Quick Traditional/Simplified Toggle",
       "description": "注音 ㄥ 上滑快速切換繁簡\nSwipe up on Zhuyin ㄥ to quickly toggle Traditional and Simplified Chinese.",
-      "use": true,
+      "use": false,
       "dependencies": [
         "Zhuyin Slide Input"
       ],
@@ -669,7 +669,7 @@
     {
       "name": "Zhuyin Slide Input",
       "description": "注音鍵盤支持上下滑輸入\nEnable slide-up and slide-down input on the Zhuyin keyboard.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -693,7 +693,7 @@
     {
       "name": "Disable Cloud Backup",
       "description": "Keeps keyboard data off Google Drive backups.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -811,7 +811,7 @@
     {
       "name": "Emoji Key On Right",
       "description": "Moves the dedicated emoji key from the left of the spacebar to just left of the enter / search key.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -835,7 +835,7 @@
     {
       "name": "Field adaptation",
       "description": "Adjusts suggestions and auto-correct to the field being edited (search, URL, email, password, code). Key size and glide sensitivity are not touched.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1003,7 +1003,7 @@
     {
       "name": "Custom Hold Popups",
       "description": "Edit and add custom characters, symbols, emojis and text snippets to the long-press popups of keys, across all keyboard languages. Ported from GinType (srwi/GinType, GPLv3).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1015,7 +1015,7 @@
     {
       "name": "MultiGlide",
       "description": "Two-finger swipe and tap+swipe chorded gesture typing powered by the Kinetica algorithm and Gboard's own dictionary. Ported from GinType (srwi/GinType, GPLv3).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1027,7 +1027,7 @@
     {
       "name": "Thicc Top Bar",
       "description": "Vertical word suggestions with up/down swipe and a 2D sentence matrix in Gboard's own suggestion strip. Ported from GinType (srwi/GinType, GPLv3).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1039,7 +1039,7 @@
     {
       "name": "Typing Effects",
       "description": "Visual typing effects: rainbow swipe trail, glitter particles and tap/release explosions, each tunable in Settings. Ported from GinType (srwi/GinType, GPLv3).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1051,7 +1051,7 @@
     {
       "name": "At-mention suggestions",
       "description": "Learn the @handles and email domains you type and offer them in Gboard's own suggestion strip. Ported from Rambler Bangla (MIT).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1087,7 +1087,7 @@
     {
       "name": "Clear Unpinned Clipboard Button",
       "description": "Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items. Off by default.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1099,7 +1099,7 @@
     {
       "name": "Clipboard history",
       "description": "延長剪貼簿歷史保留時間：永久，或指定小時數。\nKeep clipboard history longer: forever, or a chosen number of hours.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1111,7 +1111,7 @@
     {
       "name": "Space bar row height",
       "description": "縮短空白鍵所在的鍵盤底排，讓鍵盤佔用更少螢幕。\nShrink the keyboard row that holds the space bar so the keyboard takes less of the screen.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
