@@ -1266,11 +1266,13 @@ internal val ramblerSharedSettingsResourcePatch = resourcePatch(
 
         // 1. Register Activity in AndroidManifest.xml with exported=false + internal action
         //    so Android resolves it inside this exact Gboard/GboardWu package even after Package Rename.
-        val installBrandIcon = RamblerFeature.BANGLA_LITE_SCRIPT in selected ||
+        // The Bangla launcher icon assets are not shipped in the upstream repository (its
+        // resources/ tree is absent), so the override is applied only when every asset is
+        // actually on the bundle classpath. Without them Gboard keeps its own launcher icon
+        // instead of pointing the manifest at a @mipmap that does not exist.
+        val banglaSelected = RamblerFeature.BANGLA_LITE_SCRIPT in selected ||
             RamblerFeature.BANGLA_PHONETIC in selected
-        if (installBrandIcon) {
-            copyRamblerBanglaLauncherIconAssets()
-        }
+        val installBrandIcon = banglaSelected && copyRamblerBanglaLauncherIconAssets()
         document("AndroidManifest.xml").use { manifestDoc ->
             registerSettingsActivity(manifestDoc)
             if (installBrandIcon) {
@@ -1621,16 +1623,26 @@ private const val RAMBLER_BANGLA_ICON_RESOURCE_ROOT = "rambler-bangla/icon"
 internal const val RAMBLER_BANGLA_LAUNCHER_ICON_REF = "@mipmap/ic_rambler_bangla_launcher"
 
 context(context: ResourcePatchContext)
-private fun copyRamblerBanglaLauncherIconAssets() = with(context) {
+private fun copyRamblerBanglaLauncherIconAssets(): Boolean = with(context) {
     val loader = object {}.javaClass.classLoader
-    for (relPath in RAMBLER_BANGLA_ICON_ASSET_PATHS) {
+    val assets = RAMBLER_BANGLA_ICON_ASSET_PATHS.map { relPath ->
         val resourcePath = "$RAMBLER_BANGLA_ICON_RESOURCE_ROOT/$relPath"
-        val bytes = loader.getResourceAsStream(resourcePath)?.use { it.readBytes() }
-            ?: throw PatchException("Missing Rambler Bangla launcher icon resource: $resourcePath")
+        relPath to loader.getResourceAsStream(resourcePath)?.use { it.readBytes() }
+    }
+    val missing = assets.filter { it.second == null }.map { it.first }
+    if (missing.isNotEmpty()) {
+        println(
+            "Rambler Enhancements: Bangla launcher icon assets are not on the bundle " +
+                "classpath, keeping Gboard's launcher icon: " + missing.joinToString(", "),
+        )
+        return@with false
+    }
+    for ((relPath, bytes) in assets) {
         val targetFile = this["res/$relPath", false]
         targetFile.parentFile?.mkdirs()
-        targetFile.outputStream().use { it.write(bytes) }
+        targetFile.outputStream().use { it.write(bytes!!) }
     }
+    return@with true
 }
 
 internal fun applyRamblerBanglaLauncherIconManifest(manifestDoc: Document) {
