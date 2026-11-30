@@ -510,8 +510,8 @@ together.
 | Enable split keyboard | **Ported and applying.** `Lsze;`/`Lmpb;`/`Lpks;`/`Lpmm;` are `Laadv;`/`Laaia;`/`Lafri;`/`Lafvk;`; see the derivation below. |
 | Floating Web Search | **Ported.** The shared Access Point chain it injects into was retargeted (see below); its own contribution code was unchanged. |
 | Toolbar Editing Buttons | **Ported and applying.** Descriptor pair `Laadr;`/`Laadm;`, factory `Laadr;->m()Laadm;` (the keyboard path), concrete builder `Laaej;` with the label stored in `Laaej;->q:Ljava/lang/String;`. The factory choice is now traced rather than inferred; see below. |
-| iOS QWERTY layout | **First blocker removed, still blocked.** The cache-key fingerprint is fixed (see below); what remains is the id table: 66 of the 71 resources its bundled XML references cannot be retargeted to 18.8.1. |
-| iOS flick layout | Same table, same dependency: it now reaches the table check. |
+| iOS QWERTY layout | **Ported and applying.** Two blockers stood in the way: the cache-key fingerprint, and a resource-id table that 18.8.1 did not have. Both are resolved below. |
+| iOS flick layout | **Ported and applying.** Same two blockers, same fixes. |
 
 ### The OCR runtime is still 18.6.3-only
 
@@ -609,10 +609,9 @@ Fixing that needs the extension dex rebuilt, and its gradle path is blocked, so 
 the runtime untouched and says so rather than claiming the automatic switch works.
 ### What this does not establish
 
-Nothing below the APK was checked, and four of the eight still fail with their own
-`ERROR: Failed: <name>` on 18.8.1. Turning this table into an applied patch means taking one feature
-at a time, filling its target table from the review band and above, and proving it with
-`./tools/apply-patch.sh "<apk>" /tmp/out.apk "<name>"` printing `applied: <name>`.
+Nothing below the APK was checked: the patches apply and the rebuilt resources were read back, but
+no device ran them. Every feature in the table above now prints `INFO: Applied:` on 18.8.1, and the
+whole suite is 77 of 77.
 ### The iOS layout resource-id table
 
 `tools/map_resource_ids.py` is the mapper that `gboard-ios-layouts/ids/*.txt` names. It reads each
@@ -627,24 +626,40 @@ It is checked against the table already in the tree: generating for the 18.6.3 b
 88 lines exactly, and `--check` re-verifies a checked-in table against a build. An incomplete run
 writes nothing, because the lookup accepts every line it is given.
 
-Two keys are used, because no single one survives a release:
+Three keys are used, in this order, because no single one survives a release:
 
 | Key | Works for | Why |
 | --- | --- | --- |
 | entry name | nothing across releases | 18.6.3 names entries `id_0x7f0b0412` (the name *is* the id) and 18.8.1 names them `0_resource_name_obfuscated`; only 464 of 10,652 ids keep a real name, and none of the 88 is among them. |
 | `res/...` path value | layout, xml, drawable, raw, … | a file-backed entry's value is its path, and 8,832 of 8,876 such paths are identical in both builds. |
+| reference graph | `id`, `style`, `attr` | these have no value to read, but the layouts that use them have the same paths in both builds, so their references can be aligned. |
 
-Against 18.8.1 the mapper resolves **21 of 88** lines this way. The remaining **67** are 40 `id`,
-24 `style` and 3 `attr` entries, and none of them can be keyed by name or value: an `id` carries no
-value at all, a `style` is a map whose bytes change between builds, and an `attr` likewise.
+Against 18.8.1 the first two keys resolve **21 of 88** lines. The other **67** are 40 `id`, 24
+`style` and 3 `attr` entries, which is what the reference graph is for.
 
-So a complete 18.8.1 table needs a third pass that the tool does not have: match the layouts that
-*do* resolve by path, parse their binary XML, and align the ids and styles they reference. That is a
-reference-graph matcher, not a table lookup, and it is the next piece of work for these two patches.
+### The reference graph
 
-One further thing to decide before that table is worth generating: `GboardLayoutResourceIds.ref()`
-turns an id into `@type/name`, and on 18.8.1 those names are the obfuscation sentinel. Emitting a raw
-id instead (`@0x7f0e0abc`, which aapt2 accepts) would stop the patch depending on names at all.
+`alignment_counts` reads the compiled XML of every file both builds share (8,626 files here), pairs
+the elements of the two versions position by position, and pairs their attributes. A reference to
+one id in 18.6.3 standing next to a reference to another id in 18.8.1 is one observation that the
+first became the second; attribute names are paired the same way, which is how the three custom
+`attr` entries resolve at all.
+
+Two versions of one file stop lining up when a release adds an element or an attribute, and such a
+file contributes a few wrong observations. A real correspondence is seen wherever the resource is
+used, so a candidate is accepted only when it leads the runner-up by `ALIGNMENT_DOMINANCE` (10x).
+That is how the four softkey ids with a stray come out: `0x7f0b22e8` was observed as `0x7f0b22ed`
+409 times and as two other ids once each.
+
+A style can also stay where it was, which a graph of moves alone cannot show, so unchanged
+observations are counted separately: an id seen in place at least five times, and never seen to
+move, is accepted as itself. The body style `0x7f1501d8` that both builds' `res/jra.xml` still
+names is kept that way.
+
+The result is `gboard-ios-layouts/ids/18.8.1.1022711984-beta.txt`, 88 of 88 lines, and `--check`
+re-verifies it by the same three keys. `GboardLayoutResourceIds.ref()` needed no change after all:
+it builds `@type/name` from the *decoded* `public.xml`, where the decoder has already replaced the
+sentinel with a real per-entry name, so the patch never emits `@resource_name_obfuscated`.
 ### Whole-dex shape scans versus our own extension code
 
 Per-app profiles broke when it ran next to a patch that pulls the extension carrier: its incognito
@@ -727,26 +742,34 @@ log line alone, and the key register is derived from the instructions: after the
 `apply(Object)Object` (18.6.3) or `StringBuilder.toString()` followed by a `(String)String` call
 (18.8.1) leaves the key in a register, and the suffix goes in right after it.
 
-That removed the blocker it was meant to remove, and the failure moved to the next one: both layout
-patches now stop at `Gboard 18.8.1.1022711984-beta has no iOS layout resource-id table`.
+That removed the first blocker, and the failure moved to the resource-id table described above.
 
-### Why the two layout patches still cannot apply
+### Proving the two layout patches
 
-`GboardLayoutResourceIds` resolves the bundled XML's placeholders through the 18.6.3 table. Of the
-71 ids that XML references, 18.8.1 admits almost none:
+With the 18.8.1 table in the tree, each patch applies on its own:
 
-| retargetable | count | which |
-| --- | --- | --- |
-| by `res/...` path value | 5 | the layouts and the xml file |
-| not at all | 66 | 41 `id`, 22 `style`, 3 `attr` |
+    ./tools/apply-patch.sh "<18.8.1 apk>" /tmp/ios-qwerty.apk "iOS QWERTY layout"
+    INFO: Applied: iOS QWERTY layout
 
-Names do not help (the whole build uses `0_resource_name_obfuscated`), ids carry no value at all,
-and `style`/`attr` are maps whose bytes change between builds. `ref()` then compounds it: it emits
-`@type/name` from `public.xml`, and on this build those names are the obfuscation sentinel.
+    ./tools/apply-patch.sh "<18.8.1 apk>" /tmp/ios-flick.apk "iOS flick layout"
+    INFO: Applied: iOS flick layout
 
-Filling the 66 by guessing is exactly what this repository forbids, so the patches stop at the table
-check. Porting them needs a real 18.8.1 table, which in turn needs the reference-graph pass described
-above (align the ids and styles the matched layouts reference), not another fingerprint.
+The rebuilt APKs were then read back, because an applied resource patch can still be a no-op. Each
+output names the same shortened paths as the build it came from, so the comparison is by path:
+
+| what | 18.8.1 path | iOS QWERTY | iOS flick |
+| --- | --- | --- | --- |
+| letters bottom row | `res/ivv.xml` | replaced | untouched |
+| left column | `res/kxO.xml` | untouched | replaced |
+| right column | `res/EAM.xml` | untouched | replaced |
+| body | `res/jra.xml` | untouched | untouched: the definitions point at the new copies |
+| symbol body selection | `res/RBA.xml` | gains the English `else_if` | untouched |
+| kana / alphabet / digit definitions | `res/xbg.xml`, `res/vIT.xml`, `res/M8o.xml` | untouched | repointed and given the softkeys |
+| language-switch mappings | `res/cOD.xml`, `res/pJn.xml` | untouched | the globe `key_mapping` is removed |
+| new ids | `resources.arsc` | - | `ios_flick_key_pos_globe` and the other six declared |
+
+The whole suite then reports **77 applied, 0 failed**. Nothing was run on a device, so the layouts
+were verified as resources, not as a keyboard that renders.
 
 ### The Access Point chain on 18.8.1
 
