@@ -1,5 +1,5 @@
 {
-  "version": "1.0.61",
+  "version": "1.0.62",
   "patches": [
     {
       "name": "Glide Trail Customization",
@@ -1033,6 +1033,62 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Clear Unpinned Clipboard Button",
+      "description": "Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Clipboard history",
+      "description": "延長剪貼簿歷史保留時間：永久，或指定小時數。\nKeep clipboard history longer: forever, or a chosen number of hours.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "clipboardKeep",
+          "title": "Keep clipboard items",
+          "description": "\"forever\" keeps every item until Gboard's own 100-item limit, \"stock\" leaves Gboard's one hour, or a whole number of hours from 1 to 8760.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "forever",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Space bar row height",
+      "description": "縮短空白鍵所在的鍵盤底排，讓鍵盤佔用更少螢幕。\nShrink the keyboard row that holds the space bar so the keyboard takes less of the screen.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "spaceBarRowHeight",
+          "title": "Space bar row height (%)",
+          "description": "Share of Gboard's own space bar row height, 1-99, or \"stock\" to leave the row as it is. The keyboard body shrinks by what the row gives up.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "90",
+          "values": null
+        }
+      ]
     }
   ]
 }

@@ -113,6 +113,8 @@ import dev.srwi.gintype.patches.gboard.registry.gintypeMultiglidePatch
 import dev.srwi.gintype.patches.gboard.registry.gintypeThiccTopBarPatch
 import dev.srwi.gintype.patches.gboard.registry.gintypeTypingEffectsPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadPreferencePatch
+import dev.jason.gboardpatches.patches.gboard.features.clipboardhistory.gboardClipboardHistoryPatch
+import dev.jason.gboardpatches.patches.gboard.features.bottomrow.gboardSpaceBarRowHeightPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -959,6 +961,34 @@ val gboardRemoveGoogleComponentsPublicPatch = gboardDirectResourcePatch(
     dependsOn(gboardRemoveGoogleComponentsPatch)
 }
 
+// Ported from ImNoammm/Noams-Morphe-Patches. Their settings screen lets the window be changed at
+// runtime; here it is a patch option, so no part of their extension is carried.
+@Suppress("unused")
+val gboardClipboardHistoryPublicPatch = gboardDirectResourcePatch(
+    name = "Clipboard history",
+    description = "延長剪貼簿歷史保留時間：永久，或指定小時數。\n" +
+        "Keep clipboard history longer: forever, or a chosen number of hours.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(gboardClipboardHistoryPatch)
+}
+
+// Ported from ImNoammm/Noams-Morphe-Patches. Their settings screen lets the share be changed at
+// runtime; here it is a patch option, and the row scaling lives in this repo's own extension.
+@Suppress("unused")
+val gboardSpaceBarRowHeightPublicPatch = gboardDirectResourcePatch(
+    name = "Space bar row height",
+    description = "縮短空白鍵所在的鍵盤底排，讓鍵盤佔用更少螢幕。\n" +
+        "Shrink the keyboard row that holds the space bar so the keyboard takes less of the screen.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(gboardSpaceBarRowHeightPatch)
+}
+
 object GboardPublishedPatchCatalog {
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
@@ -1006,6 +1036,8 @@ object GboardPublishedPatchCatalog {
         gintypeTypingEffectsPatch,
         gboardAtMentionSuggestionsPatch,
         gboardRemoveGoogleComponentsPublicPatch,
+        gboardClipboardHistoryPublicPatch,
+        gboardSpaceBarRowHeightPublicPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {
