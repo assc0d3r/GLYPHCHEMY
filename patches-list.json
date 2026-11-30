@@ -353,6 +353,18 @@
       "options": []
     },
     {
+      "name": "Toolbar Round Chips",
+      "description": "Draw adaptive circular backgrounds behind the top toolbar icons and keep a fixed chip behind the menu grid button. Both toggles live in Gboard Patches settings.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Access Points menu style",
       "description": "切換新版或舊版 Access Points 選單樣式\nSwitch between the new and legacy Access Points menu styles.",
       "use": false,
@@ -776,6 +788,18 @@
       "name": "Remove Translate Limit",
       "description": "Removes the character limit for inline translation.",
       "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Remove Google components",
+      "description": "移除 Play services、Phenotype 與 Pixel 應用會呼叫的 receiver 和 service，以及 Google 套件可見性與 Google metadata。\nRemove the receivers and services that Play services, Phenotype and Pixel apps call into, Google package visibility, and Google metadata.",
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
