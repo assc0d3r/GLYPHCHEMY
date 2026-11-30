@@ -387,6 +387,58 @@ JAVA="/c/Users/…/tools/jdk-21.0.13+9/bin/java"
 
 Each prints `applied: <name>`; nothing was run on a device, so only resolution and smali placement
 are proven.
+
+## Toolbar Round Chips — imported from GboardSamsung
+
+`Toolbar Round Chips` comes from
+[`vortexnode/GboardSamsung`](https://github.com/vortexnode/GboardSamsung), a downstream fork of this
+repository that still targets 18.5.4. It needed no new binding for 18.8.1: its runtime touches only
+`android.*` and its bytecode side rides the shared SoftKey family path that the six other softkey
+patches already prove on this build.
+
+What came over verbatim:
+
+- `extensions/…/toolbarroundchips/` — `GboardToolbarRoundChipsRuntime` (walks the bound
+  `SoftKeyView` for access-point icons and draws the chips), `GboardToolbarRoundChipsSettings`
+  (two booleans behind a one-second cache) and `GboardToolbarRoundChipsSettingsFeature` (the
+  settings screen);
+- `GboardSoftKeyFamilyComposer` gained `TOOLBAR_ROUND_CHIPS` with `afterOrder = 910`, so its
+  `afterSoftKeyBind(View)` call is inserted before every normal return of
+  `Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;->s(SoftKeyDef;J)Z` next to the
+  existing after-chain features (spacebar logo 900, Zhuyin bottom row 300);
+- `RuntimeAbi.TOOLBAR_ROUND_CHIPS_RUNTIME_AFTER_SOFT_KEY_BIND` names
+  `Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->afterSoftKeyBind(Landroid/view/View;)V`.
+
+Two deliberate deviations:
+
+- `readActiveThemeSpec` called `GboardPatchesSettings.readGboardPreferenceString`, which this tree
+  does not have. It now reads the `additional_keyboard_theme` preference through
+  `readRuntimeSetting`, the same Direct-Boot-safe path every other runtime feature uses.
+- Only the resource names were taken from the fork; the English wording is ours, because the
+  settings authority here is the single `settings-text/values/gboard_settings_strings.xml` rather
+  than the fork's per-locale `gboard_settings_text.xml`. The build generates
+  `GboardSettingsTextCatalog` and `R` from that file, so the seven new strings ship in the dex
+  without touching Gboard's obfuscated resource table.
+
+### Apply evidence
+
+```bash
+./tools/apply-patch.sh "<18.8.1 APK>" /tmp/out.apk "Toolbar Round Chips"
+```
+
+prints `INFO: Applied: Toolbar Round Chips` on
+`18.8.1.1022711984-beta-arm64-v8a` (bundle 1.0.60, report `failedPatches: []`), and the patched APK
+then carries
+
+- `dev.jason.gboardpatches.feature.toolbar_round_chips` meta-data in its manifest, which is what
+  makes the settings entry visible, and
+- the `GboardToolbarRoundChipsRuntime` class plus its `afterSoftKeyBind` reference in the dex,
+  i.e. the softkey after-chain call site itself.
+
+Both toggles default to off, so the keyboard stays stock until they are enabled; no device run was
+made, so only resolution, call placement and settings availability are proven, not the rendered
+chips.
+
 ## Twelve features still unported on 18.8.1
 
 Twelve features that do not apply on 18.8.1 are published with `name = null`, so the bundle does not
