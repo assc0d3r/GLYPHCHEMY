@@ -231,6 +231,20 @@
       "options": []
     },
     {
+      "name": "Rambler Custom Endpoint",
+      "description": "Points Rambler at your own speech server instead of Google's: with the switch on, the mic key and Spacebar long-press stream audio to a Protocol v1 STT + LLM / Voxtral gateway you host, check its health first, and show its transcript and errors in an overlay. Off until you set the endpoint. Port of Zioyre's gboard-rambler-custom-endpoint. Requires Rambler voice typing.",
+      "use": true,
+      "dependencies": [
+        "Rambler voice typing"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "AMOLED dark keyboard",
       "description": "Experimental. Turns Gboard's dark keyboard background pure black instead of Google's grey, including the dynamic theme that follows the wallpaper. Light mode and the light theme stay unchanged.",
       "use": false,

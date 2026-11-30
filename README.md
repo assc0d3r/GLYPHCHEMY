@@ -272,7 +272,7 @@ Open this page on your Android phone and smash this button:
 <summary><b>Google Rambler Suite</b> <code>voice-rambler</code></summary>
 <br>
 
-> Unlocks Google's server-side conversational voice model with cursor awareness (edits text mid-sentence), contact name recognition, custom instructions ("write numbers as digits"), and silence auto-stops.
+> Unlocks Google's server-side conversational voice model with cursor awareness (edits text mid-sentence), contact name recognition, custom instructions ("write numbers as digits"), and silence auto-stops. Optionally points Rambler at your own Protocol v1 speech server instead of Google's.
 </details>
 
 <details>
