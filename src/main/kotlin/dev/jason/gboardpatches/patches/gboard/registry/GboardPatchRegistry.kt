@@ -97,6 +97,9 @@ import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbol
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowSwipeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
@@ -475,10 +478,10 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
-val gboardCustomTopRowSwipePatch = gboardPublicResourcePatch(
-    featureId = "swipeable_custom_top_row",
-    name = "Swipeable Custom Top Row",
-    description = "滑動鍵盤第一排，在原生列與可自訂文字/JavaScript 列之間切換\nSwipe the keyboard top row to switch between the stock row and a customizable text/JavaScript row.",
+val gboardCustomTopRowSwipePatch = gboardDirectResourcePatch(
+    name = "Snippets & Scripts",
+    description = "透過工具列懸浮面板輸入常用文字片段或執行 JavaScript 腳本\n" +
+        "Insert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -486,6 +489,25 @@ val gboardCustomTopRowSwipePatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardTopRowSwipeFeatureMarkerPatch,
+        gboardTopRowPanelLifecyclePatch,
+        gboardAccessPointContributions1803Patch,
+    )
+}
+
+@Suppress("unused")
+val gboardSecondToolbarRowPatch = gboardDirectResourcePatch(
+    name = "Second Toolbar Row",
+    description = "新增常駐的第二排 Gboard 工具列按鈕，打字出現候選字時也不會消失\n" +
+        "Keep a persistent second row of Gboard toolbar buttons visible even while typing.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSecondToolbarFeatureMarkerPatch,
+        gboardSecondToolbarLifecyclePatch,
+        gboardAccessPointContributions1803Patch,
     )
 }
 
@@ -1008,6 +1030,7 @@ object GboardPublishedPatchCatalog {
         gboardZhuyinQuickTraditionalSimplifiedTogglePatch,
         gboardCustomSymbolsPatch,
         gboardCustomTopRowSwipePatch,
+        gboardSecondToolbarRowPatch,
         gboardBackupRestorePatch,
         gboardDeveloperOptionsPatch,
         gboardSymbolsFooterOrderPatch,
