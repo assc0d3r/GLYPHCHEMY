@@ -23,7 +23,7 @@ val ramblerWaveformAnimationPatch = bytecodePatch(
         "Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). " +
         "Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). " +
         "Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -106,7 +106,7 @@ val ramblerWaveformAnimationPatch = bytecodePatch(
 val ramblerCustomInstructionsPatch = bytecodePatch(
     name = "Rambler Custom Instructions",
     description = "Enables persistent custom style/formatting instructions for Gboard Rambler (credited to nl-morphe-patches) with Per-app custom instructions (named app rules, searchable app picker, and disabled apps) in Gboard Settings -> Voice typing -> Rambler voice typing and Rambler Enhancements. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -124,7 +124,7 @@ val ramblerCustomInstructionsPatch = bytecodePatch(
 val ramblerPersonalDictionaryPatch = bytecodePatch(
     name = "Rambler Personal Dictionary",
     description = "Enables Gboard Rambler's UserFeatureCache MUSE_STATS personal voice dictionary (credited to nl-morphe-patches) with a live Use dictionary words toggle plus add, import/export (.txt), remove, and clear controls. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -142,7 +142,7 @@ val ramblerPersonalDictionaryPatch = bytecodePatch(
 val ramblerContactNamesPatch = bytecodePatch(
     name = "Rambler Contact Names",
     description = "Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -161,7 +161,7 @@ val ramblerContactNamesPatch = bytecodePatch(
 val ramblerCursorEditingPatch = bytecodePatch(
     name = "Rambler Cursor-Aware Editing",
     description = "Enables cursor-aware editing, selected-text-only spoken edits, optional post-edit reselection (off by default, credited to nl-morphe-patches), and a live Append-only dictation toggle with clean cursor-boundary spacing. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -231,7 +231,7 @@ val ramblerCursorEditingPatch = bytecodePatch(
 val ramblerAppContextPatch = bytecodePatch(
     name = "Rambler App Context",
     description = "Enables sharing the active app name, input type, and field hint with Gboard Rambler (credited to nl-morphe-patches) with a live toggle in Rambler Enhancements. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -249,7 +249,7 @@ val ramblerAppContextPatch = bytecodePatch(
 val ramblerProductivityToolsPatch = bytecodePatch(
     name = "Rambler Productivity Tools",
     description = "Adds Smart Search Bars (auto-strip trailing period + opt-in per-app Auto-Search on commit for Search & browser address bars), Long-press Spacebar for Rambler (Smart Hybrid / Hold-to-Talk / Toggle modes), a draggable Rambler toolbar quick-access button, 1-Tap Fix & Learn from Dictation History, private On-Device Dictation Stats (words, sessions, avg WPM, cloud latency, time saved vs typing), opt-in hands-free Voice Send & Search suffixes, deterministic Voice Snippets, post-dictation Find & Replace (plain or regex, global or per-app), Strip Trailing Period, private Local Dictation History (last 50 entries), Auto Parallel Retry on flaky networks, configurable Longer Dictation Sessions, and one-tap JSON Settings Backup & Restore. $VERSION_NOTE",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
