@@ -1087,7 +1087,7 @@
     {
       "name": "Clear Unpinned Clipboard Button",
       "description": "Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items. Off by default.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
