@@ -46,5 +46,102 @@
   function initLibrary(){['patch-search','status-filter','sort-filter'].forEach(id=>$(id).addEventListener(id==='patch-search'?'input':'change',renderPatches));$('category-filter').addEventListener('change',e=>{state.category=e.target.value;$('category-pills').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.category===state.category));renderPatches();});$('category-pills').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;state.category=b.dataset.category;$('category-filter').value=state.category;$('category-pills').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderPatches();});$('reset-filters').addEventListener('click',()=>{$('patch-search').value='';$('status-filter').value='all';$('sort-filter').value='name';$('category-filter').value='all';state.category='all';$('category-pills').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.category==='all'));renderPatches();});document.addEventListener('keydown',e=>{const tag=document.activeElement&&document.activeElement.tagName;if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(tag)){e.preventDefault();$('patch-search').focus();$('library').scrollIntoView({behavior:'smooth'});}if(e.key==='Escape'&&document.activeElement===$('patch-search'))$('patch-search').blur();});}
   function initStudio(){const p=$('preview-keyboard'),s=$('skin-select'),r=$('key-roundness'),names={aurora:'AURORA GLASS',obsidian:'OBSIDIAN AMOLED',ice:'ARCTIC GLOW',ember:'EMBER DUSK'};s.addEventListener('change',()=>{p.dataset.skin=s.value;$('skin-name').textContent=names[s.value]||'CUSTOM PREVIEW';});r.addEventListener('input',()=>{p.style.setProperty('--key-radius',r.value+'px');$('roundness-value').textContent=Number(r.value)<10?'Sharp':Number(r.value)>17?'Rounded':'Soft';});}
   function initNav(){const b=$('menu-toggle'),n=$('primary-nav');b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('open',open);});n.addEventListener('click',e=>{if(!e.target.closest('a'))return;n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');});}
-  initTheme();initNav();initLibrary();initStudio();$('theme-toggle').addEventListener('click',cycleTheme);refresh(true);setInterval(()=>refresh(false),REFRESH_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false);});window.addEventListener('focus',()=>refresh(false));
+
+  // Live typing sandbox: all text processing is local to the visitor's browser.
+  function initTypingDemo(){
+    const input=$('demo-input');
+    const keyboard=$('demo-keyboard');
+    const suggestions=$('demo-suggestions');
+    const status=$('demo-status');
+    let shifted=false;
+    let symbols=false;
+    const letterKeys=()=>keyboard.querySelectorAll('[data-key]:not(.function-key):not(.space-key):not(.enter-key)');
+    const samples='A keyboard should feel like yours — one key at a time. Try typing with the on-screen keys, or use your own keyboard.';
+    const words=['alchemy','amazing','beautiful','better','brilliant','build','custom','customize','design','flow','gesture','glass','glyphchemy','keyboard','keys','make','more','personal','preview','smooth','style','test','the','their','there','this','typing','unique','your'];
+    function updateCounts(){
+      const value=input.value;
+      const count=value.length;
+      const wordCount=(value.trim().match(/\S+/g)||[]).length;
+      $('demo-count').textContent=count.toLocaleString()+' character'+(count===1?'':'s')+' · '+wordCount+' word'+(wordCount===1?'':'s');
+      const token=(value.match(/[\p{L}\p{N}']+$/u)||[''])[0].toLowerCase();
+      $('demo-predict-one').textContent=token||'the';
+      $('demo-predict-two').textContent=token?'…':'your';
+      $('demo-predict-three').textContent=token?'↵':'keys';
+      suggestions.replaceChildren();
+      if(!token){
+        const hint=node('span','suggestion-hint','Start typing to see simple suggestions.');suggestions.append(hint);return;
+      }
+      const matches=words.filter(w=>w.startsWith(token)&&w!==token).slice(0,4);
+      if(!matches.length){suggestions.append(node('span','suggestion-hint','No local match for “'+token+'”.'));return;}
+      matches.forEach(word=>{
+        const b=node('button','suggestion-chip',word);b.type='button';b.addEventListener('click',()=>replaceLastWord(word));suggestions.append(b);
+      });
+    }
+    function setStatus(message){status.textContent=message;}
+    function insert(value){
+      input.focus();
+      const start=input.selectionStart??input.value.length;
+      const end=input.selectionEnd??start;
+      input.setRangeText(value,start,end,'end');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      pulseKey(value==='\n'?'enter':value===' '?'space':value.toLowerCase());
+    }
+    function backspace(){
+      input.focus();
+      const start=input.selectionStart??input.value.length;
+      const end=input.selectionEnd??start;
+      if(start===end&&start>0)input.setRangeText('',start-1,end,'end');
+      else input.setRangeText('',start,end,'end');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      pulseKey('backspace');
+    }
+    function replaceLastWord(word){
+      const cursor=input.selectionStart??input.value.length;
+      const before=input.value.slice(0,cursor);
+      const match=before.match(/[\p{L}\p{N}']+$/u);
+      if(!match)return;
+      const start=cursor-match[0].length;
+      input.focus();input.setRangeText(word,start,cursor,'end');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      setStatus('Inserted local suggestion: '+word);
+    }
+    function pulseKey(key){
+      const target=[...keyboard.querySelectorAll('[data-key]')].find(b=>b.dataset.key===key);
+      if(!target)return;
+      target.classList.remove('is-pressed');void target.offsetWidth;target.classList.add('is-pressed');
+      window.setTimeout(()=>target.classList.remove('is-pressed'),150);
+    }
+    function refreshKeyLabels(){
+      letterKeys().forEach(b=>{const key=b.dataset.key;b.textContent=shifted?key.toUpperCase():key;});
+      keyboard.querySelector('[data-key="shift"]')?.classList.toggle('is-latched',shifted);
+      keyboard.querySelector('[data-key="symbols"]')?.classList.toggle('is-latched',symbols);
+      const symbolMap={q:'1',w:'2',e:'3',r:'4',t:'5',y:'6',u:'7',i:'8',o:'9',p:'0',a:'@',s:'#',d:'$',f:'%',g:'&',h:'-',j:'+',k:'(',l:')',z:'*',x:'"',c:"'",v:':',b:';',n:'!',m:'?'};
+      letterKeys().forEach(b=>{const key=b.dataset.key;b.textContent=symbols?symbolMap[key]:shifted?key.toUpperCase():key;});
+    }
+    keyboard.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-key]');if(!button)return;
+      const key=button.dataset.key;
+      if(key==='shift'){shifted=!shifted;refreshKeyLabels();setStatus(shifted?'Shift enabled':'Shift disabled');return;}
+      if(key==='symbols'){symbols=!symbols;shifted=false;refreshKeyLabels();setStatus(symbols?'Symbols and numbers enabled':'Letter keys enabled');return;}
+      if(key==='backspace'){backspace();setStatus('Deleted character');return;}
+      if(key==='space'){insert(' ');setStatus('Space inserted');return;}
+      if(key==='enter'){insert('\n');setStatus('New line inserted');return;}
+      const value=button.textContent;
+      insert(value);
+      if(shifted){shifted=false;refreshKeyLabels();}
+      if(symbols){symbols=false;refreshKeyLabels();}
+      setStatus('Typed “'+value+'”');
+    });
+    input.addEventListener('input',()=>{updateCounts();setStatus('Typing locally · not sent anywhere');});
+    $('demo-clear').addEventListener('click',()=>{input.value='';input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));setStatus('Text cleared');});
+    $('demo-sample').addEventListener('click',()=>{input.value=samples;input.focus();input.setSelectionRange(input.value.length,input.value.length);input.dispatchEvent(new Event('input',{bubbles:true}));setStatus('Sample inserted');});
+    $('demo-copy').addEventListener('click',async()=>{
+      if(!input.value){setStatus('Nothing to copy yet');return;}
+      try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(input.value);}else{input.focus();input.select();const ok=document.execCommand('copy');input.setSelectionRange(input.value.length,input.value.length);if(!ok)throw new Error('Clipboard unavailable');}setStatus('Copied to clipboard');}
+      catch(_){setStatus('Copy was blocked by this browser. Select the text and copy it manually.');}
+    });
+    updateCounts();refreshKeyLabels();
+  }
+
+  initTheme();initNav();initLibrary();initStudio();initTypingDemo();$('theme-toggle').addEventListener('click',cycleTheme);refresh(true);setInterval(()=>refresh(false),REFRESH_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false);});window.addEventListener('focus',()=>refresh(false));
 })();
