@@ -1062,7 +1062,7 @@
     },
     {
       "name": "Gboard Default (Gradient) Listening Bar",
-      "description": "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent, keeping Gboard's geometry, fade and visibility.",
+      "description": "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent: blue, purple, pink, red, orange, yellow, green, teal and blue, faded at both ends. The bar keeps Gboard's own geometry, fade and visibility.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1086,8 +1086,8 @@
     },
     {
       "name": "Clear Unpinned Clipboard Button",
-      "description": "Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items.",
-      "use": false,
+      "description": "Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items. Off by default.",
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1106,17 +1106,7 @@
           "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
-      "options": [
-        {
-          "key": "clipboardKeep",
-          "title": "Keep clipboard items",
-          "description": "\"forever\" keeps every item until Gboard's own 100-item limit, \"stock\" leaves Gboard's one hour, or a whole number of hours from 1 to 8760.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "forever",
-          "values": null
-        }
-      ]
+      "options": []
     },
     {
       "name": "Space bar row height",
@@ -1128,21 +1118,11 @@
           "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
-      "options": [
-        {
-          "key": "spaceBarRowHeight",
-          "title": "Space bar row height (%)",
-          "description": "Share of Gboard's own space bar row height, 1-99, or \"stock\" to leave the row as it is. The keyboard body shrinks by what the row gives up.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "90",
-          "values": null
-        }
-      ]
+      "options": []
     },
     {
       "name": "Spell Checker Chips",
-      "description": "Keeps the inline spell-checker chips and add-to-dictionary row enabled, including on builds where Gboard hides them behind a platform check.",
+      "description": "Keeps the inline spell-checker suggestion chips and the add-to-dictionary row enabled, including on builds where Gboard hides them behind a platform check.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
