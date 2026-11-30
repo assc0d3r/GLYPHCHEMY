@@ -94,3 +94,71 @@ body{font-size:16px;line-height:1.72}
 @media(max-width:900px){.live-demo{grid-template-columns:1fr}.demo-keyboard-panel{order:-1}.demo-keyboard{max-width:620px;margin-inline:auto;width:100%}}
 @media(max-width:720px){.section-head>p,.intro>p{font-size:13px}.patch-description{font-size:13px}.faq details p{font-size:13px}.steps p,.warning p,.start-card p{font-size:13px}.demo-editor-panel,.demo-keyboard-panel{padding:14px}.demo-key-row{gap:4px}.demo-key-row button{height:38px;font-size:12px}.demo-key-row.inset{padding:0 14px}.demo-editor-bottom{font-size:8px}}
 @media(max-width:390px){.demo-keyboard{padding:10px 6px}.demo-key-row button{height:34px;border-radius:6px}.demo-key-row.inset{padding:0 10px}.demo-suggestions-row{display:block}.suggestion-label{display:block;padding:0 0 5px}.demo-clear{margin-left:0}}
+
+
+/* Side-by-side capability comparison, adapted for GLYPHCHEMY's patch-source model. */
+.comparison-section{padding-top:86px}
+.comparison-intro-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 18px;margin:0 0 13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(105deg,rgba(130,86,238,.11),var(--panel) 52%,rgba(112,228,238,.06))}
+.comparison-intro-copy{display:flex;align-items:center;gap:12px;min-width:0}
+.comparison-live-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:rgba(130,86,238,.11);color:var(--cyan)}
+.comparison-intro-copy>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.comparison-intro-copy strong{font-size:12px;color:var(--text)}
+.comparison-intro-copy span:last-child{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.comparison-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.comparison-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:9px;white-space:nowrap}
+.comparison-legend>span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.legend-dot.available{background:var(--green);box-shadow:0 0 8px rgba(127,224,181,.5)}
+.legend-dot.disabled{background:var(--amber);box-shadow:0 0 8px rgba(245,199,120,.4)}
+.comparison-table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 20px 55px rgba(0,0,0,.11);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.comparison-table{width:100%;min-width:920px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.comparison-table col:first-child{width:26%}
+.comparison-table col:nth-child(2){width:29%}
+.comparison-table col:nth-child(3){width:45%}
+.comparison-table thead th{position:sticky;top:0;z-index:3;padding:17px 18px;text-align:left;background:var(--panel2);border-bottom:1px solid var(--line2);color:var(--dim);font:9px var(--mono);letter-spacing:.12em}
+.comparison-table thead th:first-child{width:26%;border-top-left-radius:17px}
+.comparison-table thead th:nth-child(2){width:29%}.comparison-table thead th:nth-child(3){width:45%}.comparison-table thead th:last-child{border-top-right-radius:17px}
+.comparison-table thead th small{display:block;margin-top:5px;color:var(--muted);font:10px var(--sans);letter-spacing:0}
+.comparison-column-title{display:inline-flex;align-items:center;gap:8px;color:var(--text);font:750 14px var(--sans);letter-spacing:-.02em}
+.comparison-table .glyphchemy-head{background:linear-gradient(100deg,rgba(130,86,238,.2),rgba(42,132,151,.13));border-left:1px solid rgba(167,139,250,.2)}
+.comparison-table .glyphchemy-head .comparison-column-title{color:var(--violet)}
+.comparison-table .glyphchemy-head .comparison-column-title span{color:var(--cyan);font-size:18px}
+.comparison-table tbody th,.comparison-table tbody td{padding:17px 18px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);background:var(--panel)}
+.comparison-table tbody tr:last-child th,.comparison-table tbody tr:last-child td{border-bottom:0}
+.comparison-table tbody tr:nth-child(even) th,.comparison-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 48%,var(--panel))}
+.comparison-table tbody tr:nth-child(even) .glyphchemy-cell{background:color-mix(in srgb,rgba(130,86,238,.11) 42%,var(--panel))}
+.comparison-table tbody th{font-weight:400}
+.comparison-feature{display:flex;align-items:flex-start;gap:11px}
+.comparison-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:10px;background:rgba(130,86,238,.1);color:var(--cyan)}
+.comparison-icon .comparison-svg{width:18px;height:18px}
+.comparison-feature strong{display:block;margin:0 0 4px;color:var(--text);font-size:12px;line-height:1.35}
+.comparison-feature small{display:block;color:var(--muted);font-size:10px;line-height:1.55}
+.baseline-tag{display:inline-flex;align-items:center;min-height:21px;padding:3px 7px;border:1px solid var(--line2);border-radius:6px;background:var(--bg2);color:var(--muted);font:8px var(--mono);letter-spacing:.07em}
+.comparison-table td>p{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.72}
+.comparison-table .glyphchemy-cell{background:rgba(130,86,238,.075);border-left:1px solid rgba(167,139,250,.16)}
+.comparison-cell-head{display:flex;align-items:baseline;gap:7px;margin-bottom:9px}
+.comparison-cell-head strong{color:var(--cyan);font-size:23px;line-height:1;letter-spacing:-.04em}
+.comparison-cell-head span{color:var(--muted);font-size:9px}
+.comparison-patches{display:flex;align-items:flex-start;align-content:flex-start;gap:5px;flex-wrap:wrap;max-height:116px;overflow:auto;padding:1px 3px 4px 0;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.comparison-patch{display:inline-flex;align-items:center;max-width:100%;padding:4px 7px;border:1px solid rgba(127,224,181,.22);border-radius:6px;background:rgba(127,224,181,.07);color:var(--text);font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.comparison-patch.is-on:before{content:"✓";margin-right:5px;color:var(--green);font-weight:900}
+.comparison-patch.is-off{border-color:rgba(245,199,120,.26);background:rgba(245,199,120,.08)}
+.comparison-patch.is-off:before{content:"○";margin-right:5px;color:var(--amber);font-weight:900}
+.comparison-loading,.comparison-empty{font-size:10px;color:var(--dim);font-style:italic}
+.delivery-pill{display:inline-flex;padding:5px 8px;border:1px solid rgba(112,228,238,.25);border-radius:7px;background:rgba(112,228,238,.08);color:var(--cyan);font:9px var(--mono);letter-spacing:.04em}
+.comparison-table .delivery-caveat{padding:8px 10px;border-left:2px solid var(--amber);border-radius:0 7px 7px 0;background:rgba(245,199,120,.055);font-size:10px}
+.comparison-table .delivery-caveat strong{color:var(--amber)}
+.comparison-footnotes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.comparison-footnotes>div{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.footnote-icon{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;color:var(--cyan);font-size:11px;font-weight:850}
+.comparison-footnotes>div:last-child .footnote-icon{color:var(--amber);border-color:rgba(245,199,120,.4)}
+.comparison-footnotes p{margin:0;color:var(--muted);font-size:10px;line-height:1.72}
+.comparison-footnotes strong{color:var(--text)}
+.comparison-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:15px;color:var(--dim);font:9px var(--mono)}
+.comparison-bottom .text-link{font:750 10px var(--sans);white-space:nowrap}
+@media(max-width:720px){.comparison-section{padding-top:65px}.comparison-intro-bar{align-items:flex-start;flex-direction:column}.comparison-legend{white-space:normal}.comparison-table{min-width:900px}.comparison-footnotes{grid-template-columns:1fr}.comparison-bottom{align-items:flex-start;flex-direction:column}.comparison-table thead th,.comparison-table tbody th,.comparison-table tbody td{padding:14px}}
+
+.comparison-scroll-hint{display:none;margin:0 0 7px;color:var(--dim);font-size:10px}
+.comparison-credit{margin:13px 0 0;color:var(--dim);font-size:9px;line-height:1.7}
+.comparison-credit a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.comparison-scroll-hint{display:block}}
