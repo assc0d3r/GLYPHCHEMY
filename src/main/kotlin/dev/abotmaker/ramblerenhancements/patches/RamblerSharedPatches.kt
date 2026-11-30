@@ -333,6 +333,24 @@ internal fun installAtMentionLifecycleHooks(context: BytecodePatchContext): Nati
             inputBundleClass = cls
         }
     }
+    // 18.8.x moved the "InputBundle.activate" tag off the class that actually carries the
+    // candidate update. When the tagged class has no usable update method, fall back to the
+    // class whose shape proves it (wrapper field + shows-candidates call + appending controller).
+    if (inputBundleClass == null || inputBundleClass!!.methods.none { method ->
+            isInputBundleCandidate(method, inputBundleClass!!.type, classByType)
+        }
+    ) {
+        val shaped = classByType.values.filter { cls ->
+            cls.methods.any { method -> isInputBundleCandidate(method, cls.type, classByType) }
+        }
+        if (shaped.size > 1) {
+            throw PatchException(
+                "FAIL-CLOSED: Multiple InputBundle-shaped classes found: " +
+                    shaped.joinToString { it.type },
+            )
+        }
+        shaped.firstOrNull()?.let { inputBundleClass = it }
+    }
     val resolvedClass = imeClassType
         ?: throw PatchException("FAIL-CLOSED: Could not find InputMethodService class with $inputViewType field")
     val resolvedField = inputViewFieldName!!
@@ -348,16 +366,8 @@ internal fun installAtMentionLifecycleHooks(context: BytecodePatchContext): Nati
 
     // 1. Resolve InputBundle.textCandidatesUpdated(Z)V (K) + wrapper/controller/candidate types
     // Uniquely identified on InputBundle as the (Z)V method that calls wrapper.p()Z and controller.l(Z)V.
-    val textCandidatesMethod = bundleDef.methods.singleOrNull { m ->
-        m.parameterTypes.map { it.toString() } == listOf("Z") &&
-            m.returnType == "V" &&
-            m.implementation?.instructions?.any { insn ->
-                insn.opcode == Opcode.INVOKE_VIRTUAL && run {
-                    val mr = (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
-                        ?.reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference
-                    mr != null && mr.parameterTypes.isEmpty() && mr.returnType == "Z"
-                }
-            } == true
+    val textCandidatesMethod = bundleDef.methods.firstOrNull { m ->
+        isInputBundleCandidate(m, bundleType, classByType)
     } ?: throw PatchException(
         "FAIL-CLOSED: Could not find InputBundle.textCandidatesUpdated(Z)V on $bundleType",
     )
@@ -1795,4 +1805,57 @@ internal fun Element.androidAttr(localName: String): String? {
 
 internal fun Element.setAndroidAttr(localName: String, value: String) {
     setAttributeNS(ANDROID_NS, "android:$localName", value)
+}
+
+/**
+ * True for the `InputBundle` member that publishes the candidate list: it takes a `Z`, returns
+ * nothing, reads a wrapper object off the bundle, asks that wrapper whether candidates are shown
+ * (`()Z`) and owns a controller whose append method takes `(List, <candidate>, Z)`.
+ *
+ * 18.8.x has more than one `(Z)V` method on the bundle, so an exact-one match on the bare
+ * signature resolves nothing; this shape is what makes the owner unique.
+ */
+private fun isInputBundleCandidate(
+    method: com.android.tools.smali.dexlib2.iface.Method,
+    bundleType: String,
+    classByType: Map<String, ClassDef>,
+): Boolean {
+    if (method.parameterTypes.map { it.toString() } != listOf("Z")) return false
+    if (method.returnType != "V") return false
+    val instructions = method.implementation?.instructions?.toList() ?: return false
+    val wrapperType = instructions.mapNotNull { insn ->
+        if (insn.opcode == Opcode.IGET_OBJECT) {
+            (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+                ?.reference as? FieldReference
+        } else {
+            null
+        }
+    }.firstOrNull { it.definingClass == bundleType }?.type ?: return false
+    val controllerType = instructions.mapNotNull { insn ->
+        if (insn.opcode == Opcode.IGET_OBJECT) {
+            (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+                ?.reference as? FieldReference
+        } else {
+            null
+        }
+    }.firstOrNull { it.definingClass == wrapperType }?.type ?: return false
+    val showsCandidates = instructions.any { insn ->
+        insn.opcode == Opcode.INVOKE_VIRTUAL && run {
+            val reference = (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+                ?.reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference
+            reference != null &&
+                reference.definingClass == wrapperType &&
+                reference.parameterTypes.isEmpty() &&
+                reference.returnType == "Z"
+        }
+    }
+    if (!showsCandidates) return false
+    val controller = classByType[controllerType] ?: return false
+    return controller.methods.any { controllerMethod ->
+        controllerMethod.returnType == "V" &&
+            controllerMethod.parameterTypes.size == 3 &&
+            controllerMethod.parameterTypes[0].toString() == "Ljava/util/List;" &&
+            controllerMethod.parameterTypes[1].toString().startsWith("L") &&
+            controllerMethod.parameterTypes[2].toString() == "Z"
+    }
 }

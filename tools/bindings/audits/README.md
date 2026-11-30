@@ -980,8 +980,8 @@ Deviations, stated plainly:
   ``FAIL-CLOSED: Could not find InputBundle.textCandidatesUpdated(Z)V on Laeoo;``. Turning off the
   seven `RamblerEnhancementsPatches` defaults still failed (`applied=74 failed=1`), and so did also
   turning off the two `RamblerBanglaPatches` ones (`applied=72 failed=1`); only after the five
-  NlMorphe defaults were turned off as well did a default run come back green (`applied=67
-  failed=0`).
+  NlMorphe defaults were turned off as well did a default run come back green, with a report of
+  `applied=67 failed=0`.
 - What that does *not* prove: an explicit selection of the repo's 67 default patches plus all
   fourteen vendored ones applies cleanly (`applied=77 failed=0`), so the earlier failure is not
   simply "Rambler cannot coexist with the default set" — it lives in one of the vendored defaults
@@ -1015,3 +1015,41 @@ nothing here is a device claim, only an apply claim.
 - What does exist is `Enable accessibility layout`, which flips Gboard's built-in accessibility
   deck and is now proven to apply (above). That is a different feature from a features-menu focus
   fix, and the README describes it as the flag flip it is.
+
+### At-mention strip and SwiftKey re-casing on 18.8.1
+
+Selecting **At-Mention & Email Strip Suggestions** on its own failed closed:
+
+  ERROR: Failed: RamblerSharedPatches.ramblerSharedExtensionPatch
+  PatchException: FAIL-CLOSED: Could not find InputBundle.textCandidatesUpdated(Z)V on Laeoo;
+
+Root cause, proven from the stock dex rather than guessed: the vendored resolver finds the bundle
+by the string literal `InputBundle.activate`, which on 18.8.1 lands on `Laeoo;`. That class has two
+`(Z)V` methods (`c`, `f`) and neither calls a no-arg `()Z` on the wrapper, so the vendored
+exact-one match found nothing. `Laeoo;` is a holder: the candidate update lives one hop away, on
+the wrapper `Laeoi;` (`Laeoo;->c` reads `Laeoo;-><wrapper>` as `Laeoi;`).
+
+Fix: `RamblerSharedPatches.kt` no longer matches on the bare signature. A new
+`isInputBundleCandidate` requires the real shape -- a `Z` parameter, no return, a wrapper field
+defined on the bundle, a no-arg `()Z` call on that wrapper, and a controller whose append method
+takes `(List, <candidate>, Z)` -- and discovery falls back to the class that satisfies it when the
+tagged class does not. That is the same shape this fork's native
+`GboardAtMentionSuggestionStripPatch` resolves on, which is why the native patch always applied
+while the vendored one did not.
+
+Evidence after the fix:
+- at-mention strip alone: `INFO: Applying 1 patches...` / `INFO: Applied: At-Mention & Email Strip
+  Suggestions`, `failed=0`.
+- suite plus strip: `INFO: Applying 15 patches...`, 15 `INFO: Applied:` lines, and a report of
+  `applied=15 failed=0`.
+- default run unchanged: `applied=67 failed=0`.
+- greedy selection of everything (82 requested): `applied=78 failed=0` -- the earlier
+  `textCandidatesUpdated` failure no longer reproduces.
+- dex read-back of `dist/rambler-full-18.8.1.apk` (`classes5.dex`, Gboard's own classes):
+  `Laeoi;->K` calls `RamblerAtMentionStripRuntime->onTextCandidatesUpdated(Object,Z)Z`,
+  `Laeos;->ah` calls `trySupplyNativeCandidatesFromDelegate(Object,I)Z`, and
+  `Lafae;->onStartInputView` / `onWindowHidden` / `ramblerBanglaAtMentionSelection` carry the IME
+  hooks. `RamblerSwiftKeyStripRecase` ships in `classes9.dex` (11 methods), so the re-casing
+  runtime is inside the patched APK.
+- Still unproven: what the strip actually shows and whether Shift re-casing feels right on a
+  device. This is an apply-and-wiring claim.

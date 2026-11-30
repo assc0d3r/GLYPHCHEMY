@@ -286,6 +286,13 @@ Open this page on your Android phone and smash this button:
 </details>
 
 <details>
+<summary><b>At-Mention & Email Strip Suggestions</b> <code>at-mention-strip</code> • <i>⚠️ OFF BY DEFAULT</i></summary>
+<br>
+
+> Puts @mentions, email addresses and the words you are midway through into the native suggestion strip, and makes Shift re-case the whole strip SwiftKey-style instead of only the word you already typed. Mentions, addresses, digits, Bangla and emoji are deliberately left alone by the re-casing.
+</details>
+
+<details>
 <summary><b>Enable accessibility layout</b> <code>enable-accessibility-layout</code></summary>
 <br>
 
@@ -453,8 +460,8 @@ Ported from [abotmaker's Gboard Rambler Enhancements](https://github.com/abotmak
 </details>
 
 > **Heads-up on the launcher icon:** the upstream project does not ship its Rambler Bangla icon assets, so we skip that override and keep Gboard's stock icon rather than point the manifest at a missing `@mipmap`.
-> **Opt-in on purpose.** Shipping them on by default changed what a plain run selects — and that run failed closed while resolving an `InputBundle` member in Rambler's shared extension. With the suite left off by default, a stock run is unchanged (67 patches, 0 failures), selecting the suite applies all fourteen cleanly, and adding the suite on top of the default set also applies (77 patches, 0 failures).
-> **What is proven:** all ten resolve and apply on 18.8.1 (14 patches applied, 0 failed, dex read-back shows the voice-bar hooks inside Gboard's own classes). No on-device run yet — the bar's look, per-app rules, contact seeding, and the dialog screens are unverified in the wild.
+> **Opt-in on purpose.** The suite stays off by default so a plain run keeps the shape it had before the port (67 patches, 0 failures). Selecting it is one action: the fourteen switches apply together (15 patches with the at-mention strip, 0 failures), and so does a deliberately greedy 82-patch selection (78 applied, 0 failures).
+> **What is proven:** all ten resolve and apply on 18.8.1 (15 patches applied with the at-mention strip, 0 failed). Dex read-back shows the voice-bar hooks and the strip's hooks inside Gboard's own obfuscated classes, and the SwiftKey re-casing runtime ships in the merged dex. No on-device run yet — the bar's look, per-app rules, contact seeding, the strip's content and the dialog screens are unverified in the wild.
 
 <br>
 
