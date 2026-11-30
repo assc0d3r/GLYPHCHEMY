@@ -31,9 +31,11 @@ internal val ramblerCustomEndpointResourcePatch = resourcePatch(
 @Suppress("unused")
 val ramblerCustomEndpointPatch = bytecodePatch(
     name = "Rambler Custom Endpoint",
-    description = "Adds a Google Rambler / self-hosted gateway switch to Rambler voice typing. " +
-        "When the custom endpoint is on, the mic key and Spacebar long-press stream audio only to " +
-        "your Protocol v1 STT + LLM / Voxtral gateway. Off by default.",
+    description = "Points Rambler at your own speech server instead of Google's: with the switch " +
+        "on, the mic key and Spacebar long-press stream audio to a Protocol v1 STT + LLM / Voxtral " +
+        "gateway you host, check its health first, and show its transcript and errors in an overlay. " +
+        "Off until you set the endpoint. Port of Zioyre's gboard-rambler-custom-endpoint. Requires " +
+        "Rambler voice typing.",
     default = true,
 ) {
     compatibleWith(gboardCompatibility18_8())
