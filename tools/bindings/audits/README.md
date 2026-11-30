@@ -919,3 +919,17 @@ Deviations, stated plainly:
 - Deletion is strictly `item_type = 0`; pinned rows (`item_type = 1`) are untouched by construction.
 - No device run: the button's placement in the header and the delete tap path are unverified on-screen;
   the runtime swallows failures, so a mis-timed sync degrades to no button rather than a crash.
+## Spell Checker Chips (18.8.1)
+
+Ported from `smartworldarafath/Gboard_Pro` (`GboardSpellCheckerChipsPatch`). Two gates hide the
+inline suggestion chips: a platform build check and a wrapper that repeats it. Both are opened.
+
+- Class resolution: `classDefByOrNull { ClassDef }` (full method info) matching
+  `(Landroid/content/Context;Landroid/view/textservice/TextServicesManager;)Z`.
+- Hook 1: `sget SDK_INT / const/16 0x1f / if-lt :jasondev_spell_supported / const/4 v0,1 / return v0`,
+  label anchored on the original first instruction; requires `registerCount >= 2`.
+- Hook 2: the `(Context)Z` gate that calls a sibling `(Context)Z` is rewritten to forward to it;
+  requires `registerCount >= 1`.
+- CLI proof: `INFO: Applied: Spell Checker Chips` (exclusive run, stock 18.8.1).
+- Unproven: on-device chip rendering and the add-to-dictionary row; the argument-order and SDK
+  constants are upstream's, not re-derived here.
