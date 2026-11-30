@@ -513,6 +513,23 @@ together.
 | iOS QWERTY layout | **Ported and applying.** Two blockers stood in the way: the cache-key fingerprint, and a resource-id table that 18.8.1 did not have. Both are resolved below. |
 | iOS flick layout | **Ported and applying.** Same two blockers, same fixes. |
 
+### Remove Google components: the two names that missed
+
+The ported list is Noam's, read on 18.5.4, and on 18.8.1 it first logged "Removed 14 of 16".
+Neither missing entry is absent from the build; both were spelled differently:
+
+| reviewed name | what 18.8.1 declares |
+| --- | --- |
+| `...replaycache.sanitycheckeval.nwpp13n.examplestoreservice.NWPSanityCheckEvalExampleStoreService` | `...NwpSanityCheckEvalExampleStoreService`: the acronym is lower-case in both the 18.6.3 and the 18.8.1 manifest, so the reviewed list had a typo rather than a stale name. |
+| `com.google.gms.learning.internal.training.InAppTrainingService` | `com.google.android.gms.learning.internal.training.InAppTrainingService`: the package moved to `com.google.android.gms`; the same move left `InAppJobService`, which is not on the list. |
+
+The list keeps all 16 and now removes 16 of 16 from a stock 18.8.1 manifest. In a whole-suite run
+it removes 5, because "Block App Hijacking" (on by default) takes the other 11 first - both
+patches remove Phenotype, training-cache and Play-adjacent components. The log therefore names
+what was removed and what was already absent, so a future rename shows up as a name instead of
+only lowering a count, and the fail-closed check keeps its meaning: after both patches run, no
+reviewed component may still be declared.
+
 ### The OCR runtime is still 18.6.3-only
 
 `Enable OCR / Scan Text` now applies on 18.8.1, but only its bytecode and resource halves. The
