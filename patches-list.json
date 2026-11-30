@@ -1,5 +1,5 @@
 {
-  "version": "1.0.60",
+  "version": "1.0.61",
   "patches": [
     {
       "name": "Glide Trail Customization",
@@ -1002,6 +1002,30 @@
       "name": "At-mention suggestions",
       "description": "Learn the @handles and email domains you type and offer them in Gboard's own suggestion strip. Ported from Rambler Bangla (MIT).",
       "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Gboard Default (Gradient) Listening Bar",
+      "description": "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent, keeping Gboard's geometry, fade and visibility.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Candidate Emoji Vibrancy",
+      "description": "Draws emoji in the suggestion strip at full opacity with vivid colours instead of inheriting the translucent secondary candidate text colour.",
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

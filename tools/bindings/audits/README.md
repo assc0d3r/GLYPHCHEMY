@@ -843,3 +843,54 @@ kept its body in the base. Nothing injects into the six `(I)V` setters, so the 1
 member is not guessed at and is no longer validated.
 
 Register call: `Lmpq;->g(Lmmm;Z)V` is `Laajh;->g(Laadr;Z)V`, called from `Laajx;->b()`.
+
+
+## Candidate Emoji Vibrancy (18.8.1)
+
+Ported from smartworldarafath/Gboard_Pro (`features/emoji`). The strip's emoji are drawn by
+`Lcom/google/android/libraries/inputmethod/widgets/text/AutoCenterScaleTextView;` through the same
+`TextPaint` the view colours from the candidate's text style, so a secondary candidate hands the
+emoji the faded colour and the bitmap glyphs read muddy. The upstream hook finds the `setColor`
+call in `onDraw(Landroid/graphics/Canvas;)V`, reads the paint register out of that five-register
+invoke, and calls `GboardCandidateEmojiRuntime->adjustCandidatePaint(TextView, TextPaint)` right
+after it; the runtime re-asserts alpha 255 when the text carries emoji codepoints.
+
+The 18.8.1 method was found by name and signature rather than by shape because the class is a
+library widget whose name survives obfuscation. Read back from the patched APK, `onDraw` is:
+
+```
+23: INVOKE_VIRTUAL ...AutoCenterScaleTextView;->getPaint
+25: INVOKE_VIRTUAL ...AutoCenterScaleTextView;->getCurrentTextColor
+27: INVOKE_VIRTUAL Landroid/text/TextPaint;->setColor
+28: INVOKE_STATIC Ldev/jason/gboardpatches/extension/emoji/GboardCandidateEmojiRuntime;->adjustCandidatePaint
+35: INVOKE_VIRTUAL Landroid/graphics/Canvas;->drawText
+```
+
+so the opacity fix lands between the colour the view chose and the draw that consumes it. The patch
+throws when the class, the method, or the `setColor` call is missing, and no-ops when the runtime
+call is already present.
+
+## Gboard Default (Gradient) Listening Bar (18.8.1)
+
+Written here rather than imported: Rambler Bangla v32.6.5 ships a `GboardDefaultBarRenderer` but
+nothing in it ever selects a second look, so the draw path is ours. The bar is an AGSL
+`RuntimeShader`; the patch finds it as the only `RuntimeShader` subclass whose methods mention
+`featuredRoundedRect` and `globalAlpha` (18.8.1: `Lkun;`), then finds the `Drawable` holding a
+field of that shader type (`Lkul;`) and replaces every `Canvas` draw call in its
+`draw(Landroid/graphics/Canvas;)V` with `GboardGradientBarRuntime->draw(Drawable, Canvas)`.
+
+Every pass is replaced, not just the first: Gboard paints the band, its glow and its core in four
+separate `drawRoundRect` calls, and leaving any of them in place lets a solid pass paint over the
+gradient. Read back from the patched APK, all four call sites invoke the runtime:
+
+```
+47: INVOKE_STATIC .../GboardGradientBarRuntime;->draw
+62: INVOKE_STATIC .../GboardGradientBarRuntime;->draw
+79: INVOKE_STATIC .../GboardGradientBarRuntime;->draw
+105: INVOKE_STATIC .../GboardGradientBarRuntime;->draw
+```
+
+Replacing instructions rather than the method body keeps every Gboard decision about geometry, fade
+and visibility. Known deviation: the runtime ignores the shader's `globalAlpha` uniform, so the
+bar's fade-in and fade-out are approximated rather than reproduced. Unproven: no device run, so the
+painted result on screen is unverified.
