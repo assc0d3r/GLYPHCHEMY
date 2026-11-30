@@ -285,6 +285,13 @@ Open this page on your Android phone and smash this button:
 > Surfaces Gboard's spell checker in the suggestion strip, so a misspelled word offers its correction as a tappable chip with an add-to-dictionary row behind it.
 </details>
 
+<details>
+<summary><b>Enable accessibility layout</b> <code>enable-accessibility-layout</code></summary>
+<br>
+
+> Turns on Gboard's own accessibility keyboard layout — the wider, simplified deck Google ships for motor-impaired typing but leaves switched off. This flips the flag; the layout itself is still Google's.
+</details>
+
 <br>
 
 ### 🎙️ Voice & Intelligence (Local + Cloud)

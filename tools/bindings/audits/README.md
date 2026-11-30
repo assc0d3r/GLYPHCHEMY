@@ -996,3 +996,20 @@ current bundle, not assumed: `INFO: Applying 6 patches...` followed by
 keyboard, Remove Google components, Spell Checker Chips, and Toolbar Round Chips, with
 `applied=6 failed=0`. The README gained one plain-language entry per feature from that run;
 nothing here is a device claim, only an apply claim.
+
+### Queue rows closed: Clipboard Sync and the accessibility menu
+
+- **Clipboard Sync** is already in this fork as **Web Clipboard** (`features/webclipboard/`, four
+  sub-patches plus the `webclipboard` extension runtime), not a missing port. Re-proven on the
+  stock 18.8.1 APK in the same run as the accessibility layout: `INFO: Applying 2 patches...`,
+  `INFO: Applied: Enable accessibility layout`, `INFO: Applied: Web Clipboard`, and a report of
+  `applied=2 failed=0`.
+- **Accessibility Features Menu** cannot be ported from what is available. A workspace-wide
+  content search for `FeaturesMenu`, `features_menu`, and `FeaturesMenuAccessibility` returns 0
+  hits; the cached upstream inventories (`tmp/nl-morphe-patches`, `tmp/upstream-dev`,
+  `tmp/gboard-upstream`, `tmp/gsamsung-upstream`) contain no such patch, and Gboard_Pro publishes
+  compiled `.mpp` bundles only (its `patches/` directory holds no Kotlin sources), so there is no
+  selector set to re-resolve against 18.8.1. It is not offered rather than shipped inert or faked.
+- What does exist is `Enable accessibility layout`, which flips Gboard's built-in accessibility
+  deck and is now proven to apply (above). That is a different feature from a features-menu focus
+  fix, and the README describes it as the flag flip it is.
