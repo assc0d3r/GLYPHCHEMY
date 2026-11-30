@@ -133,7 +133,7 @@ Open this page on your Android phone and smash this button:
 
 ---
 
-## 🧩 The Patch Stash (89 Patches)
+## 🧩 The Patch Stash (100 Patches)
 
 > *🏷️ Badges marked `⚠️ OFF BY DEFAULT` mean the patch changes core package names, locks network access, or activates shell bridges. Turn them on intentionally.*
 
@@ -333,6 +333,80 @@ Open this page on your Android phone and smash this button:
 | **Key Mapper Bridge** | Reconnects Shizuku system automation when halted | `⚠️ Opt-In` |
 
 </div>
+
+---
+
+### 🧬 Rambler Enhancements (Voice Workbench)
+
+Ported from [abotmaker's Gboard Rambler Enhancements](https://github.com/abotmaker/gboard-rambler-enhancements) and retargeted at 18.8.1. Everything here rides on Gboard's Rambler voice mode, so pair it with **Advanced Voice Typing**; these switches are independent and opt-in.
+
+<details>
+<summary><b>Rambler Waveform Animation</b> <code>rambler-waveform</code> • <i>Listening + Processing FX</i></summary>
+<br>
+
+> Swaps Rambler's plain light bar for animated styles. **While you speak:** Hex Dot Scope (a braided dot oscilloscope), Hex Android Wave (a seven-row scrolling sine wave), or Gboard Default. **After you stop, while it transcribes:** Flow, Pulse, or Sweep. Listening and Processing colors are set separately, with strip-vs-halo tracing, dot spacing, glow, and voice-response tuning. The bar is also drawn on Android 10–12, where Gboard normally has none.
+</details>
+
+<details>
+<summary><b>Rambler Custom Instructions</b> <code>rambler-instructions</code></summary>
+<br>
+
+> Keeps a standing style prompt for Rambler (tone, format, length) plus per-app rules: pick apps by name from a searchable list, give each its own instruction or behavior override, and mute the ones you never want rewritten.
+</details>
+
+<details>
+<summary><b>Rambler Personal Dictionary</b> <code>rambler-dictionary</code></summary>
+<br>
+
+> Feeds Rambler a personal word list so names and jargon come out right, with a live toggle, add/remove/clear, and `.txt` import-export.
+</details>
+
+<details>
+<summary><b>Rambler Cursor-Aware Editing</b> <code>rambler-cursor-editing</code></summary>
+<br>
+
+> Rambler edits the text you selected instead of the whole field, so "make this shorter" only touches the highlighted sentence.
+</details>
+
+<details>
+<summary><b>Rambler App Context</b> <code>rambler-app-context</code></summary>
+<br>
+
+> Tells Rambler which app it is dictating into, so a chat gets casual text and a mail client gets something more formal without you saying so.
+</details>
+
+<details>
+<summary><b>Rambler Contact Names</b> <code>rambler-contacts</code></summary>
+<br>
+
+> Seeds the dictionary from your address book so dictated names land spelled correctly, instead of Gboard inventing a phonetic guess.
+</details>
+
+<details>
+<summary><b>Rambler Productivity Tools</b> <code>rambler-productivity</code> • <i>Trigger + Quick Actions</i></summary>
+<br>
+
+> The suite around Rambler: long-press Spacebar to start dictation, smart search bars, a toolbar button, Fix &amp; Learn, snippets, find-and-replace, and dictation stats and history with JSON backup.
+</details>
+
+<details>
+<summary><b>Toolbar &amp; Revert Extras</b> <code>rambler-toolbar-extras</code></summary>
+<br>
+
+> Adds the Rambler access point to the toolbar ordering catalog and keeps Gboard's revert/undo reachable while dictation is active.
+</details>
+
+<details>
+<summary><b>Bangla engines</b> <code>rambler-bangla</code></summary>
+<br>
+
+> Rambler Bangla's script policy and phonetic/multilingual input, for dictating Bangla with loanword spelling fixes.
+</details>
+
+> **Heads-up on the launcher icon:** the upstream project does not ship its Rambler Bangla icon assets, so we skip that override and keep Gboard's stock icon rather than point the manifest at a missing `@mipmap`.
+> **What is proven:** all of the above resolve and apply on 18.8.1 (13 patches applied, 0 failed, dex read-back shows the voice-bar hooks inside Gboard's own classes). No on-device run yet — the bar's look, per-app rules, contact seeding, and the dialog screens are unverified in the wild.
+
+<br>
 
 ---
 

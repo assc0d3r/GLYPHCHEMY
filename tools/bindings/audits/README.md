@@ -933,3 +933,42 @@ inline suggestion chips: a platform build check and a wrapper that repeats it. B
 - CLI proof: `INFO: Applied: Spell Checker Chips` (exclusive run, stock 18.8.1).
 - Unproven: on-device chip rendering and the add-to-dictionary row; the argument-order and SDK
   constants are upstream's, not re-derived here.
+
+## Rambler Enhancements port (18.8.1)
+
+Vendored from `abotmaker/gboard-rambler-enhancements` as `dev.abotmaker.ramblerenhancements`
+(5 `.kt` files, 237 KB) plus its extension sources, with the module's own
+`rambler-enhancements.rve` replacing the 2.6 MB runtime dex (now 4.1 MB, 593 source files).
+Their `COMPATIBILITY_GBOARD` listed `18.5.4` (verified) and `18.8.0` (experimental), so every
+patch printed `Skipping "...": incompatible with ... 18.8.1.1022711984-beta-arm64-v8a` and the run
+ended at `INFO: Applying 0 patches...`. Adding the 18.8.1 build as an experimental target is what
+turned the bundle from inert to selectable here.
+
+- CLI proof (exclusive, waveform only): `INFO: Applying 1 patches...` /
+  `INFO: Applied: Rambler Waveform Animation`, report `failedPatches: []`.
+- CLI proof (all Rambler patches): `INFO: Applying 13 patches...`, 13 `INFO: Applied:` lines,
+  `failedPatches: []` -- App Context, Bangla Lite Script Policy, Bangla Phonetic & Multilingual
+  Engine, Contact Names, Cursor-Aware Editing, Custom Instructions, Personal Dictionary,
+  Productivity Tools, Toolbar & Revert Extras, plus the four lowercase NlMorphe companions.
+- Dex read-back of `dist/rambler-all-18.8.1.apk`, modified-classes dex (`classes5.dex`, 130 KB),
+  i.e. Gboard's own obfuscated classes, not just the runtime dex:
+  - `Lkvv;->W`: `INVOKE_STATIC RamblerWaveformRuntime;->onAttach(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V`
+  - `Lkvv;->o`: `INVOKE_STATIC RamblerLegacyWaveformRuntime;->onSessionStart()V`
+  - `Lkvv;->r`: `INVOKE_STATIC_RANGE ...onListeningLevel(Ljava/lang/Object;I)V`
+  - `Lkvv;->g`: `INVOKE_STATIC_RANGE ...onProcessing(Ljava/lang/Object;)V`
+  - `Lkvv;->aj`, `Lkvv;->k`: `INVOKE_STATIC_RANGE ...onStop(Ljava/lang/Object;)V`
+  - `Lkul;->draw`: `INVOKE_STATIC RamblerWaveformRuntime;->maybeDraw(Landroid/graphics/drawable/Drawable;Landroid/graphics/Canvas;)Z`
+  - `Lkux;->f`: `INVOKE_STATIC RamblerWaveformRuntime;->onSpeechLevel(ILandroid/graphics/drawable/Drawable;Landroid/view/View;)V`
+- The merged extension dex (`classes6.dex`) carries `HexDotScope*` and `HexAndroidWave*`
+  renderers/simulations, so the styles exist inside the patched APK.
+
+Deviations, stated plainly:
+- Upstream ships no `patches/src/main/resources` tree (a recursive tree of `main` has zero
+  `rambler-bangla` paths), yet `ramblerSharedSettingsResourcePatch` demands nine launcher-icon
+  assets. It threw `Missing Rambler Bangla launcher icon resource:` and took the whole Rambler
+  settings surface down with it. Our copy reports the missing assets and skips the icon override
+  instead, so Gboard keeps its stock launcher icon and the settings screen survives.
+- The imported runtimes are upstream code, not reimplementations; the only edits are the added
+  compatibility target and the fail-soft icon copy.
+- No device run: the bar painting, color prefs, per-app rules, contact seeding, and the dialog
+  screens are unverified. The remaining vendored patches are proven to *apply*, not to *work*.
