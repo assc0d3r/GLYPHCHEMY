@@ -459,7 +459,7 @@ patch reports; later bindings in the same patch may have moved too.
 | Rounded Keyboard Panel | `Lrjv;->a:[F`. Many classes declare an `a:[F`, so the theme style-array holder has to be identified from its consumers first. |
 | Parakeet personal dictionary | Stops on a runtime check rather than a method target: `m()[B depends on the Lite recognizer`. |
 | Parakeet voice typing | Reaches the same check: `m()[B depends on the Lite recognizer`. |
-| Rambler contact names | `Expected one voice correction list import, found 0` - the import call it matches is not present in 18.8.1. |
+| Rambler contact names | Historical, from the native attempt: `Expected one voice correction list import, found 0` - the import call it matches is not present in 18.8.1. Superseded by the vendored port below, whose `Rambler Contact Names` does apply. |
 
 Re-check any of them with:
 
@@ -950,6 +950,8 @@ turned the bundle from inert to selectable here.
   `failedPatches: []` -- App Context, Bangla Lite Script Policy, Bangla Phonetic & Multilingual
   Engine, Contact Names, Cursor-Aware Editing, Custom Instructions, Personal Dictionary,
   Productivity Tools, Toolbar & Revert Extras, plus the four lowercase NlMorphe companions.
+- CLI proof (after the suite became opt-in, whole suite selected): `INFO: Applying 14 patches...`,
+  14 `INFO: Applied:` lines including `Rambler Waveform Animation`, `applied=14 failed=0`.
 - Dex read-back of `dist/rambler-all-18.8.1.apk`, modified-classes dex (`classes5.dex`, 130 KB),
   i.e. Gboard's own obfuscated classes, not just the runtime dex:
   - `Lkvv;->W`: `INVOKE_STATIC RamblerWaveformRuntime;->onAttach(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V`
