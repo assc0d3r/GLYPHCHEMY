@@ -3,6 +3,7 @@ package dev.zioyre.ramblercustomendpoint.patches
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import dev.jason.gboardpatches.patches.gboard.ramblerVoiceTyping
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
 
@@ -39,7 +40,7 @@ val ramblerCustomEndpointPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(gboardCompatibility18_8())
-    dependsOn(gboardPatchesExtensionCarrierPatch, ramblerCustomEndpointResourcePatch)
+    dependsOn(ramblerVoiceTyping, gboardPatchesExtensionCarrierPatch, ramblerCustomEndpointResourcePatch)
 
     execute {
         val targets = DynamicResolver.resolveAll(PatchContextClassIndex(this))
