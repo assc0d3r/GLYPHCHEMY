@@ -191,6 +191,20 @@ Open this page on your Android phone and smash this button:
 </details>
 
 <details>
+<summary><b>Toolbar Round Chips</b> <code>toolbar-round-chips</code> • <i>Pill Toolbar</i></summary>
+<br>
+
+> Rounds off the toolbar's square suggestion chips into pills and re-centers their label, so the strip above the keys reads as one calm row instead of a row of boxes.
+</details>
+
+<details>
+<summary><b>Candidate Emoji Vibrancy</b> <code>candidate-emoji-vibrancy</code> • <i>Full-Color Predictions</i></summary>
+<br>
+
+> Restores full color to emoji in the suggestion strip and paints the listening bar with a gradient that follows the theme, instead of the washed-out grey placeholders.
+</details>
+
+<details>
 <summary><b>Immersive Landscape Deck</b> <code>immersive-landscape</code></summary>
 <br>
 
@@ -257,6 +271,20 @@ Open this page on your Android phone and smash this button:
 > Delivers continuous, crisp physical haptic ticks for every character eaten while holding down backspace, snapping shut the millisecond you hit the start of the field.
 </details>
 
+<details>
+<summary><b>Split Keyboard</b> <code>split-keyboard</code></summary>
+<br>
+
+> Splits the deck in two so thumbs can reach both halves on a wide phone or tablet, with Gboard's own split layout preserved rather than a shrunken copy.
+</details>
+
+<details>
+<summary><b>Spell Checker Chips</b> <code>spell-checker-chips</code></summary>
+<br>
+
+> Surfaces Gboard's spell checker in the suggestion strip, so a misspelled word offers its correction as a tappable chip with an add-to-dictionary row behind it.
+</details>
+
 <br>
 
 ### 🎙️ Voice & Intelligence (Local + Cloud)
@@ -308,6 +336,13 @@ Open this page on your Android phone and smash this button:
 </details>
 
 <details>
+<summary><b>Clear Unpinned Clipboard Button</b> <code>clear-unpinned-clipboard</code> • <i>⚠️ OFF BY DEFAULT</i></summary>
+<br>
+
+> Adds a one-tap trash button to the clipboard panel that deletes every unpinned item while leaving pinned entries alone. Off by default, because a clear-all button next to your history is not something to hand someone unwittingly.
+</details>
+
+<details>
 <summary><b>Inline Calculator</b> <code>inline-calculator</code></summary>
 <br>
 
@@ -333,6 +368,13 @@ Open this page on your Android phone and smash this button:
 | **Key Mapper Bridge** | Reconnects Shizuku system automation when halted | `⚠️ Opt-In` |
 
 </div>
+
+<details>
+<summary><b>Remove Google Components</b> <code>remove-google-components</code></summary>
+<br>
+
+> Drops the Google dependency surface Gboard does not need on a de-Googled phone (Play Services hooks, telemetry writers, and Play-only components) while leaving the keyboard itself intact. Pair it with **Disable Play Services** for the full effect.
+</details>
 
 ---
 

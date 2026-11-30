@@ -987,3 +987,12 @@ Deviations, stated plainly:
   diagnosed bug.
 - Opt-in is therefore the safe shape regardless: a stock run is unchanged (67 patches, 0
   failures) and the suite is one selection away (`INFO: Applying 14 patches...`, 14 `INFO: Applied:`).
+
+### 18.8.1 re-check of the published stash
+
+Six features landed earlier in this fork were re-proven on the stock 18.8.1 APK against the
+current bundle, not assumed: `INFO: Applying 6 patches...` followed by
+`INFO: Applied:` for Candidate Emoji Vibrancy, Clear Unpinned Clipboard Button, Enable split
+keyboard, Remove Google components, Spell Checker Chips, and Toolbar Round Chips, with
+`applied=6 failed=0`. The README gained one plain-language entry per feature from that run;
+nothing here is a device claim, only an apply claim.
