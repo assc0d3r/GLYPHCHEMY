@@ -266,7 +266,14 @@ public final class GboardPatchesBackupManager {
         if (selectedModuleIds == null || selectedModuleIds.isEmpty()) {
             throw new IllegalArgumentException("Select at least one module to restore");
         }
-        LinkedHashSet<String> remaining = new LinkedHashSet<>(selectedModuleIds);
+        // A backup taken before the Snippets & Scripts rename selects the legacy module id; it is
+        // the same module, so accept it here as well as during import.
+        LinkedHashSet<String> remaining = new LinkedHashSet<>();
+        for (String selectedModuleId : selectedModuleIds) {
+            if (selectedModuleId != null) {
+                remaining.add(canonicalModuleId(selectedModuleId));
+            }
+        }
         List<BackupModuleDescriptor> selected = new ArrayList<>();
         for (BackupModuleDescriptor descriptor : MODULE_CATALOG) {
             if (remaining.remove(descriptor.logicalId)) {
