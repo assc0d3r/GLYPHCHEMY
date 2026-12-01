@@ -36,15 +36,13 @@ for arg in "$@"; do
     esac
 done
 
-if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
-    :
-elif [ -x "${HOME}/.local/jdk-21/bin/java" ]; then
-    export JAVA_HOME="${HOME}/.local/jdk-21"
-elif command -v java >/dev/null 2>&1; then
-    :
-else
-    echo "Error: Java 21+ is required but not found." >&2
-    exit 1
+if [ -z "${JAVA_HOME:-}" ] || [ ! -x "${JAVA_HOME}/bin/java" ]; then
+    if [ -x "${HOME}/.local/jdk-21/bin/java" ]; then
+        export JAVA_HOME="${HOME}/.local/jdk-21"
+    elif ! command -v java >/dev/null 2>&1; then
+        echo "Error: Java 21+ is required but not found." >&2
+        exit 1
+    fi
 fi
 
 if [ ! -f "${EXT_DIR}/local.properties" ] &&
