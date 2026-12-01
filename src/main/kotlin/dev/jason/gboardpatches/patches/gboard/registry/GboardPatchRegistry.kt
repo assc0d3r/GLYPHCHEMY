@@ -118,6 +118,7 @@ import dev.srwi.gintype.patches.gboard.registry.gintypeThiccTopBarPatch
 import dev.srwi.gintype.patches.gboard.registry.gintypeTypingEffectsPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadPreferencePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardhistory.gboardClipboardHistoryPatch
+import dev.jason.gboardpatches.patches.gboard.features.crashreporter.gboardCrashReporterPatch
 import dev.jason.gboardpatches.patches.gboard.features.bottomrow.gboardSpaceBarRowHeightPatch
 
 @Suppress("unused")
@@ -1063,6 +1064,7 @@ object GboardPublishedPatchCatalog {
         gboardRemoveGoogleComponentsPublicPatch,
         gboardClipboardHistoryPublicPatch,
         gboardSpaceBarRowHeightPublicPatch,
+        gboardCrashReporterPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {

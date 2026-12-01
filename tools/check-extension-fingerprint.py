@@ -28,6 +28,7 @@ EXTENSION = ROOT / "extension"
 MODULES = {
     "extension": "gboard-patches.rve",
     "rambler-enhancements": "rambler-enhancements.rve",
+    "gintype": "gintype.rve",
 }
 
 # Build configuration that changes what ends up in both dexes (AGP, plugin version, Kotlin/JDK

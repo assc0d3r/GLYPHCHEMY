@@ -67,10 +67,14 @@ echo "=== Building Gboard extension dex ==="
 echo "=== Building Rambler Enhancements extension dex ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:rambler-enhancements:syncExtension --console=plain
 
+echo "=== Building GinType extension dex ==="
+"${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:gintype:syncExtension --console=plain
+
 # module build output <-> committed dex
 MODULES=(
     "extensions/extension/build/morphe/extensions/gboard-patches.rve:src/main/extensions/gboard-patches.rve"
     "extensions/rambler-enhancements/build/morphe/extensions/rambler-enhancements.rve:src/main/extensions/rambler-enhancements.rve"
+    "extensions/gintype/build/morphe/extensions/gintype.rve:src/main/extensions/gintype.rve"
 )
 
 # `python` on Windows may be the Store alias stub, which exists but cannot run.
