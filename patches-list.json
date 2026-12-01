@@ -1133,18 +1133,6 @@
       "options": []
     },
     {
-      "name": "AMOLED Dark Keyboard",
-      "description": "Adds a live Settings toggle (off by default) to turn Gboard's Material You dark keyboard surfaces pure AMOLED black (#000000) while preserving stock dark gray contrast whenever turned off, and leaving the light theme, accent colors, and key faces unchanged. Ported from nl-morphe-patches for Gboard 18.5.4.",
-      "use": false,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.5.4.993608717-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
       "name": "At-Mention & Email Strip Suggestions",
       "description": "Native Gboard suggestion-strip personalized @handle and email domain suggestions: renders directly inside Gboard's own themed suggestion bar (zero floating overlay; matches AMOLED Dark, Material You, Frosted Glass & Custom Themes), learns typed/sent/dictated @mentions (e.g. @grok, @claude) without fixed standalone defaults, supports native drag-up-to-remove and Settings add/manage, and stays fail-closed in password/incognito fields for Gboard 18.5.4.",
       "use": false,
@@ -1181,18 +1169,6 @@
       "options": []
     },
     {
-      "name": "Rambler App Context",
-      "description": "Enables sharing the active app name, input type, and field hint with Gboard Rambler (credited to nl-morphe-patches) with a live toggle in Rambler Enhancements. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
-      "use": false,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.5.4.993608717-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
       "name": "Rambler Bangla Lite Script Policy",
       "description": "Fail-closed, SHA-256 fingerprint-guarded Bengali Unicode script policy for Gboard Rambler / Jetson Lite cleanup. Replaces the unconditional Hinglish/Banglish Romanization override with native-script preservation for bn-BD, bn-IN, and bn-Beng while preserving explicit bn-Latn Romanization. Verified on Gboard 18.5.4.",
       "use": false,
@@ -1219,44 +1195,6 @@
     {
       "name": "Rambler Contact Names",
       "description": "Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
-      "use": false,
-      "dependencies": [
-        "Rambler Personal Dictionary"
-      ],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.5.4.993608717-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Rambler Cursor-Aware Editing",
-      "description": "Enables cursor-aware editing, selected-text-only spoken edits, optional post-edit reselection (off by default, credited to nl-morphe-patches), and a live Append-only dictation toggle with clean cursor-boundary spacing. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
-      "use": false,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.5.4.993608717-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Rambler Custom Instructions",
-      "description": "Enables persistent custom style/formatting instructions for Gboard Rambler (credited to nl-morphe-patches) with Per-app custom instructions (named app rules, searchable app picker, and disabled apps) in Gboard Settings -> Voice typing -> Rambler voice typing and Rambler Enhancements. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
-      "use": false,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.5.4.993608717-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Rambler Personal Dictionary",
-      "description": "Enables Gboard Rambler's UserFeatureCache MUSE_STATS personal voice dictionary (credited to nl-morphe-patches) with a live Use dictionary words toggle plus add, import/export (.txt), remove, and clear controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
       "use": false,
       "dependencies": [],
       "compatiblePackages": {

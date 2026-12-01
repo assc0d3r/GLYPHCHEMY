@@ -103,42 +103,6 @@ val ramblerWaveformAnimationPatch = bytecodePatch(
 }
 
 @Suppress("unused")
-val ramblerCustomInstructionsPatch = bytecodePatch(
-    name = "Rambler Custom Instructions",
-    description = "Enables persistent custom style/formatting instructions for Gboard Rambler (credited to nl-morphe-patches) with Per-app custom instructions (named app rules, searchable app picker, and disabled apps) in Gboard Settings -> Voice typing -> Rambler voice typing and Rambler Enhancements. $VERSION_NOTE",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(
-        ramblerSharedExtensionPatch,
-        ramblerSharedSettingsResourcePatch,
-        ramblerCustomInstructionsResourcePatch,
-    )
-
-    execute {
-        RamblerPatchStateStore.state(this).selectedFeatures.add(RamblerFeature.CUSTOM_INSTRUCTIONS)
-    }
-}
-
-@Suppress("unused")
-val ramblerPersonalDictionaryPatch = bytecodePatch(
-    name = "Rambler Personal Dictionary",
-    description = "Enables Gboard Rambler's UserFeatureCache MUSE_STATS personal voice dictionary (credited to nl-morphe-patches) with a live Use dictionary words toggle plus add, import/export (.txt), remove, and clear controls. $VERSION_NOTE",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(
-        ramblerSharedExtensionPatch,
-        ramblerSharedSettingsResourcePatch,
-        ramblerPersonalDictionaryResourcePatch,
-    )
-
-    execute {
-        RamblerPatchStateStore.state(this).selectedFeatures.add(RamblerFeature.PERSONAL_DICTIONARY)
-    }
-}
-
-@Suppress("unused")
 val ramblerContactNamesPatch = bytecodePatch(
     name = "Rambler Contact Names",
     description = "Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. $VERSION_NOTE",
@@ -146,7 +110,7 @@ val ramblerContactNamesPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
-        ramblerPersonalDictionaryPatch,
+        ramblerPersonalDictionaryResourcePatch,
         ramblerSharedExtensionPatch,
         ramblerSharedSettingsResourcePatch,
         ramblerContactNamesResourcePatch,
@@ -154,94 +118,6 @@ val ramblerContactNamesPatch = bytecodePatch(
 
     execute {
         RamblerPatchStateStore.state(this).selectedFeatures.add(RamblerFeature.CONTACT_NAMES)
-    }
-}
-
-@Suppress("unused")
-val ramblerCursorEditingPatch = bytecodePatch(
-    name = "Rambler Cursor-Aware Editing",
-    description = "Enables cursor-aware editing, selected-text-only spoken edits, optional post-edit reselection (off by default, credited to nl-morphe-patches), and a live Append-only dictation toggle with clean cursor-boundary spacing. $VERSION_NOTE",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(
-        ramblerSharedExtensionPatch,
-        ramblerSharedSettingsResourcePatch,
-        ramblerCursorEditingResourcePatch,
-    )
-
-    execute {
-        val state = RamblerPatchStateStore.state(this)
-        state.selectedFeatures.add(RamblerFeature.CURSOR_EDITING)
-
-        val agentic = state.agenticTargets ?: RamblerDynamicResolver.resolveAgenticExtension(this)
-            .also { state.agenticTargets = it }
-        val spacing = state.appendSpacingTargets
-            ?: RamblerDynamicResolver.resolveAppendSpacingTargets(this, agentic.extensionClass)
-                .also { state.appendSpacingTargets = it }
-
-        val helperBody = """
-            :start
-            invoke-static {}, $FLAG_RUNTIME_TYPE->isAppendOnlyEnabled()Z
-            move-result v0
-            if-eqz v0, :commit
-            const/4 v0, 0x1
-            const/4 v1, 0x0
-            invoke-interface {p0, v0, v0, v1}, ${spacing.pcnType}->${spacing.surroundingMethodName}(III)${spacing.pdxType}
-            move-result-object v2
-            if-eqz v2, :commit
-            invoke-virtual {v2}, ${spacing.pdxType}->${spacing.beforeCursorMethodName}()$CHAR_SEQUENCE_TYPE
-            move-result-object v3
-            invoke-virtual {v2}, ${spacing.pdxType}->${spacing.afterCursorMethodName}()$CHAR_SEQUENCE_TYPE
-            move-result-object v4
-            invoke-static {v3, v4, p1}, $FLAG_RUNTIME_TYPE->adjustAppendSpacing($CHAR_SEQUENCE_TYPE$CHAR_SEQUENCE_TYPE$CHAR_SEQUENCE_TYPE)$CHAR_SEQUENCE_TYPE
-            move-result-object v5
-            if-eqz v5, :commit
-            move-object p1, v5
-            :end
-            .catch Ljava/lang/Throwable; {:start .. :end} :failed
-            goto :commit
-            :failed
-            move-exception v0
-            :commit
-            const/4 v0, 0x0
-            invoke-interface {p0, v0, v0, p1}, ${spacing.pcnType}->${spacing.commitMethodName}(II$CHAR_SEQUENCE_TYPE)Z
-            move-result v0
-            return v0
-        """.trimIndent()
-
-        spacing.extensionClass.addHelperMethodIfMissing(
-            name = APPEND_COMMIT_HELPER,
-            parameterTypes = listOf(spacing.pcnType, CHAR_SEQUENCE_TYPE),
-            returnType = "Z",
-            accessFlags = AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-            registerCount = 8,
-            body = helperBody,
-        )
-
-        spacing.targetMethod.replaceInstruction(
-            spacing.callIndex,
-            "invoke-static {v${spacing.pcnRegister}, v${spacing.textRegister}}, " +
-                "${spacing.extensionClass.type}->$APPEND_COMMIT_HELPER(${spacing.pcnType}$CHAR_SEQUENCE_TYPE)Z",
-        )
-    }
-}
-
-@Suppress("unused")
-val ramblerAppContextPatch = bytecodePatch(
-    name = "Rambler App Context",
-    description = "Enables sharing the active app name, input type, and field hint with Gboard Rambler (credited to nl-morphe-patches) with a live toggle in Rambler Enhancements. $VERSION_NOTE",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(
-        ramblerSharedExtensionPatch,
-        ramblerSharedSettingsResourcePatch,
-        ramblerAppContextResourcePatch,
-    )
-
-    execute {
-        RamblerPatchStateStore.state(this).selectedFeatures.add(RamblerFeature.APP_CONTEXT)
     }
 }
 

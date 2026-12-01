@@ -45,31 +45,6 @@ private val AMOLED_SURFACE_TOKENS = listOf(
 )
 
 @Suppress("unused")
-val gboardAmoledDarkKeyboardPatch = bytecodePatch(
-    name = "AMOLED Dark Keyboard",
-    description = "Adds a live Settings toggle (off by default) to turn Gboard's Material You dark " +
-        "keyboard surfaces pure AMOLED black (#000000) while preserving stock dark gray contrast " +
-        "whenever turned off, and leaving the light theme, accent colors, and key faces unchanged. " +
-        "Ported from nl-morphe-patches for Gboard 18.5.4.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-    dependsOn(
-        ramblerSharedExtensionPatch,
-        ramblerSharedSettingsResourcePatch,
-    )
-
-    execute {
-        RamblerPatchStateStore.state(this).selectedFeatures.add(RamblerFeature.AMOLED_DARK_KEYBOARD)
-        val targets = resolveAmoledPaletteTargets(this)
-        targets.constructor.applyAmoledDarkPalette(
-            isLightField = targets.isLightField,
-            surfaceFields = targets.surfaceFields,
-        )
-    }
-}
-
-@Suppress("unused")
 val gboardClipboardReorderPatch = bytecodePatch(
     name = "Clipboard Drag-to-Reorder",
     description = "Enables tap-and-hold drag-to-reorder on Gboard 18.5.4's clipboard grid/list " +

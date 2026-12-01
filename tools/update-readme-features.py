@@ -28,7 +28,7 @@ GROUPS = [
         "AMOLED dark keyboard", "Key Shape Selection", "Frosted Glass", "G Logo on Spacebar", "Custom Theme",
         "Change emoji size", "Glass Panel", "Glass Press Effect", "Immersive Keyboard", "Theme Follows Dark Mode",
         "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects",
-        "Toolbar Round Chips", "AMOLED Dark Keyboard",
+        "Toolbar Round Chips",
     ]),
     ("⌨️ Typing, editing & suggestions", "Gesture typing, deletion controls, candidate handling, haptics and text-entry behaviour.", [
         "Backspace Repeat Haptic Feedback", "Multilingual Suggestion", "Close Proactive Suggestions",
@@ -40,9 +40,8 @@ GROUPS = [
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
         "Rambler stop after silence", "Rambler voice typing", "Rambler Custom Endpoint", "Advanced Voice Typing",
-        "Use Bluetooth Microphone", "Rambler Waveform Animation", "Rambler Personal Dictionary",
-        "Rambler Custom Instructions", "Rambler Contact Names", "Rambler Cursor-Aware Editing",
-        "Rambler App Context", "Rambler Bangla Phonetic & Multilingual Engine",
+        "Use Bluetooth Microphone", "Rambler Waveform Animation", "Rambler Contact Names",
+        "Rambler Bangla Phonetic & Multilingual Engine",
     ]),
     ("✍️ Writing, language & text tools", "Writing assistance, scan-to-text, autofill, grammar, smart suggestions and translation behaviour.", [
         "AI Writing Tools", "Enable OCR / Scan Text", "Enable Inline Autofill Suggestions", "Grammar Checker",

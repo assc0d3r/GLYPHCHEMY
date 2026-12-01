@@ -16,9 +16,9 @@
   </a>
   <!-- PATCH-STATS:START -->
   <img src="https://img.shields.io/badge/MANIFEST-1.0.63-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-100-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/PATCHES-95-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
   <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-67-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-33-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-28-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -42,7 +42,7 @@ This README focuses on the feature inventory. Patch names, ON/OFF defaults, summ
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.63` · **100 patches** · **67 ON by default** · **33 OFF by default**
+**Manifest:** `1.0.63` · **95 patches** · **67 ON by default** · **28 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -71,7 +71,6 @@ Theme creation, key styling, blur, transparency, animated feedback and keyboard 
 | **Candidate Emoji Vibrancy** | 🟢 **ON** | Draws emoji in the suggestion strip at full opacity with vivid colours instead of inheriting the translucent secondary candidate text colour. |
 | **Typing Effects** | 🟠 **OFF** | Visual typing effects: rainbow swipe trail, glitter particles and tap/release explosions, each tunable in Settings. Ported from GinType (srwi/GinType, GPLv3). |
 | **Toolbar Round Chips** | 🟢 **ON** | Draw adaptive circular backgrounds behind the top toolbar icons and keep a fixed chip behind the menu grid button. Both toggles live in Gboard Patches settings. |
-| **AMOLED Dark Keyboard** | 🟠 **OFF** | Adds a live Settings toggle (off by default) to turn Gboard's Material You dark keyboard surfaces pure AMOLED black (#000000) while preserving stock dark gray contrast whenever turned off, and leaving the light theme, accent colors, and key faces unchanged. Ported from nl-morphe-patches for Gboard 18.5.4. |
 
 ### ⌨️ Typing, editing & suggestions
 
@@ -112,11 +111,7 @@ Rambler integration, voice dictionaries, spoken editing, custom endpoints and mi
 | **Advanced Voice Typing** | 🟢 **ON** | Enables Advanced Voice Typing with automatic punctuation, and separately enables automatic punctuation for Traditional Chinese voice typing, which does not support Advanced Voice Typing. |
 | **Use Bluetooth Microphone** | 🟢 **ON** | Enables Gboard Voice typing → Use Bluetooth microphone, exposing the setting for paired microphone routing. |
 | **Rambler Waveform Animation** | 🟠 **OFF** | Replaces Gboard Rambler's light bar with Hex by Anomaly's animations. Listening (while you speak): Hex Dot Scope (braided dot oscilloscope), Hex Android Wave (7-row scrolling sine wave), or Gboard Default. Processing (after you stop speaking while transcribing): Flow, Pulse, or Sweep. Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
-| **Rambler Personal Dictionary** | 🟠 **OFF** | Enables Gboard Rambler's UserFeatureCache MUSE_STATS personal voice dictionary (credited to nl-morphe-patches) with a live Use dictionary words toggle plus add, import/export (.txt), remove, and clear controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
-| **Rambler Custom Instructions** | 🟠 **OFF** | Enables persistent custom style/formatting instructions for Gboard Rambler (credited to nl-morphe-patches) with Per-app custom instructions (named app rules, searchable app picker, and disabled apps) in Gboard Settings -> Voice typing -> Rambler voice typing and Rambler Enhancements. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
-| **Rambler Contact Names** | 🟠 **OFF** | Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. **Requires:** `Rambler Personal Dictionary`. |
-| **Rambler Cursor-Aware Editing** | 🟠 **OFF** | Enables cursor-aware editing, selected-text-only spoken edits, optional post-edit reselection (off by default, credited to nl-morphe-patches), and a live Append-only dictation toggle with clean cursor-boundary spacing. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
-| **Rambler App Context** | 🟠 **OFF** | Enables sharing the active app name, input type, and field hint with Gboard Rambler (credited to nl-morphe-patches) with a live toggle in Rambler Enhancements. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
+| **Rambler Contact Names** | 🟠 **OFF** | Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
 | **Rambler Bangla Phonetic & Multilingual Engine** | 🟠 **OFF** | Adds the full Rambler Bangla V29.3+ post-ASR Bengali phonetic & multilingual dictation engine: one-language-per-sentence AUTO routing, Avro-derived 2,265-pair Tier-1 normalization, CMUdict-derived English loanword transliteration in Bangla (e.g. company -> কোম্পানি), protected spans (#hashtags, @handles, URLs, emails, times), Unicode NFC normalization, fail-closed sensitive-field bypass, and native Settings toggles. Verified on Gboard 18.5.4. |
 
 ### ✍️ Writing, language & text tools
@@ -205,8 +200,8 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **14 / 100 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **86 / 100 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 95 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **86 / 95 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
