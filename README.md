@@ -279,6 +279,8 @@ The prebuilt extension dexes (`src/main/extensions/*.rve`) are compiled from `ex
 ./tools/build-extension.sh --update   # rewrite the committed .rve files after a source change
 ```
 
+The `extension-dex` job in `.github/workflows/build.yml` runs the same check on every push and pull request, so a source change that never reached the dex fails in review. That job needs `read:packages` on the Morphe Gradle plugin, which is only published to GitHub Packages; it reads that from the `MORPHE_GPR_TOKEN` secret and warns instead of failing when the secret is unavailable.
+
 The feature tables in this README are generated from `patches-list.json`. After regenerating the manifest, refresh the README tables with:
 
 ```bash
