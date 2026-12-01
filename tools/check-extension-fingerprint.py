@@ -69,6 +69,19 @@ def module_inputs(module: str) -> list[pathlib.Path]:
     return files
 
 
+def normalized_bytes(data: bytes) -> bytes:
+    """Content that does not depend on the checkout's line endings.
+
+    This repository is developed on Windows (CRLF working tree) and checked out on Linux CI (LF),
+    so hashing the raw bytes would make the first pull request fail on every platform but the one
+    that regenerated the fingerprint. Text is hashed with LF endings; binaries (anything with a NUL
+    byte) are hashed as they are, since a rewrite could change what the dex compiles.
+    """
+    if b"\0" in data:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
 def fingerprint(module: str) -> tuple[str, list[str]]:
     digest = hashlib.sha256()
     names: list[str] = []
@@ -77,7 +90,7 @@ def fingerprint(module: str) -> tuple[str, list[str]]:
         names.append(rel)
         digest.update(rel.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(normalized_bytes(path.read_bytes()))
         digest.update(b"\0")
     return digest.hexdigest(), names
 
@@ -100,7 +113,7 @@ def render(dex: str, value: str, count: int) -> str:
     return (
         "# Fingerprint of the sources compiled into this dex; refresh with\n"
         "# ./tools/build-extension.sh --update (or --write on this script).\n"
-        f"{value}  {dex}  ({count} source files)\n"
+        f"{value}  {dex}  ({count} source files, LF-normalized)\n"
     )
 
 
