@@ -46,7 +46,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-          cache: false
+          # No cache input: this workflow has no Python dependency cache to configure.
 
       - name: Regenerate feature inventory from patches-list.json
         run: python3 tools/update-readme-features.py
@@ -79,7 +79,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-          cache: false
+          # No cache input: this workflow has no Python dependency cache to configure.
 
       - name: Regenerate README from the latest main manifest
         run: python3 tools/update-readme-features.py
