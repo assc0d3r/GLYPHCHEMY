@@ -170,13 +170,18 @@ jobs:
         env:
           GPR_USER: ${{ github.actor }}
           GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN || secrets.GITHUB_TOKEN }}
-          # Separate name so the probe can tell "no secret" from "secret refused"; it is the same
-          # value as GPR_TOKEN when the secret exists.
+          # Separate names so the probe can tell "no secret" from "secret refused", and which of the
+          # two credentials GPR_TOKEN actually holds.
           MORPHE_GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           if [[ -z "${MORPHE_GPR_TOKEN:-}" ]]; then
             echo "::warning::MORPHE_GPR_TOKEN is not set, so this run only has GITHUB_TOKEN."
+          elif [[ "${GPR_TOKEN}" == "${GITHUB_TOKEN:-}" ]]; then
+            echo "MORPHE_GPR_TOKEN is set but is identical to GITHUB_TOKEN; the secret holds the wrong value."
+          else
+            echo "using the MORPHE_GPR_TOKEN secret (not GITHUB_TOKEN)"
           fi
           # What the token can do, without printing it: a classic token reports its scopes here, a
           # fine-grained token reports none and needs the Packages permission instead. Both the user
