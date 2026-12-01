@@ -287,7 +287,13 @@ python3 tools/check-extension-fingerprint.py           # verify
 python3 tools/check-extension-fingerprint.py --write   # re-pin after a rebuild (build-extension.sh --update does this for you)
 ```
 
-The `extension-dex` job is the deeper check — it rebuilds and byte-compares both dexes. It needs `read:packages` on the Morphe Gradle plugin, which is only published to GitHub Packages, so it reads that from the `MORPHE_GPR_TOKEN` secret and warns instead of failing when the secret is unavailable.
+The `extension-dex` job is the deeper check — it rebuilds and byte-compares both dexes. Its outcome is not the same thing as that gate passing, because it depends on access it may not have:
+
+- The build runs against compileSdk 36, so the job installs `platforms;android-36` and `build-tools;36.0.0` into the runner's preinstalled SDK.
+- The `app.morphe.patches` Gradle plugin is only published to GitHub Packages under `MorpheApp`, and `maven.pkg.github.com` answers **401** to both an anonymous request and the workflow's own `GITHUB_TOKEN`. The job therefore probes the plugin's POM with `secrets.MORPHE_GPR_TOKEN`, and only builds when that probe returns 200.
+- Without the secret — and on every pull request from a fork, which is given no secrets at all — the probe falls back to `GITHUB_TOKEN`, gets 401, and the job **skips the build with a warning** rather than failing. On `main` that warning is the difference between "the dexes are byte-identical to their sources" and "nobody checked".
+
+To make the job real, create a repository secret named `MORPHE_GPR_TOKEN` whose value is a **classic** personal access token with the `read:packages` scope (Settings → Developer settings → Personal access tokens → Tokens (classic); the account must also be able to read the `MorpheApp` registry package). A token without that scope is indistinguishable from `GITHUB_TOKEN` here: GitHub Packages answers 401 and the job skips. The fingerprint gate above needs no secret and fails the build job on drift regardless.
 
 The feature tables in this README are generated from `patches-list.json`. After regenerating the manifest, refresh the README tables with:
 

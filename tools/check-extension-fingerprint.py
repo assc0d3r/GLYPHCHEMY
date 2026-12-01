@@ -44,28 +44,41 @@ SKIP_DIRS = {"build", ".gradle", "local.properties", ".idea"}
 SKIP_SUFFIXES = {".iml"}
 SKIP_NAMES = {"local.properties"}
 
+FORMAT = "extension-fingerprint-v2"
+
+
+def input_key(path: pathlib.Path) -> str:
+    """A platform-independent file order.
+
+    Path objects sort differently on Windows (case-insensitive, backslashes) and POSIX
+    (case-sensitive), so sorting them directly gives the same files in a different order on a
+    Linux runner than on a Windows checkout, and the digest differs while the file count matches.
+    Order every input by its repository-relative slash path instead.
+    """
+    return path.relative_to(ROOT).as_posix()
+
 
 def module_inputs(module: str) -> list[pathlib.Path]:
-    """Every file whose content decides the module's dex."""
+    """Every file whose content decides the module's dex, in a stable order."""
     files: list[pathlib.Path] = []
     base = EXTENSION / "extensions" / module
-    for path in sorted(base.rglob("*")):
+    for path in base.rglob("*"):
         if not path.is_file():
             continue
-        rel = path.relative_to(ROOT).as_posix()
         parts = set(path.relative_to(base).parts)
         if parts & SKIP_DIRS:
             continue
         if path.name in SKIP_NAMES or path.suffix in SKIP_SUFFIXES:
             continue
         # Unit tests and their fixtures are not part of the shipped dex.
-        if "src/test" in rel:
+        if "src/test" in path.relative_to(ROOT).as_posix():
             continue
         files.append(path)
     for rel in SHARED_INPUTS:
         candidate = ROOT / rel
         if candidate.is_file():
             files.append(candidate)
+    files.sort(key=input_key)
     return files
 
 
@@ -84,6 +97,10 @@ def normalized_bytes(data: bytes) -> bytes:
 
 def fingerprint(module: str) -> tuple[str, list[str]]:
     digest = hashlib.sha256()
+    # Tagged so a later change to what is hashed invalidates old values instead of silently
+    # comparing two different schemes.
+    digest.update(FORMAT.encode("utf-8"))
+    digest.update(b"\0")
     names: list[str] = []
     for path in module_inputs(module):
         rel = path.relative_to(ROOT).as_posix()
@@ -113,7 +130,7 @@ def render(dex: str, value: str, count: int) -> str:
     return (
         "# Fingerprint of the sources compiled into this dex; refresh with\n"
         "# ./tools/build-extension.sh --update (or --write on this script).\n"
-        f"{value}  {dex}  ({count} source files, LF-normalized)\n"
+        f"{value}  {dex}  ({count} source files, LF, path-sorted)\n"
     )
 
 

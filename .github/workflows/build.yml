@@ -132,8 +132,14 @@ jobs:
           java-version: '21'
           cache: gradle
 
+      # The action installs "tools platform-tools" by default, and the `tools` package no longer
+      # exists in the modern SDK repository, so it died with "Failed to find package 'tools'" and an
+      # sdkmanager exit code of 1 before this job's own steps ran. Install only packages that still
+      # exist; the platform and build-tools come from the next step.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       # The modules take compileSdk/targetSdk 36 from the Morphe Gradle plugin's defaults, so the
       # platform has to be present before Gradle configures them.
