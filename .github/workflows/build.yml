@@ -170,6 +170,9 @@ jobs:
         env:
           GPR_USER: ${{ github.actor }}
           GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN || secrets.GITHUB_TOKEN }}
+          # Separate name so the probe can tell "no secret" from "secret refused"; it is the same
+          # value as GPR_TOKEN when the secret exists.
+          MORPHE_GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN }}
         run: |
           set -euo pipefail
           if [[ -z "${MORPHE_GPR_TOKEN:-}" ]]; then
