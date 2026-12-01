@@ -172,6 +172,17 @@ jobs:
           GPR_TOKEN: ${{ secrets.MORPHE_GPR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          if [[ -z "${MORPHE_GPR_TOKEN:-}" ]]; then
+            echo "::warning::MORPHE_GPR_TOKEN is not set, so this run only has GITHUB_TOKEN."
+          fi
+          # What the token can do, without printing it: a classic token reports its scopes here, a
+          # fine-grained token reports none and needs the Packages permission instead. Both the user
+          # lookup and the POM probe use the same credential, so a 302 with a valid token means the
+          # token is fine but has no access to the MorpheApp package.
+          WHO="$(curl -s -o /dev/null -w '%{http_code}' -u "${GPR_USER}:${GPR_TOKEN}" https://api.github.com/user)"
+          SCOPES="$(curl -s -o /dev/null -D - -u "${GPR_USER}:${GPR_TOKEN}" https://api.github.com/user \
+            | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: //p')"
+          echo "token: user lookup HTTP ${WHO}; scopes: ${SCOPES:-none reported (fine-grained token or invalid credential)}"
           POM="https://maven.pkg.github.com/MorpheApp/registry/app/morphe/patches/app.morphe.patches.gradle.plugin/2.1.2/app.morphe.patches.gradle.plugin-2.1.2.pom"
           STATUS="$(curl -s -o /dev/null -w '%{http_code}' -u "${GPR_USER}:${GPR_TOKEN}" "${POM}")"
           if [[ "${STATUS}" == "200" ]]; then
@@ -184,10 +195,23 @@ jobs:
           # No redirect is followed on purpose: a token without package access is answered with 302
           # to the sign-in page, and following it would turn that refusal into an HTML 200.
           case "${STATUS}" in
-            301|302|303|307|308) echo "::warning::GitHub Packages redirected to sign-in: the available token (MORPHE_GPR_TOKEN, else GITHUB_TOKEN) has no read access to the MorpheApp package." ;;
+            301|302|303|307|308)
+              echo "::warning::GitHub Packages redirected to sign-in: the credential was accepted by the API (HTTP ${WHO}) but cannot read MorpheApp/registry."
+              if [[ -n "${MORPHE_GPR_TOKEN:-}" && "${SCOPES}" != *read:packages* ]]; then
+                echo "::warning::MORPHE_GPR_TOKEN does not carry the read:packages scope (scopes: ${SCOPES:-none})."
+              else
+                echo "::warning::The token carries read:packages, so the account behind it needs read access to the MorpheApp package (org membership or package visibility)."
+              fi
+              ;;
             401|403|404) echo "::warning::The available token (MORPHE_GPR_TOKEN, else GITHUB_TOKEN) was refused with HTTP ${STATUS}." ;;
           esac
-          echo "::warning::Create the MORPHE_GPR_TOKEN repository secret holding a classic personal access token with the read:packages scope to make this job gate the dexes."
+          if [[ -z "${MORPHE_GPR_TOKEN:-}" ]]; then
+            echo "::warning::Create the MORPHE_GPR_TOKEN repository secret holding a classic personal access token with the read:packages scope to make this job gate the dexes."
+          elif [[ "${SCOPES}" != *read:packages* ]]; then
+            echo "::warning::Replace the MORPHE_GPR_TOKEN secret with a classic personal access token that carries read:packages; the current one does not."
+          else
+            echo "::warning::The MORPHE_GPR_TOKEN token has read:packages, so the account behind it needs read access to the MorpheApp package itself."
+          fi
 
       - name: Build and verify both extension dexes
         if: steps.gpr.outputs.available == 'true'
