@@ -5,6 +5,10 @@
 #   ./tools/build-extension.sh            build, then fail if a committed .rve differs
 #   ./tools/build-extension.sh --update   build and overwrite the committed .rve files
 #
+# Both modes keep src/main/extensions/*.rve.fingerprint in step with the sources, so
+# tools/check-extension-fingerprint.py can catch an edited source on a pull request that cannot
+# reach the Android toolchain.
+#
 # A patch bundle ships the committed dex, not the Java sources, so a source edit that never
 # reached src/main/extensions/ would otherwise stay invisible until a device run. The
 # Snippets & Scripts / Second Toolbar Row unit tests run first, so a broken entry point fails
@@ -68,6 +72,20 @@ MODULES=(
     "extensions/rambler-enhancements/build/morphe/extensions/rambler-enhancements.rve:src/main/extensions/rambler-enhancements.rve"
 )
 
+# `python` on Windows may be the Store alias stub, which exists but cannot run.
+PYTHON=""
+for candidate in python3 python; do
+    if command -v "${candidate}" >/dev/null 2>&1 &&
+        "${candidate}" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON="${candidate}"
+        break
+    fi
+done
+if [ -z "${PYTHON}" ]; then
+    echo "Error: Python 3 is required to write the source fingerprints." >&2
+    exit 1
+fi
+
 status=0
 for mapping in "${MODULES[@]}"; do
     built="${EXT_DIR}/${mapping%%:*}"
@@ -92,5 +110,13 @@ for mapping in "${MODULES[@]}"; do
         echo "ok: ${target#$REPO_DIR/} matches a fresh build ($(wc -c < "${target}") bytes)"
     fi
 done
+
+# The fingerprints are what the credential-free build job checks: they let a pull request catch an
+# edited source whose dex was never rebuilt, without Java, the Android SDK or Gradle.
+if [ "${UPDATE}" -eq 1 ]; then
+    "${PYTHON}" "${REPO_DIR}/tools/check-extension-fingerprint.py" --write
+else
+    "${PYTHON}" "${REPO_DIR}/tools/check-extension-fingerprint.py" || status=1
+fi
 
 exit "${status}"

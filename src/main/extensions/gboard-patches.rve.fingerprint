@@ -1,0 +1,3 @@
+# Fingerprint of the sources compiled into this dex; refresh with
+# ./tools/build-extension.sh --update (or --write on this script).
+96368a592698d27a3dc643a589c340b42125a1dff077ca77db6e07dd00ac4e4a  gboard-patches.rve  (481 source files)
