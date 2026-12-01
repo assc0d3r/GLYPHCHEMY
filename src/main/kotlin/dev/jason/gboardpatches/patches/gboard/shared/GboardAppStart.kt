@@ -17,7 +17,7 @@ fun applyPreferenceValuesFingerprint() = Fingerprint(
 )
 
 internal fun MutableMethod.callAtAppStart(descriptor: String) {
-    val registerCount = assertRegisterCount(
+    val registerCount = this.assertRegisterCount(
         APPLY_PREFERENCES_REGISTER_COUNT,
         APPLY_PREFERENCES,
     )
@@ -36,8 +36,8 @@ internal fun MutableMethod.callAtAppStart(descriptor: String) {
     addInstructions(0, "invoke-static { p0 }, $descriptor")
 }
 
-private fun assertRegisterCount(expected: Int, label: String): Int {
-    val actual = implementation?.registerCount ?: error("No implementation in $label")
+private fun MutableMethod.assertRegisterCount(expected: Int, label: String): Int {
+    val actual = this.implementation?.registerCount ?: error("No implementation in $label")
     check(actual == expected) { "$label register count $actual != $expected" }
     return actual
 }

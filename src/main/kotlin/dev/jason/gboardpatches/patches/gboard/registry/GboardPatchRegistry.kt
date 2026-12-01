@@ -120,6 +120,11 @@ import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCurs
 import dev.jason.gboardpatches.patches.gboard.features.clipboardhistory.gboardClipboardHistoryPatch
 import dev.jason.gboardpatches.patches.gboard.features.crashreporter.gboardCrashReporterPatch
 import dev.jason.gboardpatches.patches.gboard.features.bottomrow.gboardSpaceBarRowHeightPatch
+import dev.jason.gboardpatches.patches.gboard.features.appicon.gboardCustomAppIconResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.playstoreupdates.gboardDisablePlayStoreUpdatesResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardSmoothSuggestionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1059,6 +1064,11 @@ object GboardPublishedPatchCatalog {
         gintypeThiccTopBarPatch,
         gintypeCustomHoldPopupsPatch,
         gintypeTypingEffectsPatch,
+        gboardCustomAppIconResourcePatch,
+        gboardDisablePlayStoreUpdatesResourcePatch,
+        gboardTextShortcutsFeatureMarkerPatch,
+        gboardSmoothSuggestionsFeatureMarkerPatch,
+        gboardWhatsAppEnterFeatureMarkerPatch,
         gboardAtMentionSuggestionsPatch,
         gboardSwiftKeyModePatch,
         gboardRemoveGoogleComponentsPublicPatch,
