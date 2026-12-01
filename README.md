@@ -272,6 +272,13 @@ java -cp "libs/morphe-cli.jar:libs/gson.jar" tools/bindings/Inventory.java \
   patches-list.json
 ```
 
+The prebuilt extension dexes (`src/main/extensions/*.rve`) are compiled from `extension/`, and the bundle ships the committed dex rather than the Java sources. Rebuild and verify them with:
+
+```bash
+./tools/build-extension.sh            # fail if a committed .rve differs from its sources
+./tools/build-extension.sh --update   # rewrite the committed .rve files after a source change
+```
+
 The feature tables in this README are generated from `patches-list.json`. After regenerating the manifest, refresh the README tables with:
 
 ```bash
