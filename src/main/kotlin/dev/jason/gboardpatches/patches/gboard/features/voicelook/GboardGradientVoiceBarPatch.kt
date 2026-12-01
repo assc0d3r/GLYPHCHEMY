@@ -23,9 +23,11 @@ private const val GRADIENT_CALL =
 
 val gboardGradientVoiceBarPatch = bytecodePatch(
     name = "Gboard Default (Gradient) Listening Bar",
+    // Exclusive with Rambler Waveform Animation: both own the same draw(Canvas).
     description = "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead " +
         "of the flat theme accent: blue, purple, pink, red, orange, yellow, green, teal and blue, " +
-        "faded at both ends. The bar keeps Gboard's own geometry, fade and visibility.",
+        "faded at both ends. The bar keeps Gboard's own geometry, fade and visibility. " +
+        "Owns the bar exclusively: turn off Rambler Waveform Animation first.",
 ) {
     compatibleWith(Constants.COMPATIBILITY_GBOARD)
 
@@ -70,6 +72,19 @@ val gboardGradientVoiceBarPatch = bytecodePatch(
 
         val instructions = drawMethod.implementation?.instructions?.toList()
             ?: throw PatchException("$bar->draw has no implementation")
+        // Only one patch may own this bar. Rambler Waveform Animation draws into the very same
+        // draw(Canvas) and would paint over the gradient (or the gradient over its animation), so
+        // the second owner fails closed instead of silently double-patching.
+        val waveformOwnsBar = instructions.any { insn ->
+            val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+            ref != null && ref.definingClass == "Ldev/abotmaker/ramblerenhancements/RamblerWaveformRuntime;"
+        }
+        if (waveformOwnsBar) {
+            throw PatchException(
+                "Rambler Waveform Animation already owns Gboard's Rambler light bar; turn that " +
+                    "patch off to paint the bar with the GLIF gradient.",
+            )
+        }
         // Gboard paints the band, its glow and its core in separate Canvas passes; every one of
         // them is replaced, otherwise a later solid pass would paint over the gradient.
         val canvasDraws = instructions.withIndex().filter { (_, insn) ->

@@ -1062,7 +1062,7 @@
     },
     {
       "name": "Gboard Default (Gradient) Listening Bar",
-      "description": "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent: blue, purple, pink, red, orange, yellow, green, teal and blue, faded at both ends. The bar keeps Gboard's own geometry, fade and visibility.",
+      "description": "Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent: blue, purple, pink, red, orange, yellow, green, teal and blue, faded at both ends. The bar keeps Gboard's own geometry, fade and visibility. Owns the bar exclusively: turn off Rambler Waveform Animation first.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1230,7 +1230,7 @@
     },
     {
       "name": "Rambler Waveform Animation",
-      "description": "Replaces Gboard Rambler's light bar with Hex by Anomaly's animations. Listening (while you speak): Hex Dot Scope (braided dot oscilloscope), Hex Android Wave (7-row scrolling sine wave), or Gboard Default. Processing (after you stop speaking while transcribing): Flow, Pulse, or Sweep. Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+      "description": "Replaces Gboard Rambler's light bar with Hex by Anomaly's animations. Listening (while you speak): Hex Dot Scope (braided dot oscilloscope), Hex Android Wave (7-row scrolling sine wave), or Gboard Default. Processing (after you stop speaking while transcribing): Flow, Pulse, or Sweep. Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. Owns the bar exclusively: turn off Gboard Default (Gradient) Listening Bar first. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
       "use": false,
       "dependencies": [],
       "compatiblePackages": {

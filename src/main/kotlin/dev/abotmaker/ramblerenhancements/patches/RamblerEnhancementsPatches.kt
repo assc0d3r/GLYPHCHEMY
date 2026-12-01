@@ -7,6 +7,8 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val APPEND_COMMIT_HELPER = "ramblerEnhancementsAppendCommit"
 private const val CHAR_SEQUENCE_TYPE = "Ljava/lang/CharSequence;"
@@ -22,7 +24,8 @@ val ramblerWaveformAnimationPatch = bytecodePatch(
         "Processing (after you stop speaking while transcribing): Flow, Pulse, or Sweep. " +
         "Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). " +
         "Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). " +
-        "Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. $VERSION_NOTE",
+        "Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. " +
+        "Owns the bar exclusively: turn off Gboard Default (Gradient) Listening Bar first. $VERSION_NOTE",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -56,6 +59,19 @@ val ramblerWaveformAnimationPatch = bytecodePatch(
         }
         val firstDrawInstruction = drawImpl.instructions.firstOrNull()
             ?: throw PatchException("Rambler draw method has no instructions")
+        // Gboard Default (Gradient) Listening Bar rewrites the stock paint of this same
+        // draw(Canvas). Two owners would paint each other over, so the second one fails closed.
+        val gradientOwnsBar = drawImpl.instructions.any { insn ->
+            val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+            ref != null &&
+                ref.definingClass == "Ldev/jason/gboardpatches/extension/voicelook/GboardGradientBarRuntime;"
+        }
+        if (gradientOwnsBar) {
+            throw PatchException(
+                "Gboard Default (Gradient) Listening Bar already owns Gboard's Rambler light bar; " +
+                    "turn that patch off to hand the bar to the Hex animations.",
+            )
+        }
 
         targets.attachMethod.addInstructions(
             0,
