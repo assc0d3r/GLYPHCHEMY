@@ -207,9 +207,10 @@ val gboardSwiftKeyModePatch = bytecodePatch(
     description = "Mirror Gboard's Shift key into the suggestion strip: each tap cycles the " +
         "predictions for the word at the cursor lower → Title → UPPER, and the text changes only " +
         "when a suggestion is tapped. Gboard's own Shift and Caps Lock keep their stock behaviour. " +
-        "Also trims the space before punctuation and counts typing stats on the device. Needs the " +
-        "At-Mention & Email Strip Suggestions strip, which it selects for you. " +
-        "Ported from Rambler Bangla (MIT).",
+        "Also trims the space before punctuation and counts typing stats on the device. Select the " +
+        "At-Mention & Email Strip Suggestions patch with it: this one turns the strip's Shift " +
+        "re-casing on, but the hooks that draw the strip come from that patch, which is not " +
+        "selected for you. Ported from Rambler Bangla (MIT).",
     default = false,
 ) {
     compatibleWith(gboardCompatibility18_8())
