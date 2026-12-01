@@ -35,7 +35,7 @@ GROUPS = [
         "Keypress Vibration Intensity Control", "Swipe Down to Dismiss Keyboard", "English QWERTY Flick Case",
         "Smart bar case swipe", "Spacebar double-tap tab/undo", "Swipe Left to Delete", "Punctuation spacing",
         "Custom Hold Popups", "MultiGlide", "Thicc Top Bar", "At-mention suggestions", "Spell Checker Chips",
-        "At-Mention & Email Strip Suggestions",
+        "At-Mention & Email Strip Suggestions", "SwiftKey Mode",
     ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",

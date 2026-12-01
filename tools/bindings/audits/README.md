@@ -1050,9 +1050,11 @@ Evidence after the fix:
   `Laeos;->ah` calls `trySupplyNativeCandidatesFromDelegate(Object,I)Z`, and
   `Lafae;->onStartInputView` / `onWindowHidden` / `ramblerBanglaAtMentionSelection` carry the IME
   hooks.
-- `RamblerSwiftKeyStripRecase` / `RamblerSwiftKeyStripCase` used to ship in `classes9.dex` (11
-  methods). They have since been removed along with the rest of the Shift re-casing path: nothing
-  on 18.8.1 calls `setShiftCaseMode` with Title or UPPER, because the Shift driver was never
-  ported, so the re-casing could not fire and only the strip's @-mention and shortcut sources
-  remain.
+- `RamblerSwiftKeyStripRecase` / `RamblerSwiftKeyStripCase` ship in `classes9.dex` (11 methods).
+  They were briefly inert: the strip gates on `RamblerSwiftKeyStripCase.currentShiftCaseMode()`
+  and nothing on 18.8.1 called `setShiftCaseMode` with Title or UPPER. The missing jason side is
+  now ported as the `SwiftKey Mode` patch: its entry hook sits in `Lafae;->ay(Ladan;)Z` (Gboard's
+  `handleEvent`), forwards every soft-key event through `GboardShiftDeleteRuntime.remapInput` to
+  `GboardSwiftKeyRuntime.onSoftKeyEvent`, and `pushCaseModeToStrip` calls
+  `setShiftCaseMode(Object, int)` on the strip class by reflection.
 - Still unproven: what the strip actually shows on a device. This is an apply-and-wiring claim.

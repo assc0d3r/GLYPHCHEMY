@@ -45,6 +45,9 @@ public final class RamblerAtMentionStripRuntime {
         final boolean isShortcut;
         final String shortcutTrigger;
         final boolean noTrailingSpace;
+        final boolean stripCase;
+        final int stripCaseLeftLen;
+        final int stripCaseRightLen;
 
         NativeMentionTag(String token, boolean emailDomainContext) {
             this(token, emailDomainContext, false, null, emailDomainContext);
@@ -56,11 +59,32 @@ public final class RamblerAtMentionStripRuntime {
                 boolean isShortcut,
                 String shortcutTrigger,
                 boolean noTrailingSpace) {
+            this(token, emailDomainContext, isShortcut, shortcutTrigger, noTrailingSpace,
+                    false, 0, 0);
+        }
+
+        private NativeMentionTag(
+                String token,
+                boolean emailDomainContext,
+                boolean isShortcut,
+                String shortcutTrigger,
+                boolean noTrailingSpace,
+                boolean stripCase,
+                int stripCaseLeftLen,
+                int stripCaseRightLen) {
             this.token = token;
             this.emailDomainContext = emailDomainContext;
             this.isShortcut = isShortcut;
             this.shortcutTrigger = shortcutTrigger;
             this.noTrailingSpace = noTrailingSpace;
+            this.stripCase = stripCase;
+            this.stripCaseLeftLen = stripCaseLeftLen;
+            this.stripCaseRightLen = stripCaseRightLen;
+        }
+
+        /** SwiftKey-style suggestion that rewrites the whole word touching the cursor. */
+        static NativeMentionTag stripCase(String text, int leftLen, int rightLen) {
+            return new NativeMentionTag(text, false, false, null, true, true, leftLen, rightLen);
         }
     }
 
@@ -98,6 +122,11 @@ public final class RamblerAtMentionStripRuntime {
     private static String pendingToken;
     private static boolean pendingEmailContext;
     private static int pendingBeforeLen = -1;
+    // Cursor text snapshot the strip was last re-cased for (see stripCaseContextIsStale).
+    private static String stripCaseContext;
+    // Set once Gboard's candidate list is known to be out of date for the cursor; the rest of that
+    // Shift cycle then uses the fresh single-word fallback instead of re-casing a stale strip.
+    private static boolean stripCaseStale;
 
     // Cached reflection handles (resolved once per Gboard process)
     private static volatile NativeBridgeHandles cachedHandles;
@@ -106,6 +135,9 @@ public final class RamblerAtMentionStripRuntime {
     private static volatile Field cachedKeyDataPayloadField;
     private static volatile Field cachedWrapperCandidateField;
     private static volatile Field cachedDelegateBundleField;
+    // Display-text field of Gboard's own Candidate class, probed once (see resolveCandidateTextField).
+    private static volatile Field cachedCandidateTextField;
+    private static volatile boolean candidateTextFieldProbed;
 
     private RamblerAtMentionStripRuntime() {
     }
@@ -129,6 +161,7 @@ public final class RamblerAtMentionStripRuntime {
                 sessionLearnedKeys.clear();
                 clearPendingLocked();
             }
+            clearStripCaseState();
         } catch (Throwable ignored) {
             // Never disrupt Gboard.
         }
@@ -188,6 +221,7 @@ public final class RamblerAtMentionStripRuntime {
                 sessionLearnedKeys.clear();
                 clearPendingLocked();
             }
+            clearStripCaseState();
         } catch (Throwable ignored) {
             // Never disrupt Gboard.
         }
@@ -265,6 +299,32 @@ public final class RamblerAtMentionStripRuntime {
             if (controller == null) {
                 return false;
             }
+
+            // 0. SwiftKey-style Shift: re-case the candidates Gboard is ALREADY showing, so the whole
+            //    strip cycles lower -> Title -> UPPER like SwiftKey instead of only one appended word.
+            //    When that is not possible (Gboard shape not found, cursor not touching a word, or an
+            //    empty candidate list) the single re-cased word below is still appended as before.
+            int caseMode = RamblerSwiftKeyStripCase.currentShiftCaseMode();
+            String caseContext = caseMode == RamblerSwiftKeyStripCase.CASE_NONE
+                    ? null
+                    : stripCaseContextKey(before, after);
+            if (caseMode == RamblerSwiftKeyStripCase.CASE_NONE) {
+                restoreStripCaseCandidates(handles);
+                clearStripCaseState();
+            } else if (stripCaseContextIsStale(caseContext)) {
+                // The user kept typing while Caps Lock held the case on: the strip still shows the
+                // predictions of the PREVIOUS word, so restore them and fall through to the single
+                // re-cased word instead of freezing suggestions for an older prefix.
+                restoreStripCaseCandidates(handles);
+            } else if (recaseNativeStripCandidates(
+                    handles, controller, caseMode, before, after, caseContext)) {
+                synchronized (LOCK) {
+                    nativeSuggestionsActive = true;
+                    lastNativeRenderKey = "case-native|" + caseMode;
+                }
+                return true;
+            }
+
             ResolvedCandidates resolved = resolveCandidates(service, before, after, limit);
             if (resolved == null || resolved.specs.isEmpty()) {
                 synchronized (LOCK) {
@@ -345,6 +405,12 @@ public final class RamblerAtMentionStripRuntime {
     private static void handleNativeSelect(InputMethodService service, NativeMentionTag tag) {
         try {
             InputConnection ic = service.getCurrentInputConnection();
+            if (tag.stripCase) {
+                commitStripCase(ic, tag);
+                // SwiftKey clears Shift once its suggestion is applied.
+                RamblerSwiftKeyStripCase.setShiftCaseMode(service, RamblerSwiftKeyStripCase.CASE_NONE);
+                return;
+            }
             if (ic != null) {
                 CharSequence beforeCursor = ic.getTextBeforeCursor(TEXT_LOOKBACK, 0);
                 int deleteCount = -1;
@@ -386,6 +452,25 @@ public final class RamblerAtMentionStripRuntime {
         }
     }
 
+    /** Applies a SwiftKey-style re-cased word: only the tapped suggestion changes the text. */
+    private static void commitStripCase(InputConnection ic, NativeMentionTag tag) {
+        if (ic == null) {
+            return;
+        }
+        ic.beginBatchEdit();
+        try {
+            if (tag.stripCaseRightLen > 0) {
+                ic.deleteSurroundingText(0, tag.stripCaseRightLen);
+            }
+            if (tag.stripCaseLeftLen > 0) {
+                ic.deleteSurroundingText(tag.stripCaseLeftLen, 0);
+            }
+            ic.commitText(tag.token, 1);
+        } finally {
+            ic.endBatchEdit();
+        }
+    }
+
     /** The controller that owns the strip's candidate list, or {@code null}. */
     private static Object resolveStripController(
             NativeBridgeHandles handles, Object inputBundle) {
@@ -404,8 +489,188 @@ public final class RamblerAtMentionStripRuntime {
         }
     }
 
+    /** Identity of the text the strip's current predictions belong to. */
+    private static String stripCaseContextKey(CharSequence before, CharSequence after) {
+        return (before == null ? "" : before.toString())
+                + '\u0000'
+                + (after == null ? "" : after.toString());
+    }
+
+    /**
+     * True when the strip still holds candidates we re-cased for an older cursor position, i.e. the
+     * user typed while the case stayed on (Caps Lock, or Title before Gboard cleared it).
+     *
+     * <p>Once detected, the whole Shift cycle keeps using the fresh single-word fallback: Gboard's
+     * candidate list was never asked to refresh while we were suppressing it, so it cannot be trusted
+     * again until Shift is tapped afresh.</p>
+     */
+    private static boolean stripCaseContextIsStale(String contextKey) {
+        synchronized (LOCK) {
+            if (stripCaseStale) {
+                return true;
+            }
+            if (stripCaseContext != null
+                    && !stripCaseContext.equals(contextKey)
+                    && RamblerSwiftKeyStripRecase.hasMutations()) {
+                stripCaseStale = true;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    /** Forgets the re-casing bookkeeping for the current Shift cycle. */
+    private static void clearStripCaseState() {
+        synchronized (LOCK) {
+            stripCaseContext = null;
+            stripCaseStale = false;
+        }
+    }
+
+    /**
+     * Re-cases the candidates Gboard is <em>already showing</em> in its strip, in place.
+     *
+     * <p>SwiftKey re-cases its own predictions; appending one re-cased word of ours (the v32.6.4
+     * behaviour) could never look like that, because Gboard never even produces its predictions
+     * while our hook suppresses the request. Gboard keeps those {@code Candidate} objects in its
+     * candidate controller, so we locate that list, re-case every candidate that is safe to re-case
+     * and tag it for our own tap handler.</p>
+     *
+     * <p>Fails closed: a missing list, a missing text field or a cursor that does not touch a word
+     * returns {@code false} and the caller falls back to the old append path.</p>
+     *
+     * @return true when at least one native candidate is now re-cased
+     */
+    private static boolean recaseNativeStripCandidates(
+            NativeBridgeHandles handles,
+            Object controller,
+            int mode,
+            CharSequence before,
+            CharSequence after,
+            String contextKey) {
+        try {
+            int[] lengths = RamblerSwiftKeyStripCase.touchingWordLengths(before, after);
+            if (lengths == null) {
+                // SwiftKey cycles only while the cursor touches a word: without a word to rewrite
+                // a tapped prediction would have nothing to replace.
+                return false;
+            }
+            Field textField = resolveCandidateTextField(handles);
+            if (textField == null) {
+                return false;
+            }
+            List<Object> candidates =
+                    RamblerSwiftKeyStripRecase.findCandidateList(controller, handles.candidateClass);
+            if (candidates == null || candidates.isEmpty()) {
+                return false;
+            }
+            int recased = RamblerSwiftKeyStripRecase.recaseInPlace(
+                    candidates,
+                    handles.candidateClass,
+                    textField,
+                    handles.candidateDataField,
+                    mode,
+                    lengths[0],
+                    lengths[1]);
+            if (recased <= 0) {
+                return false;
+            }
+            synchronized (LOCK) {
+                stripCaseContext = contextKey;
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Re-cases the strip the moment Shift is tapped, while Gboard's candidate controller still holds
+     * the predictions for the word under the cursor. The strip update that follows re-enters the
+     * supply hook, where the same (idempotent) re-casing runs again, so either entry point is enough
+     * on a build where only one of them sees a populated list.
+     */
+    private static void recaseNativeStripOnShiftTap(InputMethodService service) {
+        try {
+            int mode = RamblerSwiftKeyStripCase.currentShiftCaseMode();
+            if (mode == RamblerSwiftKeyStripCase.CASE_NONE || service == null) {
+                return;
+            }
+            // A fresh Shift tap means "re-case what the strip is showing right now", so the staleness
+            // verdict of a previous cycle no longer applies.
+            clearStripCaseState();
+            Object bundle = resolveActiveBundle(service);
+            if (bundle == null) {
+                return;
+            }
+            NativeBridgeHandles handles = resolveHandles(bundle.getClass().getClassLoader());
+            if (handles == null) {
+                return;
+            }
+            Object controller = resolveStripController(handles, bundle);
+            if (controller == null) {
+                return;
+            }
+            InputConnection ic = service.getCurrentInputConnection();
+            if (ic == null) {
+                return;
+            }
+            CharSequence before = ic.getTextBeforeCursor(TEXT_LOOKBACK, 0);
+            CharSequence after = ic.getTextAfterCursor(TEXT_LOOKBACK, 0);
+            recaseNativeStripCandidates(
+                    handles, controller, mode, before, after, stripCaseContextKey(before, after));
+        } catch (Throwable ignored) {
+            // Never disrupt Gboard.
+        }
+    }
+
+    /** Puts every candidate we re-cased back to the text and payload Gboard produced. */
+    private static void restoreStripCaseCandidates(NativeBridgeHandles handles) {
+        try {
+            if (handles == null || !RamblerSwiftKeyStripRecase.hasMutations()) {
+                return;
+            }
+            // Never probe the text field from here: this runs on the way back to stock behaviour and
+            // must stay allocation-free (a null field simply means nothing was ever re-cased).
+            RamblerSwiftKeyStripRecase.restoreAll(
+                    cachedCandidateTextField, handles.candidateDataField);
+        } catch (Throwable ignored) {
+            // Never disrupt Gboard.
+        }
+    }
+
+    /**
+     * Resolves the display-text field of Gboard's {@code Candidate} class once, by building one
+     * throw-away candidate whose text is a unique sentinel and finding the field that now holds it.
+     * Resolved once because the class shape is fixed per Gboard build; a miss is permanent and just
+     * means the append fallback stays in use.
+     */
+    private static Field resolveCandidateTextField(NativeBridgeHandles handles) {
+        if (candidateTextFieldProbed) {
+            return cachedCandidateTextField;
+        }
+        candidateTextFieldProbed = true;
+        try {
+            String sentinel = "ramblerStripCase" + System.nanoTime();
+            Object builder = handles.builderCtor.newInstance();
+            handles.builderTextField.set(builder, sentinel);
+            handles.builderDescField.set(builder, sentinel);
+            handles.builderDeletableField.setBoolean(builder, false);
+            handles.builderRankField.setInt(builder, 0);
+            handles.builderPosField.setInt(builder, 0);
+            handles.builderDataField.set(builder, NativeMentionTag.stripCase(sentinel, 0, 0));
+            handles.builderRenderStyleField.setInt(builder, 1);
+            Object probe = handles.builderBuildMethod.invoke(builder);
+            cachedCandidateTextField = RamblerSwiftKeyStripRecase.findTextField(
+                    handles.candidateClass, probe, sentinel);
+        } catch (Throwable ignored) {
+            cachedCandidateTextField = null;
+        }
+        return cachedCandidateTextField;
+    }
+
     private static void handleNativeDelete(InputMethodService service, NativeMentionTag tag) {
-        if (tag.isShortcut) {
+        if (tag.isShortcut || tag.stripCase) {
             return;
         }
         if (RamblerAtMentionStore.forgetToken(service, tag.token)) {
@@ -543,7 +808,12 @@ public final class RamblerAtMentionStripRuntime {
 
     static boolean isStripFeatureActive(Context context) {
         return RamblerAtMentionStore.isEnabled(context)
-                || RamblerSwiftKeyShortcutsStore.isActive(context);
+                || RamblerSwiftKeyShortcutsStore.isActive(context)
+                // SwiftKey-style Shift re-casing rides the same strip pipeline. Without this the
+                // whole path bails whenever @-mentions and shortcuts are off (both default), so a
+                // re-cased word never reached the suggestion strip at all.
+                || RamblerSwiftKeyStripCase.currentShiftCaseMode()
+                        != RamblerSwiftKeyStripCase.CASE_NONE;
     }
 
     private static boolean isNumericOnlyField(EditorInfo info) {
@@ -555,10 +825,46 @@ public final class RamblerAtMentionStripRuntime {
                 || cls == android.text.InputType.TYPE_CLASS_PHONE;
     }
 
+    /** Called by SwiftKey Mode when the mirrored Shift state changes; forces a strip refresh. */
+    public static void refreshForStripCaseChange(InputMethodService service) {
+        if (service == null || !RamblerDynamicConfig.FEATURE_AT_MENTION_SUGGESTIONS) {
+            return;
+        }
+        postToMain(() -> {
+            synchronized (LOCK) {
+                lastNativeRenderKey = null;
+            }
+            // Re-case the strip right here, while Gboard's controller still holds the predictions for
+            // the word under the cursor; the strip update below re-enters the supply hook and applies
+            // the same idempotent re-casing again.
+            recaseNativeStripOnShiftTap(service);
+            triggerNativeStripUpdate(service, true);
+        });
+    }
+
     private static ResolvedCandidates resolveCandidates(
             Context context, CharSequence beforeCursor, CharSequence afterCursor, int limit) {
         if (context == null || beforeCursor == null || beforeCursor.length() == 0 || limit <= 0) {
             return null;
+        }
+        // 0. SwiftKey-style strip re-casing wins while Shift is active.
+        List<String> caseCandidates =
+                RamblerSwiftKeyStripCase.buildCaseCandidates(beforeCursor, afterCursor, limit);
+        if (caseCandidates != null && !caseCandidates.isEmpty()) {
+            List<CandidateSpec> caseSpecs = new ArrayList<CandidateSpec>(caseCandidates.size());
+            StringBuilder caseKey = new StringBuilder("case|")
+                    .append(RamblerSwiftKeyStripCase.currentShiftCaseMode());
+            int[] lengths = RamblerSwiftKeyStripCase.touchingWordLengths(beforeCursor, afterCursor);
+            int leftLen = lengths == null ? 0 : lengths[0];
+            int rightLen = lengths == null ? 0 : lengths[1];
+            for (String text : caseCandidates) {
+                caseSpecs.add(new CandidateSpec(
+                        text,
+                        NativeMentionTag.stripCase(text, leftLen, rightLen),
+                        false));
+                caseKey.append('|').append(text);
+            }
+            return new ResolvedCandidates(caseKey.toString(), 0, caseSpecs);
         }
         // 1. SwiftKey Mode custom text-expansion shortcuts take top priority on trigger match.
         RamblerSwiftKeyShortcutsStore.ActiveMatch shortcutMatch =

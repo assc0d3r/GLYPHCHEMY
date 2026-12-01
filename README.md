@@ -16,9 +16,9 @@
   </a>
   <!-- PATCH-STATS:START -->
   <img src="https://img.shields.io/badge/MANIFEST-1.0.63-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-95-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/PATCHES-96-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
   <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-67-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-28-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-29-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -42,7 +42,7 @@ This README focuses on the feature inventory. Patch names, ON/OFF defaults, summ
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.63` · **95 patches** · **67 ON by default** · **28 OFF by default**
+**Manifest:** `1.0.63` · **96 patches** · **67 ON by default** · **29 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -94,6 +94,7 @@ Gesture typing, deletion controls, candidate handling, haptics and text-entry be
 | **At-mention suggestions** | 🟠 **OFF** | Learn the @handles and email domains you type and offer them in Gboard's own suggestion strip. Ported from Rambler Bangla (MIT). |
 | **Spell Checker Chips** | 🟢 **ON** | Keeps the inline spell-checker chips and add-to-dictionary row enabled, including on builds where Gboard hides them behind a platform check. |
 | **At-Mention & Email Strip Suggestions** | 🟠 **OFF** | Native Gboard suggestion-strip personalized @handle and email domain suggestions: renders directly inside Gboard's own themed suggestion bar (zero floating overlay; matches AMOLED Dark, Material You, Frosted Glass & Custom Themes), learns typed/sent/dictated @mentions (e.g. @grok, @claude) without fixed standalone defaults, supports native drag-up-to-remove and Settings add/manage, and stays fail-closed in password/incognito fields for Gboard 18.5.4. |
+| **SwiftKey Mode** | 🟠 **OFF** | Mirror Gboard's Shift key into the suggestion strip: each tap cycles the predictions for the word at the cursor lower → Title → UPPER, and the text changes only when a suggestion is tapped. Gboard's own Shift and Caps Lock keep their stock behaviour. Also trims the space before punctuation and counts typing stats on the device. Needs the At-Mention & Email Strip Suggestions strip, which it selects for you. Ported from Rambler Bangla (MIT). |
 
 ### 🎙️ Voice typing & dictation
 
@@ -200,8 +201,8 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 95 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **86 / 95 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 96 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **87 / 96 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
@@ -240,7 +241,7 @@ Ported from [abotmaker's Gboard Rambler Enhancements](https://github.com/abotmak
 > **Heads-up on the launcher icon:** the upstream project does not ship its Rambler Bangla icon assets, so we skip that override and keep Gboard's stock icon rather than point the manifest at a missing `@mipmap`.
 > **Opt-in on purpose.** The suite stays off by default so a plain run keeps the shape it had before the port (67 patches, 0 failures). Selecting it is one action: the fourteen switches apply together (15 patches with the at-mention strip, 0 failures), and so does a deliberately greedy 82-patch selection (78 applied, 0 failures).
 > **One owner for the listening bar.** `Gboard Default (Gradient) Listening Bar` and `Rambler Waveform Animation` draw into the same `draw(Canvas)`, so only one can be installed: the gradient patch wins, and enabling the Hex animations means turning the gradient patch off first. The second selection stops with a message instead of painting over the other.
-> **What is proven:** all ten resolve and apply on 18.8.1 (15 patches applied with the at-mention strip, 0 failed). Dex read-back shows the voice-bar hooks and the strip's hooks inside Gboard's own obfuscated classes, and the vendored Shift re-casing code is gone rather than shipped inert: its cycle needs a Shift driver that nothing on 18.8.1 installs, so the strip keeps only @-mentions and text shortcuts. No on-device run yet — the bar's look, per-app rules, contact seeding, the strip's content and the dialog screens are unverified in the wild.
+> **What is proven:** all ten resolve and apply on 18.8.1 (15 patches applied with the at-mention strip, 0 failed). Dex read-back shows the voice-bar hooks and the strip's hooks inside Gboard's own obfuscated classes, and the Shift re-casing cycle is now driven from the keyboard: SwiftKey Mode hooks Gboard's own `handleEvent` entry (`Lafae;->ay(Ladan;)Z` on this build) and the keyboard view's touch dispatch, forwards each soft-key event to `GboardSwiftKeyRuntime`, and its `pushCaseModeToStrip` calls the strip's `setShiftCaseMode` when Shift, Caps Lock or a Shift tap changes the mirrored case. No on-device run yet — the bar's look, per-app rules, contact seeding, the strip's content and the dialog screens are unverified in the wild.
 
 ---
 
