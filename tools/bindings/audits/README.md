@@ -1049,7 +1049,10 @@ Evidence after the fix:
   `Laeoi;->K` calls `RamblerAtMentionStripRuntime->onTextCandidatesUpdated(Object,Z)Z`,
   `Laeos;->ah` calls `trySupplyNativeCandidatesFromDelegate(Object,I)Z`, and
   `Lafae;->onStartInputView` / `onWindowHidden` / `ramblerBanglaAtMentionSelection` carry the IME
-  hooks. `RamblerSwiftKeyStripRecase` ships in `classes9.dex` (11 methods), so the re-casing
-  runtime is inside the patched APK.
-- Still unproven: what the strip actually shows and whether Shift re-casing feels right on a
-  device. This is an apply-and-wiring claim.
+  hooks.
+- `RamblerSwiftKeyStripRecase` / `RamblerSwiftKeyStripCase` used to ship in `classes9.dex` (11
+  methods). They have since been removed along with the rest of the Shift re-casing path: nothing
+  on 18.8.1 calls `setShiftCaseMode` with Title or UPPER, because the Shift driver was never
+  ported, so the re-casing could not fire and only the strip's @-mention and shortcut sources
+  remain.
+- Still unproven: what the strip actually shows on a device. This is an apply-and-wiring claim.
