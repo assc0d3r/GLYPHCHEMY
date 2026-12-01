@@ -5,10 +5,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 
+// On Gboard 18.8.1 the old LatinApp.applyPreferenceValues (LatinApp.d) target is gone:
+// the Application is now HiltLatinApp, whose chain is HiltLatinApp -> Lihe -> Lihq -> Laavk ->
+// Lafdy -> Application. Laavk.onCreate() is the earliest override in that chain with a usable
+// register frame (11 registers, no parameters), so the crash reporter installs its handler there.
 fun applyPreferenceValuesFingerprint() = Fingerprint(
-    definingClass = "Lcom/google/android/apps/inputmethod/latin/LatinApp;",
-    name = "d",
-    parameters = listOf(PREFERENCE_STORE_TYPE),
+    definingClass = "Laavk;",
+    name = "onCreate",
+    parameters = emptyList(),
     returnType = "V",
 )
 
@@ -17,8 +21,8 @@ internal fun MutableMethod.callAtAppStart(descriptor: String) {
         APPLY_PREFERENCES_REGISTER_COUNT,
         APPLY_PREFERENCES,
     )
-    check(parameterTypes.map(Any::toString) == listOf(PREFERENCE_STORE_TYPE)) {
-        "$APPLY_PREFERENCES takes $parameterTypes, expected a single $PREFERENCE_STORE_TYPE"
+    check(parameterTypes.isEmpty()) {
+        "$APPLY_PREFERENCES takes $parameterTypes, expected no parameters"
     }
     check(!AccessFlags.STATIC.isSet(accessFlags)) {
         "$APPLY_PREFERENCES became static"
@@ -38,8 +42,7 @@ private fun assertRegisterCount(expected: Int, label: String): Int {
     return actual
 }
 
-private const val APPLY_PREFERENCES = "Lcom/google/android/apps/inputmethod/latin/LatinApp;->d(Lqhy;)V"
-internal const val PREFERENCE_STORE_TYPE = "Lqhy;"
-private const val APPLY_PREFERENCES_REGISTER_COUNT = 13
-private const val APPLY_PREFERENCES_PARAMETER_WORDS = 2
+private const val APPLY_PREFERENCES = "Laavk;->onCreate()V"
+private const val APPLY_PREFERENCES_REGISTER_COUNT = 11
+private const val APPLY_PREFERENCES_PARAMETER_WORDS = 1
 private const val PACKED_INVOKE_REGISTER_LIMIT = 16
