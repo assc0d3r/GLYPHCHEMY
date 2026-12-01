@@ -808,10 +808,12 @@ public final class RamblerAtMentionStripRuntime {
 
     static boolean isStripFeatureActive(Context context) {
         return RamblerAtMentionStore.isEnabled(context)
-                || RamblerSwiftKeyShortcutsStore.isActive(context)
-                // SwiftKey-style Shift re-casing rides the same strip pipeline. Without this the
-                // whole path bails whenever @-mentions and shortcuts are off (both default), so a
-                // re-cased word never reached the suggestion strip at all.
+                // SwiftKey Mode, not its shortcuts store: isActive() also requires the
+                // text-expansion switch, so turning expansions off used to take the Shift re-casing
+                // down with them while the SwiftKey Mode screen still showed it as on. The switch on
+                // that screen is what this gate has to follow.
+                || RamblerSwiftKeyShortcutsStore.isModeEnabled(context)
+                // A live Shift/Caps Lock cycle keeps the pipeline alive even between refreshes.
                 || RamblerSwiftKeyStripCase.currentShiftCaseMode()
                         != RamblerSwiftKeyStripCase.CASE_NONE;
     }

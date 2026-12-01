@@ -71,6 +71,26 @@ public final class RamblerSwiftKeyShortcutsStore {
         }
     }
 
+    /**
+     * The SwiftKey Mode switch alone, without the text-expansion shortcuts switch.
+     *
+     * <p>{@link #isActive(Context)} also requires {@code pref_rambler_swiftkey_shortcuts_enabled},
+     * which is the right gate for shortcut expansion: expansions are what that switch turns off. The
+     * Shift re-casing the SwiftKey Mode screen advertises is not an expansion, so the suggestion-strip
+     * pipeline must not switch it off along with them — it follows this method instead.</p>
+     */
+    public static boolean isModeEnabled(Context context) {
+        SharedPreferences prefs = RamblerEnhancementsSettings.preferencesOrNull(context);
+        if (prefs == null) {
+            return false;
+        }
+        try {
+            return prefs.getBoolean(PREF_KEY_SWIFTKEY_ENABLED, DEFAULT_SWIFTKEY_ENABLED);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static List<Shortcut> readShortcuts(Context context) {
         synchronized (LOCK) {
             ensureLoadedLocked(context);
