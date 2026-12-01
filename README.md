@@ -280,7 +280,7 @@ The prebuilt extension dexes (`src/main/extensions/*.rve`) are compiled from `ex
 ./tools/build-extension.sh --update   # rewrite the committed .rve files after a source change
 ```
 
-Two checks run in CI. The build job runs the credential-free gate first: `src/main/extensions/*.rve.fingerprint` pins the sources each dex is compiled from, and editing one without rebuilding fails the pull request with no Java, Android SDK or Gradle involved:
+Two checks run in CI. The build and release jobs both run the credential-free gate (a tag cannot publish a dex that predates its sources): `src/main/extensions/*.rve.fingerprint` pins the sources each dex is compiled from, and editing one without rebuilding fails the run with no Java, Android SDK or Gradle involved:
 
 ```bash
 python3 tools/check-extension-fingerprint.py           # verify
