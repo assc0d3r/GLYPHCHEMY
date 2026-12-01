@@ -8,6 +8,9 @@ on:
     branches:
       - main
   pull_request:
+  # Manual re-check without an empty commit: the extension-dex job skips until the
+  # MORPHE_GPR_TOKEN secret exists, so adding the secret needs a way to run it again.
+  workflow_dispatch:
 
 concurrency:
   group: build-${{ github.ref }}
