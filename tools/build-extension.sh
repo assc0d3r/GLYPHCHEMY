@@ -60,6 +60,9 @@ echo "=== Testing Snippets & Scripts and Second Toolbar Row ==="
     --tests "*GboardSnippetsSecondToolbarFailureBoundaryTest*" \
     --tests "*GboardQuickJsSlotLaunchFailureBoundaryTest*"
 
+echo "=== Testing Rambler Enhancements ==="
+"${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:rambler-enhancements:testDebugUnitTest --console=plain
+
 echo "=== Building Gboard extension dex ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:extension:syncExtension --console=plain
 
