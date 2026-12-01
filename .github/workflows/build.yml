@@ -178,7 +178,13 @@ jobs:
           fi
           echo "available=false" >> "${GITHUB_OUTPUT}"
           echo "::warning::GitHub Packages returned HTTP ${STATUS} for the Morphe Gradle plugin, so the extension dex check was skipped."
-          echo "::warning::Add a token with read:packages as the MORPHE_GPR_TOKEN secret to make this job gate the dexes."
+          # No redirect is followed on purpose: a token without package access is answered with 302
+          # to the sign-in page, and following it would turn that refusal into an HTML 200.
+          case "${STATUS}" in
+            301|302|303|307|308) echo "::warning::GitHub Packages redirected to sign-in: the available token (MORPHE_GPR_TOKEN, else GITHUB_TOKEN) has no read access to the MorpheApp package." ;;
+            401|403|404) echo "::warning::The available token (MORPHE_GPR_TOKEN, else GITHUB_TOKEN) was refused with HTTP ${STATUS}." ;;
+          esac
+          echo "::warning::Create the MORPHE_GPR_TOKEN repository secret holding a classic personal access token with the read:packages scope to make this job gate the dexes."
 
       - name: Build and verify both extension dexes
         if: steps.gpr.outputs.available == 'true'
