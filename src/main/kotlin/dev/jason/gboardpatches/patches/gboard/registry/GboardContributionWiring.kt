@@ -26,6 +26,8 @@ import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gbo
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrRuntimePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -142,6 +144,14 @@ internal object GboardContributionWiring {
             },
             unit("long_press_editing_shortcuts.gesture") {
                 arrayOf(gboardLongPressQuickActionsGesturePatch)
+            },
+        ),
+        "samsung_spacebar_gestures" to listOf(
+            unit("samsung_spacebar_gestures.bytecode") {
+                arrayOf(gboardSpacebarGestureBytecodePatch)
+            },
+            unit("samsung_spacebar_gestures.soft_key") {
+                arrayOf(gboardSpacebarGestureSoftKeyPatch)
             },
         ),
         "rounded_keyboard_panel" to listOf(

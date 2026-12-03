@@ -21,6 +21,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.web_clipboard";
     public static final String FEATURE_LAN_FTP =
             "dev.jason.gboardpatches.feature.lan_ftp_server";
+    public static final String FEATURE_SAMSUNG_SPACEBAR_GESTURES =
+            "dev.jason.gboardpatches.feature.samsung_spacebar_gestures";
     public static final String FEATURE_DEVICE_INTELLIGENCE =
             "dev.jason.gboardpatches.feature.device_intelligence";
     public static final String FEATURE_GRAMMAR_CHECKER =

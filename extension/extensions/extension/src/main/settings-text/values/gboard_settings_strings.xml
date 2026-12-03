@@ -1258,4 +1258,24 @@
   <string name="gboard_patches_swiftkey_stats_reset_title">Reset typing stats</string>
   <string name="gboard_patches_swiftkey_stats_reset_summary">Clears every counter kept on this device.</string>
   <string name="gboard_patches_swiftkey_stats_reset_toast">Typing stats cleared</string>
+    <string name="gboard_patches_language_settings_title">Language</string>
+    <string name="gboard_patches_language_settings_summary">Spacebar language swipe and language switch key visibility.</string>
+    <string name="gboard_patches_language_settings_section">Language switching</string>
+    <string name="gboard_patches_spacebar_language_swipe_title">Switch language by swiping on spacebar</string>
+    <string name="gboard_patches_spacebar_language_swipe_summary">Swipe left or right on the spacebar to switch Gboard languages. Short tap still inserts a space and holding moves the cursor. One of the 3 modes below is always active (default: Samsung One UI).</string>
+    <string name="gboard_patches_spacebar_swipe_mode_samsung_title">Samsung One UI</string>
+    <string name="gboard_patches_spacebar_swipe_mode_samsung_summary">Fixed cyclic order of your languages without shuffling. With 4 layouts (1-2-3-4): swipe right-to-left switches to the next language (1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 1), swipe left-to-right switches to the previous one (4 -&gt; 3 -&gt; 2 -&gt; 1). Requires Switch language by swiping on spacebar.</string>
+    <string name="gboard_patches_spacebar_swipe_mode_samsung_preview_caption">Fixed order: swipe left for next, swipe right for previous</string>
+    <string name="gboard_patches_spacebar_swipe_mode_gboard_title">Gboard</string>
+    <string name="gboard_patches_spacebar_swipe_mode_gboard_summary">Recent-first order like the stock Gboard globe key. With 4 layouts, your 2 most recently used languages stay at the front so 1 swipe jumps between them, while continuing to swipe reaches the 3rd and 4th layouts. Requires Switch language by swiping on spacebar.</string>
+    <string name="gboard_patches_spacebar_swipe_mode_gboard_preview_caption">Recent-first order: fast jump between 2 active languages</string>
+    <string name="gboard_patches_spacebar_swipe_mode_free_title">Free direction switching</string>
+    <string name="gboard_patches_spacebar_swipe_mode_free_summary">Fixed order (1-2-3-4) without strict swipe sides. Your first swipe in either direction switches to the next language (+1); for 5 seconds, swiping the same way keeps moving forward (+1), while swiping the opposite way goes back (-1). Requires Switch language by swiping on spacebar.</string>
+    <string name="gboard_patches_spacebar_swipe_mode_free_preview_caption">First swipe in any direction goes next; opposite goes back within 5s</string>
+    <string name="gboard_patches_spacebar_swipe_mode_keep_samsung_notice">One swipe mode must stay active while spacebar switching is on — keeping default Samsung One UI.</string>
+    <string name="gboard_patches_spacebar_swipe_mode_fallback_samsung_notice">One swipe mode must stay active — switched back to default Samsung One UI.</string>
+    <string name="gboard_patches_spacebar_language_chevrons_title">Spacebar language chevrons</string>
+    <string name="gboard_patches_spacebar_language_chevrons_summary">Show &lt; &gt; arrows on both sides of the active language on the spacebar as a visual swipe hint.</string>
+    <string name="gboard_patches_hide_language_switch_key_title">Hide language switch key</string>
+    <string name="gboard_patches_hide_language_switch_key_summary">Hide the globe/language switch key on the keyboard. Can be turned off anytime without affecting language switching.</string>
 </resources>
