@@ -37,6 +37,7 @@ internal object GboardTargetAdmission {
         "frosted_glass" to setOf("frosted_glass.lifecycle"),
         "g_logo_on_spacebar" to setOf("g_logo_on_spacebar.after_bind", "g_logo_on_spacebar.before_bind"),
         "grammar_checker" to setOf("grammar_checker.flag"),
+        "hide_long_press_accents" to setOf("hide_long_press_accents.soft_key"),
         "incognito_mode_toggle" to setOf("incognito_mode_toggle.bytecode"),
         "inline_suggestions" to setOf("inline_suggestions.flag"),
         "key_shape_selection" to setOf("key_shape_selection.flag"),

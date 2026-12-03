@@ -23,6 +23,7 @@ import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gbo
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsGesturePatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsPointerOwnerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrRuntimePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
@@ -122,6 +123,11 @@ internal object GboardContributionWiring {
             },
             unit("english_qwerty_up_flick_uppercase.pointer") {
                 arrayOf(gboardEnglishQwertyPointerPatch)
+            },
+        ),
+        "hide_long_press_accents" to listOf(
+            unit("hide_long_press_accents.soft_key") {
+                arrayOf(gboardHideLongPressAccentsSoftKeyPatch)
             },
         ),
         "g_logo_on_spacebar" to listOf(
