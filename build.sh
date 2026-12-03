@@ -145,6 +145,27 @@ fi
     "${SCRIPT_DIR}/src/main/resources/gboard/gboard-port-product-catalog.json"
 echo "Capability wiring verified."
 
+# 4d. Verify the Suggested Settings preference ids. Gboard reads a preference by key string but the
+# runtime can only hold the resource id, so a build that renumbers one of the seven strings turns a
+# seed into a write to a key nothing reads, with no error at runtime. The check also fails when the
+# ids in SuggestedSettings.java and tools/suggested-settings-keys.tsv disagree, so neither the source
+# nor the table can drift alone. Without a target APK it checks the source half and says so.
+echo "Checking Suggested Settings resource keys..."
+PYTHON_BIN=""
+for python_candidate in python3 python; do
+    # The Windows Store ships a python3 alias that resolves but cannot run, so try it once.
+    if command -v "${python_candidate}" >/dev/null 2>&1 \
+        && "${python_candidate}" -c "import sys" >/dev/null 2>&1; then
+        PYTHON_BIN="${python_candidate}"
+        break
+    fi
+done
+if [ -z "${PYTHON_BIN}" ]; then
+    echo "warning: no Python interpreter found, so the Suggested Settings key check was skipped." >&2
+else
+    "${PYTHON_BIN}" "${SCRIPT_DIR}/tools/check-suggested-settings-keys.py"
+fi
+
 # 5a. Verify the Smart bar case swipe hook before anything is packaged: the invoke it injects
 # must pass the commit funnel's CharSequence parameter, never the flags int. Shipping the wrong
 # register builds and patches fine, then crashes the keyboard on every input field (VerifyError).
