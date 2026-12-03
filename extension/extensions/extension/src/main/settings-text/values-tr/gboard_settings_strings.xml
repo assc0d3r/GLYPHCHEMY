@@ -324,6 +324,7 @@
     <string name="gboard_patches_clipboard_columns_one">1</string>
     <string name="gboard_patches_clipboard_columns_two_default">2 (Varsayılan)</string>
     <string name="gboard_patches_clipboard_columns_three">3</string>
+    <string name="gboard_patches_clipboard_columns_dialog_hint">1-10</string>
     <string name="gboard_patches_content_max_lines_option_five_default">5 (Varsayılan)</string>
     <string name="gboard_patches_content_max_lines_option_ten">10</string>
     <string name="gboard_patches_option_custom">Özel</string>
