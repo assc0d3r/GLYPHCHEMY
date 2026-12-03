@@ -35,6 +35,21 @@ public final class GboardRamblerSilenceRuntimeTest {
     }
 
     @Test
+    public void detectedMicrophoneSpeechKeepsTheTimerAliveAndQuietDoesNot() {
+        GboardRamblerSilenceRuntime.onSessionStart(true, "3");
+        GboardRamblerSilenceRuntime.onAudioRead(now.get(), true);
+        Assert.assertTrue(GboardRamblerSilenceRuntime.onSpeechLevel(true, 0));
+
+        now.addAndGet(GboardRamblerSilenceRuntime.RESTART_INTERVAL_MS);
+        GboardRamblerSilenceRuntime.onAudioRead(now.get(), false);
+        Assert.assertTrue(GboardRamblerSilenceRuntime.onSpeechLevel(true, 0));
+
+        now.addAndGet(600L);
+        GboardRamblerSilenceRuntime.onAudioRead(now.get(), false);
+        Assert.assertFalse(GboardRamblerSilenceRuntime.onSpeechLevel(true, 100));
+    }
+
+    @Test
     public void steadyBackgroundNoiseDoesNotKeepRestartingTheTimeout() {
         GboardRamblerSilenceRuntime.onSessionStart(true, "3");
         for (int index = 0; index < GboardRamblerSilenceRuntime.LEVEL_WINDOW_SIZE; index++) {

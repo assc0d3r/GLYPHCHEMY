@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.patches.gboard
 import dev.jason.gboardpatches.patches.shared.isPatchOwned
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
@@ -13,6 +14,8 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction3rc
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -24,13 +27,20 @@ import org.w3c.dom.Element
 
 // Gboard's VoiceInputManager stops listening (keeping the text) when its timeout runs out; for
 // Rambler that timer is a fixed five-minute session limit. This patch lets the user pick a silence
-// time: the timer gets that length and restarts while Gboard's speech level shows speech. Rambler
-// sends no transcript text until it stops, so transcript updates cannot measure silence.
+// time: the timer gets that length and restarts when microphone audio detects speech, with Gboard's
+// speech level retained as a fallback. Rambler sends no transcript text until it stops.
 
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 private const val RAMBLER_SETTINGS_SCREEN = "res/xml/setting_rambler_voice_typing.xml"
 private const val RECOGNIZER_CALLBACK = "com/google/android/apps/inputmethod/libs/voiceime/VoiceInputManager\$RecognizerCallback"
 private const val SILENCE_RUNTIME = "Ldev/jason/gboardpatches/extension/rambler/GboardRamblerSilenceRuntime;"
+private const val AUDIO_RUNTIME = "Ldev/jason/gboardpatches/extension/rambler/GboardRamblerAudioRuntime;"
+private const val AUDIO_RECORD = "Landroid/media/AudioRecord;"
+private val supportedAudioReadDescriptors = setOf(
+    "([BII)I",
+    "(Ljava/nio/ByteBuffer;II)I",
+    "(Ljava/nio/ByteBuffer;I)I",
+)
 private const val DURATION = "Lj\$/time/Duration;"
 private const val STRING = "Ljava/lang/String;"
 
@@ -127,6 +137,11 @@ private fun Method.strings() = implementation?.instructions?.mapNotNull {
 
 private fun MethodReference.smali() = "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
 private fun FieldReference.smali() = "$definingClass->$name:$type"
+
+private fun MethodReference.isAudioRecordRead() =
+    definingClass == AUDIO_RECORD && name == "read" && returnType == "I"
+private fun MethodReference.audioReadDescriptor() =
+    "(${parameterTypes.joinToString("")})$returnType"
 
 /** What the helpers need from Gboard's voice input manager, read from onTranscriptionUpdate. */
 private class SilenceTimerWiring(
@@ -269,6 +284,59 @@ private val silenceStopTimer = bytecodePatch(
         ))
         start.addInstructions(0, "invoke-static {p0}, ${callback.type}->$START_HELPER(${callback.type})V")
         levelUpdate.addInstructions(0, "invoke-static {p0, p1}, ${callback.type}->$LEVEL_HELPER(${callback.type}I)V")
+
+        val readers = mutableListOf<Pair<String, String>>()
+        classDefForEach { definition ->
+            if (isPatchOwned(definition.type)) return@classDefForEach
+            definition.methods.forEach { method ->
+                if (method.implementation?.instructions?.any { instruction ->
+                        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                        reference?.isAudioRecordRead() == true
+                    } == true) {
+                    readers += definition.type to
+                        "${method.name}${method.parameterTypes.joinToString("")}${method.returnType}"
+                }
+            }
+        }
+        if (readers.isEmpty()) throw PatchException("AudioRecord microphone reads not found")
+        var microphoneReadsRouted = 0
+        readers.distinct().forEach { (type, signature) ->
+            val method = mutableClassDefBy(type).methods.first {
+                "${it.name}${it.parameterTypes.joinToString("")}${it.returnType}" == signature
+            }
+            method.implementation!!.instructions.toList().forEachIndexed { index, instruction ->
+                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                    ?: return@forEachIndexed
+                if (!reference.isAudioRecordRead()) return@forEachIndexed
+                val descriptor = reference.audioReadDescriptor()
+                if (descriptor !in supportedAudioReadDescriptors) {
+                    throw PatchException("Unsupported AudioRecord.read signature: $descriptor")
+                }
+                val target = "$AUDIO_RUNTIME->read($AUDIO_RECORD" +
+                    reference.parameterTypes.joinToString("") + ")${reference.returnType}"
+                val replacement = when (instruction) {
+                    is Instruction35c -> {
+                        val registers = listOf(
+                            instruction.registerC,
+                            instruction.registerD,
+                            instruction.registerE,
+                            instruction.registerF,
+                            instruction.registerG,
+                        ).take(instruction.registerCount).joinToString(", ") { "v$it" }
+                        "invoke-static {$registers}, $target"
+                    }
+                    is Instruction3rc -> {
+                        val last = instruction.startRegister + instruction.registerCount - 1
+                        "invoke-static/range {v${instruction.startRegister} .. v$last}, $target"
+                    }
+                    else -> throw PatchException("Unexpected AudioRecord.read instruction in $type")
+                }
+                method.replaceInstruction(index, replacement)
+                microphoneReadsRouted++
+            }
+        }
+        if (microphoneReadsRouted == 0) throw PatchException("AudioRecord microphone reads were not routed")
+
         // Guard the original method so a late timeout cannot stop an already-ended Rambler session twice.
         if (manager.methods.any { it.name == STOP_LISTENING_HELPER }) {
             throw PatchException("$STOP_LISTENING_HELPER already exists")
@@ -310,9 +378,9 @@ private val silenceStopTimer = bytecodePatch(
 @Suppress("unused")
 val ramblerSilenceStop = bytecodePatch(
     name = "Rambler stop after silence",
-    description = "Rambler stops by itself after 3 seconds without speech and keeps the text, as when you tap ✓. " +
-        "Change the time (3, 5, 8 or 10 seconds) or switch it off under Gboard settings → Voice typing → Rambler → " +
-        "Stop after silence. Requires Rambler voice typing.",
+    description = "Stops Rambler after silence and keeps the text, using microphone speech detection with Gboard's " +
+        "speech-level fallback. Change the time (3, 5, 8 or 10 seconds) or switch it off under Gboard settings → " +
+        "Voice typing → Rambler → Stop after silence. Requires Rambler voice typing.",
 ) {
     compatibleWith(gboard)
     dependsOn(originalInput, ramblerVoiceTyping, silenceStopSettings, silenceStopTimer)
