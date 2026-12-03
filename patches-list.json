@@ -1344,6 +1344,18 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Suggested Settings",
+      "description": "Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

@@ -129,6 +129,7 @@ import dev.srwi.gintype.patches.gboard.registry.gintypeTypingEffectsPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadPreferencePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboardhistory.gboardClipboardHistoryPatch
 import dev.jason.gboardpatches.patches.gboard.features.crashreporter.gboardCrashReporterPatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestedsettings.gboardSuggestedSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.features.bottomrow.gboardSpaceBarRowHeightPatch
 import dev.jason.gboardpatches.patches.gboard.features.appicon.gboardCustomAppIconResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.playstoreupdates.gboardDisablePlayStoreUpdatesResourcePatch
@@ -1141,6 +1142,7 @@ object GboardPublishedPatchCatalog {
         ramblerSilenceStop,
         gboardSpaceBarRowHeightPublicPatch,
         gboardCrashReporterPatch,
+        gboardSuggestedSettingsPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {

@@ -16,8 +16,8 @@
   </a>
   <!-- PATCH-STATS:START -->
   <img src="https://img.shields.io/badge/MANIFEST-1.0.64-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-103-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-72-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/PATCHES-104-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-73-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-31-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
@@ -42,7 +42,7 @@ This README focuses on the feature inventory. Patch names, ON/OFF defaults, summ
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.64` · **103 patches** · **72 ON by default** · **31 OFF by default**
+**Manifest:** `1.0.64` · **104 patches** · **73 ON by default** · **31 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -197,6 +197,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Per-app profiles** | 🟢 **ON** | Applies per-app keyboard profiles, including incognito and no-suggestions rules, toolbar order, theme or keyboard height, and temporary session overrides. |
 | **Hidden Flags Override** | 🟠 **OFF** | Applies curated Gboard 18.5.4 hidden/beta flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4. |
 | **Crash reporter (debug)** | 🟠 **OFF** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
+| **Suggested Settings** | 🟢 **ON** | Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks. |
 <!-- PATCH-FEATURES:END -->
 
 ---
@@ -208,8 +209,8 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 103 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **103 / 103 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 104 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **104 / 104 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
