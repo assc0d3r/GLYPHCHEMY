@@ -101,6 +101,12 @@ import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbol
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.swipeleftdelete.gboardSwipeLeftDeletePatch
+import dev.jason.gboardpatches.patches.gboard.features.swiperightundo.gboardSwipeRightUndoPatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
@@ -275,6 +281,25 @@ val gboardSwipeDismissPatch = gboardPublicResourcePatch(
         gboardSwipeDismissFeatureMarkerPatch,
         gboardSwipeDismissBytecodePatch,
     )
+}
+
+@Suppress("unused")
+val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
+    featureId = "samsung_spacebar_gestures",
+    name = "Samsung Spacebar Gestures",
+    description = "在空白鍵手勢中加入 Samsung 風格操作：左右滑動切換語言、長按移動游標，並可隱藏語言切換鍵。\n" +
+        "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor, and optionally hide the language switch key.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSpacebarGestureFeatureMarkerPatch,
+        gboardSpacebarGestureResourcePatch,
+    )
+    // The bytecode and soft-key halves are capability contributions, admitted and wired by
+    // GboardContributionWiring rather than depended on directly here.
 }
 
 @Suppress("unused")
@@ -1042,6 +1067,9 @@ object GboardPublishedPatchCatalog {
         gboardLongPressQuickActionsPatch,
         gboardFloatingWebSearchPatch,
         gboardSwipeDismissPatch,
+        gboardSwipeLeftDeletePatch,
+        gboardSwipeRightUndoPatch,
+        gboardSamsungSpacebarGesturesPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardEmojiSizePatch,
