@@ -30,4 +30,10 @@ settingshomepage/settings_style_new.jpg
 splitkeyboard/08_split_keyboard.png
 websearch/01_floating_web_search_browser.png
 websearch/02_floating_web_search_access_point.png
+whatsnew/custom_sounds_settings.jpg
+whatsnew/key_effects_en.webp
+whatsnew/key_effects_ru.webp
+whatsnew/key_effects_studio_keyboard.jpg
+whatsnew/key_effects_studio_keycolor.jpg
+whatsnew/smooth_suggestions_studio.jpg
 zhuyinbottomrow/enabled.png

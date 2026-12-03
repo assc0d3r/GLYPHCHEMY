@@ -24,6 +24,7 @@
 
 <p align="center">
   <a href="#-patch-features">🧩 Patch features</a> ·
+  <a href="#-keyboard-effects--sounds-showcase">📸 Showcase</a> ·
   <a href="#-compatibility-check">📱 Compatibility</a> ·
   <a href="#-quick-run-install">⚡ Install</a> ·
   <a href="#-build-from-source">🛠️ Build</a>
@@ -38,6 +39,27 @@
 GLYPHCHEMY is a **Morphe source for Gboard patches**. It lets you select individual changes to keyboard appearance, typing behaviour, voice input, editing, clipboard tools, layouts and system integration.
 
 This README focuses on the feature inventory. Patch names, ON/OFF defaults, summary badges and compatibility counts are reconciled against the repository's `patches-list.json` manifest. The one-line descriptions are reader-facing summaries of the source descriptions; dependency and option notes are refreshed from the manifest.
+
+## 📸 Keyboard effects & sounds showcase
+
+The port adds animated key-press effects, editable effect palettes, custom sound packs, and a
+six-style suggestion animation studio. Preview images are adapted from
+[vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) under GPL-3.0.
+
+<p align="center">
+  <img src="docs/assets/preview-key-effects-en.gif" alt="Animated key-press effects preview" width="520">
+</p>
+
+<table>
+  <tr>
+    <td align="center"><b>Keyboard effect palette</b><br><img src="docs/assets/preview-key-effects-studio-keyboard.jpg" alt="Keyboard effect palette" width="250"></td>
+    <td align="center"><b>Pressed-key color palette</b><br><img src="docs/assets/preview-key-effects-studio-keycolor.jpg" alt="Pressed-key color palette" width="250"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Custom key sounds</b><br><img src="docs/assets/preview-custom-sounds.jpg" alt="Custom key sounds settings" width="250"></td>
+    <td align="center"><b>Suggestion animation studio</b><br><img src="docs/assets/preview-smooth-suggestions-studio.jpg" alt="Suggestion animation studio" width="250"></td>
+  </tr>
+</table>
 
 ## 🧩 Patch Features
 
