@@ -179,10 +179,34 @@ bash "${SCRIPT_DIR}/tools/check-case-swipe-hook.sh" \
     "${BUILD_DIR}/case-swipe-check"
 
 # 5b. Compile Java extension sources (injected into target APK)
-ANDROID_JAR="${LIBS_DIR}/android.jar"
-if [ ! -f "${ANDROID_JAR}" ]; then
-    echo "Downloading android framework stubs (android.jar)..."
-    curl -fSL -o "${ANDROID_JAR}" "https://repo1.maven.org/maven2/com/google/android/android/4.1.1.4/android-4.1.1.4.jar"
+# Prefer the local SDK's android-36 platform stubs so the Java sources are checked
+# against the API level Gboard actually targets. Fall back to the pinned 4.1.1
+# stubs (API 16) only when no SDK platform is installed.
+ANDROID_JAR=""
+ANDROID_PLATFORM_JAR="platforms/android-36/android.jar"
+if [ -n "${ANDROID_HOME:-}" ] && [ -f "${ANDROID_HOME}/${ANDROID_PLATFORM_JAR}" ]; then
+    ANDROID_JAR="${ANDROID_HOME}/${ANDROID_PLATFORM_JAR}"
+else
+    for local_properties in "${SCRIPT_DIR}/local.properties" "${SCRIPT_DIR}/extension/local.properties"; do
+        [ -f "${local_properties}" ] || continue
+        SDK_DIR="$(sed -n 's/^sdk\.dir=//p' "${local_properties}" | tail -n 1 | tr -d '')"
+        [ -n "${SDK_DIR}" ] || continue
+        if [ -f "${SDK_DIR}/${ANDROID_PLATFORM_JAR}" ]; then
+            ANDROID_JAR="${SDK_DIR}/${ANDROID_PLATFORM_JAR}"
+            break
+        fi
+    done
+fi
+if [ -n "${ANDROID_JAR}" ]; then
+    echo "Using Android framework stubs from the SDK: ${ANDROID_JAR}"
+else
+    ANDROID_JAR="${LIBS_DIR}/android.jar"
+    if [ ! -f "${ANDROID_JAR}" ]; then
+        echo "Downloading android framework stubs (android.jar, API 16 fallback)..."
+        curl -fSL -o "${ANDROID_JAR}" "https://repo1.maven.org/maven2/com/google/android/android/4.1.1.4/android-4.1.1.4.jar"
+    else
+        echo "Using Android framework stubs from ${ANDROID_JAR} (API 16 fallback)"
+    fi
 fi
 
 R8_JAR="${LIBS_DIR}/r8.jar"
