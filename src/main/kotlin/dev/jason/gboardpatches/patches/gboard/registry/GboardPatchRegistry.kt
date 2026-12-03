@@ -18,6 +18,7 @@ import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAc
 import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardAdvancedVoiceFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.atmention.gboardAtMentionSuggestionsPatch
 import dev.jason.gboardpatches.patches.gboard.features.swiftkey.gboardSwiftKeyModePatch
+import dev.jason.gboardpatches.patches.gboard.features.biggertoolbar.gboardBiggerToolbarPatch
 import dev.jason.gboardpatches.patches.gboard.features.bluetoothmicrophone.gboardBluetoothMicrophoneFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.bluetoothmicrophone.gboardBluetoothMicrophoneFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.backuprestore.gboardBackupRestoreFeatureMarkerPatch
@@ -1142,6 +1143,7 @@ object GboardPublishedPatchCatalog {
         ramblerSilenceStop,
         gboardSpaceBarRowHeightPublicPatch,
         gboardCrashReporterPatch,
+        gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 

@@ -52,7 +52,7 @@ GROUPS = [
     ("📋 Clipboard, toolbar & productivity", "Clipboard controls, toolbar actions, quick insertion, local file transfer, scripts, backup and automation.", [
         "Enter Key Tasker Event", "Web Clipboard", "Toolbar Editing Buttons", "Backup & Restore",
         "Clipboard Custom Character Limit", "FTP Server", "Floating Web Search", "Quick Insert", "Snippets & Scripts",
-        "Second Toolbar Row", "Top Toolbar Item Count", "Clear Unpinned Clipboard Button", "Clipboard history",
+        "Second Toolbar Row", "Top Toolbar Item Count", "Bigger Toolbar", "Clear Unpinned Clipboard Button", "Clipboard history",
         "Clipboard Drag-to-Reorder", "Clean clipboard links", "Simple Calculator", "Rambler Productivity Tools",
         "Rambler Toolbar & Revert Extras",
     ]),
