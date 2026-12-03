@@ -58,9 +58,11 @@ GROUPS = [
         "Emojis, stickers & GIFs Tab Order", "Enable accessibility layout", "Enable split keyboard",
         "Zhuyin Bottom Row Key Sizes", "Zhuyin Quick Traditional/Simplified Toggle", "Zhuyin Slide Input",
         "Emoji Key On Right", "iOS QWERTY layout", "iOS flick layout", "Space bar row height",
+        "Hide Long-Press Accents",
     ]),
     ("🛡️ Settings, controls & privacy", "Package identity, branding, app profiles, settings access, system integration and permission controls.", [
-        "Change package name", "Custom branding", "Access Points menu style", "Developer options",
+        "Change package name", "Custom branding", "Access Points menu style", "Crash reporter (debug)",
+        "Developer options",
         "Settings Homepage Override", "Block App Hijacking", "Disable Cloud Backup", "Disable Play Services",
         "Remove Extra Files", "Remove Permissions", "Remove Google components", "Key Mapper Watchdog", "Per-app profiles",
         "Hidden Flags Override",

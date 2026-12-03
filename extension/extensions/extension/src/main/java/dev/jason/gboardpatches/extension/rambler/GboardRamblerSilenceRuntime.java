@@ -29,6 +29,9 @@ public final class GboardRamblerSilenceRuntime {
     private static boolean stopSent;
     private static int armedSeconds;
     private static long lastRestartMs;
+    private static long lastAudioReadMs;
+    private static long lastAudioSpeechMs;
+    private static boolean audioSpeechSeen;
 
     private GboardRamblerSilenceRuntime() {
     }
@@ -42,9 +45,32 @@ public final class GboardRamblerSilenceRuntime {
             stopSent = false;
             armedSeconds = rambler ? seconds : 0;
             lastRestartMs = 0L;
+            lastAudioReadMs = 0L;
+            lastAudioSpeechMs = 0L;
+            audioSpeechSeen = false;
             recentLevels.clear();
         }
+        GboardRamblerAudioRuntime.reset();
         return rambler ? seconds : 0L;
+    }
+
+    static boolean shouldObserveAudio() {
+        synchronized (LOCK) {
+            return sessionActive && ramblerSession && !stopSent && armedSeconds > 0;
+        }
+    }
+
+    static void onAudioRead(long now, boolean speechDetected) {
+        synchronized (LOCK) {
+            if (!sessionActive || !ramblerSession || stopSent || armedSeconds <= 0) {
+                return;
+            }
+            lastAudioReadMs = now;
+            if (speechDetected) {
+                audioSpeechSeen = true;
+                lastAudioSpeechMs = now;
+            }
+        }
     }
 
     /** Returns true when the voice timeout should restart for detected speech. */
@@ -58,6 +84,15 @@ public final class GboardRamblerSilenceRuntime {
             }
 
             long now = safeNow();
+            if (now - lastAudioReadMs < 1_000L && audioSpeechSeen) {
+                if (now - lastAudioSpeechMs >= 500L
+                        || lastRestartMs != 0L
+                        && now - lastRestartMs < RESTART_INTERVAL_MS) {
+                    return false;
+                }
+                lastRestartMs = now;
+                return true;
+            }
             if (level >= GAP_LEVEL) {
                 if (recentLevels.size() == LEVEL_WINDOW_SIZE) {
                     recentLevels.removeFirst();
@@ -147,8 +182,12 @@ public final class GboardRamblerSilenceRuntime {
             stopSent = false;
             armedSeconds = 0;
             lastRestartMs = 0L;
+            lastAudioReadMs = 0L;
+            lastAudioSpeechMs = 0L;
+            audioSpeechSeen = false;
             recentLevels.clear();
         }
+        GboardRamblerAudioRuntime.reset();
         clock = SYSTEM_CLOCK;
     }
 }

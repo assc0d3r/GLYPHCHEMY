@@ -15,10 +15,10 @@
     <img src="https://img.shields.io/badge/ADD%20SOURCE-MORPHE-00d6df?style=for-the-badge&logo=android&logoColor=white&labelColor=171528" alt="Add source to Morphe">
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.0.63-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-96-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/MANIFEST-1.0.64-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-97-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
   <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-67-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-29-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-30-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -42,7 +42,7 @@ This README focuses on the feature inventory. Patch names, ON/OFF defaults, summ
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.63` · **96 patches** · **67 ON by default** · **29 OFF by default**
+**Manifest:** `1.0.64` · **97 patches** · **67 ON by default** · **30 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -179,6 +179,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Change package name** | 🟠 **OFF** | Installs Gboard under its own package name, alongside stock Gboard. Enabling it requires uninstalling the built-in Gboard first because the patched copy is not signed with Google's key. **Options:** 1 configurable option in Morphe. |
 | **Custom branding** | 🟠 **OFF** | Changes Gboard's app name and launcher icon. Choose the Parakeet icon, Gboard's original icon or one of five other designs. **Options:** 2 configurable options in Morphe. |
 | **Access Points menu style** | 🟠 **OFF** | Switches between the new and legacy Access Points menu styles. |
+| **Crash reporter (debug)** | 🟠 **OFF** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
 | **Developer options** | 🟢 **ON** | Enables Developer options and the Flag Editor, allowing you to modify flag values. |
 | **Settings Homepage Override** | 🟢 **ON** | Allows switching between the new and legacy Gboard settings pages. |
 | **Block App Hijacking** | 🟢 **ON** | Protects against other apps hijacking Gboard and removes debug tools. |
@@ -201,8 +202,8 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 96 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **87 / 96 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 97 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **88 / 97 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
