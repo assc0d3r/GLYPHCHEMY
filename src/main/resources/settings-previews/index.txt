@@ -21,7 +21,7 @@ emojisize/05_emoji_size_setting.jpg
 keyboard/gboard_latin_globe_key_ignore_interval_default.mp4
 keyboard/gboard_latin_globe_key_ignore_interval_patched.mp4
 keyboard/gboard_long_press_quick_actions_enabled_preview.mp4
-keyboard/gboard_top_row_swipe_enabled_preview.mp4
+keyboard/gboard_top_row_toolbar_panel_preview.png
 manualincognito/access_point.png
 quickinsert/01_quick_insert_panel.png
 quickinsert/02_quick_insert_access_point.png

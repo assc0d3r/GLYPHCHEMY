@@ -28,6 +28,9 @@ import dev.jason.gboardpatches.patches.gboard.features.calculator.gboardCalculat
 import dev.jason.gboardpatches.patches.gboard.features.about.gboardAboutPageResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardCustomSymbolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardLinkCleanerBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardLinkCleanerFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.ramblerSilenceStop
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardItemBindPatch
@@ -207,8 +210,7 @@ val gboardEnglishQwertySlideUppercaseTogglePatch = gboardPublicResourcePatch(
 @Suppress("unused")
 val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
     featureId = "long_press_editing_shortcuts",
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Long-Press Editing Shortcuts",
     description = "在英文 QWERTY 與注音鍵盤加入全選、復原、複製、剪下、貼上與重做長按快捷鍵\n" +
         "Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts " +
         "to English QWERTY and Zhuyin.",
@@ -842,12 +844,11 @@ val gboardManualIncognitoModePatch = gboardDirectResourcePatch(
 
 @Suppress("unused")
 val gboardSimpleCalculatorPatch = gboardDirectResourcePatch(
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Simple Calculator",
     description = "Type an expression and show a scrollable equation plus its answer in Gboard's suggestion row.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1004,6 +1005,22 @@ val gboardClipboardHistoryPublicPatch = gboardDirectResourcePatch(
     dependsOn(gboardClipboardHistoryPatch)
 }
 
+@Suppress("unused")
+val gboardClipboardLinkCleanerPublicPatch = gboardDirectResourcePatch(
+    name = "Clean clipboard links",
+    description = "Remove common tracking parameters from links when copied, including YouTube's " +
+        "si value and website utm_ tags. Turn it off in Gboard Patches → Clipboard.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardClipboardLinkCleanerFeatureMarkerPatch,
+        gboardClipboardLinkCleanerBytecodePatch,
+    )
+}
+
 // Ported from ImNoammm/Noams-Morphe-Patches. Their settings screen lets the share be changed at
 // runtime; here it is a patch option, and the row scaling lives in this repo's own extension.
 @Suppress("unused")
@@ -1073,6 +1090,8 @@ object GboardPublishedPatchCatalog {
         gboardSwiftKeyModePatch,
         gboardRemoveGoogleComponentsPublicPatch,
         gboardClipboardHistoryPublicPatch,
+        gboardClipboardLinkCleanerPublicPatch,
+        ramblerSilenceStop,
         gboardSpaceBarRowHeightPublicPatch,
         gboardCrashReporterPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }

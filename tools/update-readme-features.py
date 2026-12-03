@@ -35,7 +35,7 @@ GROUPS = [
         "Keypress Vibration Intensity Control", "Swipe Down to Dismiss Keyboard", "English QWERTY Flick Case",
         "Smart bar case swipe", "Spacebar double-tap tab/undo", "Swipe Left to Delete", "Punctuation spacing",
         "Custom Hold Popups", "MultiGlide", "Thicc Top Bar", "At-mention suggestions", "Spell Checker Chips",
-        "At-Mention & Email Strip Suggestions", "SwiftKey Mode",
+        "At-Mention & Email Strip Suggestions", "SwiftKey Mode", "Long-Press Editing Shortcuts",
     ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
@@ -52,7 +52,7 @@ GROUPS = [
         "Enter Key Tasker Event", "Web Clipboard", "Toolbar Editing Buttons", "Backup & Restore",
         "Clipboard Custom Character Limit", "FTP Server", "Floating Web Search", "Quick Insert", "Snippets & Scripts",
         "Second Toolbar Row", "Top Toolbar Item Count", "Clear Unpinned Clipboard Button", "Clipboard history",
-        "Clipboard Drag-to-Reorder", "Rambler Productivity Tools", "Rambler Toolbar & Revert Extras",
+        "Clipboard Drag-to-Reorder", "Simple Calculator", "Rambler Productivity Tools", "Rambler Toolbar & Revert Extras",
     ]),
     ("🌐 Layouts, languages & emoji", "Keyboard layouts, accessibility, language-specific controls and emoji-panel arrangement.", [
         "Emojis, stickers & GIFs Tab Order", "Enable accessibility layout", "Enable split keyboard",

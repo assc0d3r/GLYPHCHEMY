@@ -15,6 +15,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.clipboard_enhancements";
     public static final String FEATURE_CLIPBOARD_CONTENT_LIMIT =
             "dev.jason.gboardpatches.feature.clipboard_content_limit";
+    public static final String FEATURE_CLIPBOARD_LINK_CLEANER =
+            "dev.jason.gboardpatches.feature.clipboard_link_cleaner";
     public static final String FEATURE_WEB_CLIPBOARD =
             "dev.jason.gboardpatches.feature.web_clipboard";
     public static final String FEATURE_LAN_FTP =

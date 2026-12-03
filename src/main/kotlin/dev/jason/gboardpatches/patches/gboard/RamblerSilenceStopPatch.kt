@@ -36,8 +36,8 @@ private const val STRING = "Ljava/lang/String;"
 
 internal const val SILENCE_KEY = "morphe_rambler_silence_stop"
 private const val START_HELPER = "morpheRamblerSilenceStart"
-private const val UPDATE_HELPER = "morpheRamblerSilenceUpdate"
 private const val LEVEL_HELPER = "morpheRamblerSilenceLevel"
+private const val STOP_LISTENING_HELPER = "morpheRamblerStockStopListening"
 
 private val silenceTexts = mapOf(
     "values" to listOf(
@@ -205,6 +205,10 @@ private val silenceStopTimer = bytecodePatch(
             !AccessFlags.STATIC.isSet(method.accessFlags) && method.returnType == "V" && method.parameterTypes.size == 1 &&
                 "stopListeningVoice" in method.strings()
         } ?: throw PatchException("VoiceInputManager stopListeningVoice not found")
+        val stopParameter = stopListening.parameterTypes.single().toString()
+        if (!stopParameter.startsWith("L") && !stopParameter.startsWith("[")) {
+            throw PatchException("VoiceInputManager stopListeningVoice parameter is not an object")
+        }
 
         fun addHelper(name: String, parameters: List<String>, registers: Int, body: List<String>) {
             if (callback.methods.any { it.name == name }) throw PatchException("$name already exists")
@@ -263,19 +267,43 @@ private val silenceStopTimer = bytecodePatch(
             ":done",
             "return-void",
         ))
-        // Transcript updates: counted for the log only (Rambler sends text only when it stops).
-        addHelper(UPDATE_HELPER, listOf(callback.type, update.parameterTypes.single().toString()), 4, listOf(
-            "iget-object v0, p0, ${wiring.manager.smali()}",
-            "iget-boolean v1, v0, ${wiring.ramblerSession.smali()}",
-            "invoke-static {v1, p1}, $SILENCE_RUNTIME->onTranscriptionUpdate(ZLjava/lang/Object;)Z",
-            "return-void",
-        ))
-
         start.addInstructions(0, "invoke-static {p0}, ${callback.type}->$START_HELPER(${callback.type})V")
         levelUpdate.addInstructions(0, "invoke-static {p0, p1}, ${callback.type}->$LEVEL_HELPER(${callback.type}I)V")
-        update.addInstructions(0, "invoke-static {p0, p1}, ${callback.type}->$UPDATE_HELPER(${callback.type}${update.parameterTypes.single()})V")
-        // Record why listening stops, so a session that does not stop can be diagnosed from logcat.
-        stopListening.addInstructions(0, "invoke-static {p1}, $SILENCE_RUNTIME->onStopListening(Ljava/lang/Object;)V")
+        // Guard the original method so a late timeout cannot stop an already-ended Rambler session twice.
+        if (manager.methods.any { it.name == STOP_LISTENING_HELPER }) {
+            throw PatchException("$STOP_LISTENING_HELPER already exists")
+        }
+        val stockStop = ImmutableMethod(
+            stopListening.definingClass,
+            STOP_LISTENING_HELPER,
+            stopListening.parameters,
+            stopListening.returnType,
+            AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
+            stopListening.annotations,
+            stopListening.hiddenApiRestrictions,
+            stopListening.implementation,
+        ).toMutable()
+        manager.methods.remove(stopListening)
+        manager.methods.add(stockStop)
+        manager.methods.add(ImmutableMethod(
+            stopListening.definingClass,
+            stopListening.name,
+            stopListening.parameters,
+            stopListening.returnType,
+            stopListening.accessFlags,
+            stopListening.annotations,
+            stopListening.hiddenApiRestrictions,
+            MutableMethodImplementation(3),
+        ).toMutable().apply {
+            addInstructions(0, """
+                invoke-static {p0}, $SILENCE_RUNTIME->shouldAllowStop(Ljava/lang/Object;)Z
+                move-result v0
+                if-eqz v0, :done
+                invoke-direct {p0, p1}, ${stopListening.definingClass}->$STOP_LISTENING_HELPER($stopParameter)V
+                :done
+                return-void
+            """.trimIndent())
+        })
     }
 }
 

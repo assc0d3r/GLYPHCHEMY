@@ -1918,7 +1918,7 @@
     },
     {
       "feature_id": "swipeable_custom_top_row",
-      "public_patch_name": "Swipeable Custom Top Row",
+      "public_patch_name": "Snippets & Scripts",
       "feature_marker": "dev.jason.gboardpatches.feature.top_row_swipe",
       "target_family_ids": [
         "gesture.dispatch",
