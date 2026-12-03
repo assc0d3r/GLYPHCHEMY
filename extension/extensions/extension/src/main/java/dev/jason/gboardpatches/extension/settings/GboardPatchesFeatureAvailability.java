@@ -104,6 +104,12 @@ public final class GboardPatchesFeatureAvailability {
     public static final String FEATURE_SMOOTH_SUGGESTIONS =
             "dev.jason.gboardpatches.feature.smooth_suggestions";
 
+    public static final String FEATURE_SAMSUNG_SPACEBAR_GESTURES =
+            "dev.jason.gboardpatches.feature.samsung_spacebar_gestures";
+
+    public static final String FEATURE_VIETNAMESE_TONE_STYLE =
+            "dev.jason.gboardpatches.feature.vietnamese_tone_style";
+
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 
     private static final String TAG = "GboardPatches";

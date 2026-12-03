@@ -192,6 +192,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     AT_MENTION_RUNTIME_TRY_HANDLE_NATIVE_CANDIDATE_EVENT("Ldev/jason/gboardpatches/extension/atmention/AtMentionStripRuntime;->tryHandleNativeCandidateEvent(Ljava/lang/Object;Ljava/lang/Object;)Z"),
     CLIPBOARD_CLEAR_ALL_RUNTIME_SYNC("Ldev/jason/gboardpatches/extension/clipboard/GboardClipboardClearAllEntry;->syncFromKeyboard(Ljava/lang/Object;)V"),
     CANDIDATE_EMOJI_RUNTIME_ADJUST_CANDIDATE_PAINT("Ldev/jason/gboardpatches/extension/emoji/GboardCandidateEmojiRuntime;->adjustCandidatePaint(Landroid/widget/TextView;Landroid/text/TextPaint;)V"),
+    VIETNAMESE_TONE_RUNTIME_WRAP("Ldev/jason/gboardpatches/extension/vietnamesetone/GboardVietnameseToneRuntime;->wrap(Landroid/view/inputmethod/InputConnection;)Landroid/view/inputmethod/InputConnection;"),
 }
 
 internal data class RuntimeAbi(

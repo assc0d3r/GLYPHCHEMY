@@ -60,6 +60,9 @@ import dev.jason.gboardpatches.patches.gboard.features.websearch.gboardFloatingW
 import dev.jason.gboardpatches.patches.gboard.features.websearch.gboardFloatingWebSearchManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.englishqwerty.gboardEnglishUppercaseToggleFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.learntypedwords.gboardLearnTypedWordsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardGrammarCheckerFeatureMarkerPatch
@@ -1127,11 +1130,44 @@ val gboardSpaceBarRowHeightPublicPatch = gboardDirectResourcePatch(
     dependsOn(gboardSpaceBarRowHeightPatch)
 }
 
+@Suppress("unused")
+val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
+    featureId = "vietnamese_tone_style",
+    name = "Vietnamese Tone Style",
+    description = "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardVietnameseToneFeatureMarkerPatch,
+        gboardVietnameseToneBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
+    featureId = "learn_typed_words",
+    name = "Learn typed words",
+    description = "Gboard remembers the words you type (Arabic and English), stores them only on " +
+        "the phone, and suggests them from the first letters once you have typed a word twice.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8())
+
+    dependsOn(
+        gboardLearnTypedWordsBytecodePatch,
+    )
+}
+
 object GboardPublishedPatchCatalog {
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
         gboardEnglishQwertySlideUppercaseTogglePatch,
         gboardHideLongPressAccentsPatch,
+        gboardVietnameseToneStylePatch,
+        gboardLearnTypedWordsPatch,
         gboardLongPressQuickActionsPatch,
         gboardFloatingWebSearchPatch,
         gboardSwipeDismissPatch,

@@ -122,13 +122,10 @@ done
 for kt_group in "${KT_GROUPS[@]}"; do
     mapfile -t KT_SOURCES < <(find "${kt_group}" -name "*.kt" | sort)
     echo "  ${kt_group} (${#KT_SOURCES[@]} files)"
-    "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
-        -cp "${PATCH_CLASSPATH}" \
-        -d "${BUILD_DIR}" \
-        -jvm-target 11 \
-        -Xskip-metadata-version-check \
-        -Xcontext-parameters \
-        "${KT_SOURCES[@]}"
+    ARGFILE="${BUILD_DIR}/kotlin-sources.txt"
+    printf '%s
+' "${KT_SOURCES[@]}" > "${ARGFILE}"
+    "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -cp "${PATCH_CLASSPATH}" -d "${BUILD_DIR}" -jvm-target 11 -Xskip-metadata-version-check -Xcontext-parameters "@${ARGFILE}"
 done
 
 # 4c. Verify the published capability wiring against the product catalog. This runs on every build
