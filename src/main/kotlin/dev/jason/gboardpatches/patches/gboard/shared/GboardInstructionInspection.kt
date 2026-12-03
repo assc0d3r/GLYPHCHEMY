@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 internal fun Instruction.isOpcode(expected: String): Boolean =
     opcode.name.normalizedGboardOpcode() == expected.normalizedGboardOpcode()
@@ -21,6 +22,16 @@ internal fun Instruction.isMethodReference(descriptor: String): Boolean =
 
 internal fun Instruction.isMethodReferenceInClass(classDescriptor: String): Boolean =
     ((this as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass == classDescriptor
+
+internal fun Instruction.fieldDescriptor(): String =
+    ((this as? ReferenceInstruction)?.reference as? FieldReference)?.toString()
+        ?: error("Not a field access: `${opcode.name}`")
+
+internal fun Instruction.fieldReferenceOrNull(): FieldReference? =
+    (this as? ReferenceInstruction)?.reference as? FieldReference
+
+internal fun Instruction.stringOrNull(): String? =
+    ((this as? ReferenceInstruction)?.reference as? StringReference)?.string
 
 internal fun Instruction.isFieldReference(descriptor: String): Boolean =
     ((this as? ReferenceInstruction)?.reference as? FieldReference)?.toString() == descriptor
