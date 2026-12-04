@@ -44,6 +44,10 @@ TABLE_PACKAGE_MARKERS = (
     f'"{STOCK_PACKAGE_LITERAL}"',
 )
 
+# The helper's handed-in parameter, matched as a whole identifier: not a substring of another
+# name (e.g. `otherPackageName`) and not a member access (e.g. `context.packageName`).
+HANDED_NAME = re.compile(r"(?<![.\w])packageName(?![\w])")
+
 HELPER_FILE = "core/GboardResourceIds.java"
 CLIPBOARD_HEADER_FILE = "clipboard/header/GboardClipboardHeaderLayout.java"
 
@@ -90,7 +94,7 @@ def check_helper(text: str) -> list[str]:
             )
         elif any(marker in flat for marker in TABLE_PACKAGE_MARKERS):
             continue
-        elif "packageName" not in flat:
+        elif not HANDED_NAME.search(flat):
             problems.append(
                 f"{HELPER_FILE} calls getIdentifier({flat}), which asks neither the package name "
                 "it was handed nor the table's"

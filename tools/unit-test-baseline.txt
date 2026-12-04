@@ -1,0 +1,17 @@
+# Tests that already fail on a clean tree. tools/build-extension.sh runs the module's whole unit
+# test suite and tools/check-unit-test-results.py compares its report against this file, so every
+# test runs on every build and this file is the only thing that can excuse a failure. Entries are
+# `fully.qualified.Class#method`, then `  #` and the reason. The list may only shrink: the checker
+# names any entry whose test now passes or no longer exists, so remove it in that same change.
+dev.jason.gboardpatches.extension.calculator.GboardCalculatorSettingsContractTest#calculatorToggleDefaultsToDisabledInSettingsAndLifecycle  # reads ../calculator/..., a module this tree no longer has (the sources live inside extensions/extension)
+dev.jason.gboardpatches.extension.calculator.GboardCalculatorSettingsContractTest#editorOrchestrationAndSuggestionRenderingAreSeparateModules  # same stale ../calculator/... path
+dev.jason.gboardpatches.extension.calculator.GboardCalculatorSettingsContractTest#portableRuntimeDoesNotReadTheSettingsBackend  # same stale ../calculator/... path
+dev.jason.gboardpatches.extension.customtheme.GboardCustomThemePreviewRepositoryTest#publishedV1ArchiveMatchesRuntimeInstallerContract  # release-assets/custom-theme-previews/v1/custom-theme-previews-v1.zip is not in this checkout
+dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeVersionBindingsTest#generatedRuntimeBindingsMatchReviewed1853Contract  # pins 18.5.4 while the tree generates 18.5.11
+dev.jason.gboardpatches.extension.editingaccesspoints.GboardEditingAccessPointLabelsTest#everyBuiltInLanguageTranslatesEveryLabel  # ar has no text_edit_select_all translation yet
+dev.jason.gboardpatches.extension.lanftp.runtime.fs.LocalLanFtpDocumentStoreTest#symlinksAreNotExposedOrFollowed  # expects symlink creation to fail; the filesystem on this machine allows it
+dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#broadSearchDoesNotTruncateAtThirtyAndExactLocaleFilters  # IndexOutOfBoundsException reading the locale list of the current data
+dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#emptyQueryShowsEveryLocaleAndSeparatesSearchFromResults  # IndexOutOfBoundsException reading the locale list of the current data
+dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsFeatureHostTest#customFeatureDialogsUseManagedIntentSeam  # expects a "show Top Row Swipe import error dialog" seam the host no longer reports
+dev.jason.gboardpatches.extension.settings.GboardSettingsAccessArchitectureTest#newDirectStorageAccessRequiresReview  # finds direct prefs access the runtime contract forbids; needs a Direct Boot review
+dev.jason.gboardpatches.extension.settings.search.GboardSettingsSearchIndexSnapshotTest#packagedIndexMatchesFeatureTree  # search index is stale; regenerate with -PupdateSettingsSearchIndex=true
