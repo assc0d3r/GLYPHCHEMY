@@ -149,6 +149,45 @@ for kt_group in "${KT_GROUPS[@]}"; do
     "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -cp "${PATCH_CLASSPATH}" -d "${BUILD_DIR}" -jvm-target 11 -Xskip-metadata-version-check -Xcontext-parameters "@${ARGFILE}"
 done
 
+# 5c. Compile and run the Expressive Keyboard patch shape test.
+# Catches regressions in the patch definition (enum entry, RuntimeCallId, registry entry)
+# without requiring a full Gradle setup. JUnit 4 + hamcrest are fetched on demand.
+TEST_JUNIT_JAR="${LIBS_DIR}/junit-4.13.2.jar"
+TEST_HAMCREST_JAR="${LIBS_DIR}/hamcrest-core-1.3.jar"
+if [ ! -f "${TEST_JUNIT_JAR}" ]; then
+    echo "Downloading JUnit 4.13.2 for patch shape test..."
+    curl -fsSL -o "${TEST_JUNIT_JAR}" "https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar"
+fi
+if [ ! -f "${TEST_HAMCREST_JAR}" ]; then
+    echo "Downloading Hamcrest 1.3 for patch shape test..."
+    curl -fsSL -o "${TEST_HAMCREST_JAR}" "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"
+fi
+TEST_OUT_DIR="${BUILD_DIR}/test-classes"
+rm -rf "${TEST_OUT_DIR}"
+mkdir -p "${TEST_OUT_DIR}"
+if [ "${CLASSPATH_SEP}" = ";" ]; then
+    TEST_CP="$(cygpath -w "${BUILD_DIR}");$(cygpath -w "${TEST_JUNIT_JAR}");$(cygpath -w "${TEST_HAMCREST_JAR}");$(cygpath -w "${LIBS_DIR}/kotlin-stdlib-${KOTLIN_VERSION}.jar");$(cygpath -w "${LIBS_DIR}/morphe-cli.jar");$(cygpath -w "${LIBS_DIR}/gson.jar")"
+    TEST_OUT_WIN="$(cygpath -w "${TEST_OUT_DIR}")"
+else
+    TEST_CP="${BUILD_DIR}${CLASSPATH_SEP}${TEST_JUNIT_JAR}${CLASSPATH_SEP}${TEST_HAMCREST_JAR}${CLASSPATH_SEP}${LIBS_DIR}/kotlin-stdlib-${KOTLIN_VERSION}.jar${CLASSPATH_SEP}${LIBS_DIR}/morphe-cli.jar${CLASSPATH_SEP}${LIBS_DIR}/gson.jar"
+    TEST_OUT_WIN="${TEST_OUT_DIR}"
+fi
+TEST_SOURCE="src/test/kotlin/dev/jason/gboardpatches/patches/gboard/features/expressivekeyboard/GboardExpressiveKeyboardPatchShapeTest.kt"
+if [ -f "${TEST_SOURCE}" ]; then
+    echo "Compiling patch shape test..."
+    "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
+        -cp "${TEST_CP}" -d "${TEST_OUT_WIN}" -jvm-target 11 \
+        -Xskip-metadata-version-check -Xcontext-parameters \
+        -Xfriend-paths="${BUILD_DIR}" "${TEST_SOURCE}"
+    echo "Running patch shape test..."
+    "${JAVA}" -cp "${TEST_OUT_WIN}${CLASSPATH_SEP}${TEST_CP}" \
+        org.junit.runner.JUnitCore \
+        dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.GboardExpressiveKeyboardPatchShapeTest
+    echo "Patch shape test passed."
+else
+    echo "Patch shape test source not found, skipping."
+fi
+
 # 4c. Verify the published capability wiring against the product catalog. This runs on every build
 # so a published patch cannot silently bypass GboardContributionWiring/admission again (Samsung
 # Spacebar Gestures shipped that way once). See GboardCapabilityWiringVerifier.

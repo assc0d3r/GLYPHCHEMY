@@ -8,4 +8,3 @@ dev.jason.gboardpatches.extension.editingaccesspoints.GboardEditingAccessPointLa
 dev.jason.gboardpatches.extension.lanftp.runtime.fs.LocalLanFtpDocumentStoreTest#symlinksAreNotExposedOrFollowed  # expects symlink creation to fail; the filesystem on this machine allows it
 dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#broadSearchDoesNotTruncateAtThirtyAndExactLocaleFilters  # IndexOutOfBoundsException reading the locale list of the current data
 dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#emptyQueryShowsEveryLocaleAndSeparatesSearchFromResults  # IndexOutOfBoundsException reading the locale list of the current data
-dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsFeatureHostTest#customFeatureDialogsUseManagedIntentSeam  # expects a "show Top Row Swipe import error dialog" seam the host no longer reports
