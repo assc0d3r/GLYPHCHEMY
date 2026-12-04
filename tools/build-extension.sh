@@ -10,9 +10,11 @@
 # reach the Android toolchain.
 #
 # A patch bundle ships the committed dex, not the Java sources, so a source edit that never
-# reached src/main/extensions/ would otherwise stay invisible until a device run. The
-# Snippets & Scripts / Second Toolbar Row unit tests run first, so a broken entry point fails
-# here instead of on the keyboard.
+# reached src/main/extensions/ would otherwise stay invisible until a device run. The extension
+# module's whole unit test suite runs first, so a broken entry point fails here instead of on the
+# keyboard: every test in the module runs, not a list of classes someone remembered to name here.
+# tools/unit-test-baseline.txt records the tests that already fail on a clean tree, so the gate is
+# green today and still fails on anything new.
 # Prerequisites: Java 21+, the Android SDK, and the app.morphe.patches Gradle plugin 2.1.2
 # available to Gradle (see extension/README.md).
 set -euo pipefail
@@ -52,11 +54,30 @@ if [ ! -f "${EXT_DIR}/local.properties" ] &&
     exit 1
 fi
 
-echo "=== Testing Snippets & Scripts and Second Toolbar Row ==="
-"${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:extension:testDebugUnitTest --console=plain \
-    --tests "*GboardSecondToolbarTest*" \
-    --tests "*GboardSnippetsSecondToolbarFailureBoundaryTest*" \
-    --tests "*GboardQuickJsSlotLaunchFailureBoundaryTest*"
+# `python` on Windows may be the Store alias stub, which exists but cannot run.
+PYTHON=""
+for candidate in python3 python; do
+    if command -v "${candidate}" >/dev/null 2>&1 &&
+        "${candidate}" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON="${candidate}"
+        break
+    fi
+done
+if [ -z "${PYTHON}" ]; then
+    echo "Error: Python 3 is required to read the test results and write the fingerprints." >&2
+    exit 1
+fi
+
+echo "=== Testing every extension unit test ==="
+RESULTS_DIR="${EXT_DIR}/extensions/extension/build/test-results/testDebugUnitTest"
+# The report is what the gate reads, so a stale one from an earlier run could vouch for a test
+# that no longer compiles.
+rm -rf "${RESULTS_DIR}"
+"${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:extension:testDebugUnitTest --console=plain ||
+    echo "note: the task failed; the checker decides which failures are already known"
+"${PYTHON}" "${SCRIPT_DIR}/check-unit-test-results.py" \
+    --results "${RESULTS_DIR}" \
+    --baseline "${SCRIPT_DIR}/unit-test-baseline.txt"
 
 echo "=== Testing Rambler Enhancements ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:rambler-enhancements:testDebugUnitTest --console=plain
@@ -76,20 +97,6 @@ MODULES=(
     "extensions/rambler-enhancements/build/morphe/extensions/rambler-enhancements.rve:src/main/extensions/rambler-enhancements.rve"
     "extensions/gintype/build/morphe/extensions/gintype.rve:src/main/extensions/gintype.rve"
 )
-
-# `python` on Windows may be the Store alias stub, which exists but cannot run.
-PYTHON=""
-for candidate in python3 python; do
-    if command -v "${candidate}" >/dev/null 2>&1 &&
-        "${candidate}" -c 'import sys' >/dev/null 2>&1; then
-        PYTHON="${candidate}"
-        break
-    fi
-done
-if [ -z "${PYTHON}" ]; then
-    echo "Error: Python 3 is required to write the source fingerprints." >&2
-    exit 1
-fi
 
 status=0
 for mapping in "${MODULES[@]}"; do

@@ -100,6 +100,27 @@ cd "${SCRIPT_DIR}"
 # Fail if a feature is implemented twice in different source groups: only one copy is
 # wired into the bundle, so edits to the other would be silently ignored.
 bash "${SCRIPT_DIR}/tools/check-duplicate-sources.sh"
+# Fail if the hotkey icon pack injected by the patch drifts from the extension's icon tables.
+bash "${SCRIPT_DIR}/tools/check-hotkey-icons.sh"
+# Fail if a patch emits code that reaches ImeService without depending on the patch that captures
+# it: those taps build and install, then silently do nothing.
+PYTHON=""
+for candidate in python3 python; do
+    if command -v "${candidate}" >/dev/null 2>&1 &&
+        "${candidate}" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON="${candidate}"
+        break
+    fi
+done
+if [ -z "${PYTHON}" ]; then
+    echo "Error: Python 3 is required for the ImeService dependency check." >&2
+    exit 1
+fi
+"${PYTHON}" "${SCRIPT_DIR}/tools/check-ime-service-dependencies.py"
+# Fail if an extension getIdentifier call is written out by hand instead of going through
+# GboardResourceIds.byName: Change package name rewrites the manifest but not resources.arsc, so
+# a lookup that asks only the app's package name answers 0 on a renamed build.
+"${PYTHON}" "${SCRIPT_DIR}/tools/check-get-identifier-usage.py"
 # Compile per package group: a single invocation for the whole tree
 # exceeds the Windows command-line limit once both ported suites exist.
 KT_GROUPS=()
@@ -122,13 +143,10 @@ done
 for kt_group in "${KT_GROUPS[@]}"; do
     mapfile -t KT_SOURCES < <(find "${kt_group}" -name "*.kt" | sort)
     echo "  ${kt_group} (${#KT_SOURCES[@]} files)"
-    "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
-        -cp "${PATCH_CLASSPATH}" \
-        -d "${BUILD_DIR}" \
-        -jvm-target 11 \
-        -Xskip-metadata-version-check \
-        -Xcontext-parameters \
-        "${KT_SOURCES[@]}"
+    ARGFILE="${BUILD_DIR}/kotlin-sources.txt"
+    printf '%s
+' "${KT_SOURCES[@]}" > "${ARGFILE}"
+    "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -cp "${PATCH_CLASSPATH}" -d "${BUILD_DIR}" -jvm-target 11 -Xskip-metadata-version-check -Xcontext-parameters "@${ARGFILE}"
 done
 
 # 4c. Verify the published capability wiring against the product catalog. This runs on every build
