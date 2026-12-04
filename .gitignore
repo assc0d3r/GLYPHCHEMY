@@ -1,6 +1,8 @@
 # Build outputs
 build/
 dist/
+# Written by build.sh: a mirror of src/main/resources, regenerable from source
+bin/
 *.apk
 *.apks
 
