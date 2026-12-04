@@ -99,6 +99,8 @@ import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRou
 import dev.jason.gboardpatches.patches.gboard.features.googlecomponents.gboardRemoveGoogleComponentsPatch
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
@@ -974,6 +976,22 @@ val gboardSmoothSuggestionAnimationsPatch = gboardDirectResourcePatch(
     )
 }
 
+@Suppress("unused")
+val gboardExpressiveKeyboardPatch = gboardDirectResourcePatch(
+    name = "Expressive Keyboard (Beta)",
+    description = "[Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardExpressiveKeyboardFeatureMarkerPatch,
+        gboardFrostedGlassLifecyclePatch,
+        gboardExpressiveKeyboardSoftKeyPatch,
+    )
+}
+
 // The iOS layouts are resource-only patches: they replace keyboard definition XML and the layouts it
 // includes. The keyboard-definition cache keeps the parsed definitions across updates, so both
 // depend on the cache refresh to show up on an update of an already patched install.
@@ -1226,6 +1244,7 @@ object GboardPublishedPatchCatalog {
         gboardKeyPressVisualEffectsPatch,
         gboardCustomKeySoundsPatch,
         gboardSmoothSuggestionAnimationsPatch,
+        gboardExpressiveKeyboardPatch,
         gboardIosQwertyLayoutPublicPatch,
         gboardIosFlickLayoutPublicPatch,
         gboardImmersiveKeyboardPublicPatch,

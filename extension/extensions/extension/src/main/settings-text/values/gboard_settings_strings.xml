@@ -1385,4 +1385,8 @@
     <string name="gboard_patches_toolbar_hotkeys_import_dialog_title">Import hotkeys</string>
     <string name="gboard_patches_toolbar_hotkeys_import_hint">Paste a Flexboard export here</string>
     <string name="gboard_patches_toolbar_hotkeys_import_apply">Apply</string>
+    <string name="gboard_patches_expressive_title">Expressive Keyboard</string>
+    <string name="gboard_patches_expressive_summary">Material 3 Expressive styles, Liquid Glass, shapes, physics, sounds &amp; JS mods</string>
+    <string name="gboard_patches_expressive_enable_title">Enable Expressive Keyboard</string>
+    <string name="gboard_patches_expressive_enable_summary">Transforms Gboard with Expressive styles, shapes, shaders, audio &amp; plugins (takes priority over Frosted Glass while on)</string>
 </resources>
