@@ -117,6 +117,10 @@ if [ -z "${PYTHON}" ]; then
     exit 1
 fi
 "${PYTHON}" "${SCRIPT_DIR}/tools/check-ime-service-dependencies.py"
+# Fail if an extension getIdentifier call is written out by hand instead of going through
+# GboardResourceIds.byName: Change package name rewrites the manifest but not resources.arsc, so
+# a lookup that asks only the app's package name answers 0 on a renamed build.
+"${PYTHON}" "${SCRIPT_DIR}/tools/check-get-identifier-usage.py"
 # Compile per package group: a single invocation for the whole tree
 # exceeds the Windows command-line limit once both ported suites exist.
 KT_GROUPS=()

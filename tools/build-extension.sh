@@ -52,11 +52,12 @@ if [ ! -f "${EXT_DIR}/local.properties" ] &&
     exit 1
 fi
 
-echo "=== Testing Snippets & Scripts and Second Toolbar Row ==="
+echo "=== Testing Snippets & Scripts, Second Toolbar Row and resource lookups ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:extension:testDebugUnitTest --console=plain \
     --tests "*GboardSecondToolbarTest*" \
     --tests "*GboardSnippetsSecondToolbarFailureBoundaryTest*" \
-    --tests "*GboardQuickJsSlotLaunchFailureBoundaryTest*"
+    --tests "*GboardQuickJsSlotLaunchFailureBoundaryTest*" \
+    --tests "*GboardResourceIdsTest*"
 
 echo "=== Testing Rambler Enhancements ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:rambler-enhancements:testDebugUnitTest --console=plain
