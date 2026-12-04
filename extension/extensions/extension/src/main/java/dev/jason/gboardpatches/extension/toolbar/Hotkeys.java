@@ -6,7 +6,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 
-import dev.jason.gboardpatches.extension.packagerename.GboardPackageIdentity;
+import dev.jason.gboardpatches.extension.core.GboardResourceIds;
 import dev.jason.gboardpatches.extension.prefs.Preferences;
 
 /**
@@ -219,31 +219,9 @@ public final class Hotkeys {
         } catch (NumberFormatException ignored) {
             // not decimal: treat as a drawable name
         }
-        return drawableIdByName(context, token.trim());
-    }
-
-    /**
-     * name → drawable id, asked the way the app is named first and then the way the resource table
-     * was built.
-     *
-     * <p>{@code getIdentifier}'s package argument is matched against the <em>resource table's</em>
-     * package name, not the manifest's, and those two are not the same on a build made with Change
-     * package name: that patch rewrites {@code AndroidManifest.xml} while {@code resources.arsc}
-     * stays {@code com.google.android.inputmethod.latin}. Passing {@code getPackageName()} alone
-     * would then ask for a package the table does not contain, and a miss answers 0 — an icon pack
-     * that resolves to nothing on exactly the installs that renamed Gboard to keep it beside the
-     * stock copy. The second ask costs nothing when the first succeeds.
-     */
-    private static int drawableIdByName(Context context, String name) {
-        if (name.isEmpty()) {
-            return 0;
-        }
-        android.content.res.Resources resources = context.getResources();
-        int id = resources.getIdentifier(name, "drawable", context.getPackageName());
-        if (id != 0) {
-            return id;
-        }
-        return resources.getIdentifier(name, "drawable", GboardPackageIdentity.OFFICIAL_PACKAGE);
+        // The shared lookup asks the app's name and then the resource table's, so a renamed
+        // install still finds the pack; see GboardResourceIds.
+        return GboardResourceIds.byName(context, "drawable", token.trim());
     }
 
     /**

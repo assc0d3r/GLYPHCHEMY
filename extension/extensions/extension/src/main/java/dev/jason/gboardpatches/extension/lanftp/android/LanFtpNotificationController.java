@@ -9,8 +9,8 @@ import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.SystemClock;
 
+import dev.jason.gboardpatches.extension.core.GboardResourceIds;
 import dev.jason.gboardpatches.extension.lanftp.runtime.LanFtpSessionInfo;
-import dev.jason.gboardpatches.extension.packagerename.GboardPackageIdentity;
 
 /** Owns notification rendering and foreground-service publication. */
 final class LanFtpNotificationController {
@@ -129,25 +129,17 @@ final class LanFtpNotificationController {
     }
 
     /**
-     * The injected tile, asked the way the app is named first and then the way the resource table
-     * was built.
+     * The injected tile, looked up by name through {@link GboardResourceIds} so a renamed install
+     * still finds it.
      *
-     * <p>{@code getIdentifier}'s package argument is matched against the <em>resource table's</em>
-     * package name, not the manifest's, and Change package name rewrites the manifest while
-     * {@code resources.arsc} stays {@code com.google.android.inputmethod.latin}. Asking only with
-     * {@code getPackageName()} answers 0 on a renamed install; and the old check that the id's own
-     * package equalled {@code getPackageName()} would have rejected a correct answer resolved under
-     * the table's name, so that guard goes: the type and entry name are what this needs to know.
+     * <p>The old code also required the id's own package to equal {@code getPackageName()}, which
+     * would have rejected a correct answer resolved under the resource table's name; the type and
+     * entry name are what this needs to know.
      */
     private int resolveSmallIcon() {
         try {
             android.content.res.Resources resources = service.getResources();
-            int icon = resources.getIdentifier(
-                    SMALL_ICON_NAME, "drawable", service.getPackageName());
-            if (icon == 0) {
-                icon = resources.getIdentifier(
-                        SMALL_ICON_NAME, "drawable", GboardPackageIdentity.OFFICIAL_PACKAGE);
-            }
+            int icon = GboardResourceIds.byName(service, "drawable", SMALL_ICON_NAME);
             if (icon != 0
                     && "drawable".equals(resources.getResourceTypeName(icon))
                     && SMALL_ICON_NAME.equals(resources.getResourceEntryName(icon))) {
