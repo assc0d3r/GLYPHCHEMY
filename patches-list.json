@@ -865,7 +865,7 @@
     },
     {
       "name": "Rambler stop after silence",
-      "description": "Rambler stops by itself after 3 seconds without speech and keeps the text, as when you tap ✓. Change the time (3, 5, 8 or 10 seconds) or switch it off under Gboard settings → Voice typing → Rambler → Stop after silence. Requires Rambler voice typing.",
+      "description": "Stops Rambler after silence and keeps the text, using microphone speech detection with Gboard's speech-level fallback. Change the time (3, 5, 8 or 10 seconds) or switch it off under Gboard settings → Voice typing → Rambler → Stop after silence. Requires Rambler voice typing.",
       "use": true,
       "dependencies": [
         "Rambler voice typing"
@@ -1274,8 +1274,44 @@
       "options": []
     },
     {
+      "name": "Bigger Toolbar",
+      "description": "Raises how many icons Gboard's toolbar can hold - five on a stock build - to 12. How many actually show stays yours, set by dragging them in Gboard's toolbar settings. Force-stop Gboard afterwards: a cached keyboard view can go on showing the old capacity.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Clean clipboard links",
       "description": "Remove common tracking parameters from links when copied, including YouTube's si value and website utm_ tags. Turn it off in Gboard Patches → Clipboard.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Custom Key Sounds",
+      "description": "Import sound packs and assign sounds to regular, backspace, and function keys.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Custom Symbols",
+      "description": "新增獨立的特殊符號分頁，長按逗號->愛心\nAdd a dedicated custom symbols tab and replace the long-press comma entry with a heart shortcut.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1298,8 +1334,44 @@
       "options": []
     },
     {
+      "name": "Key Press Visual Effects",
+      "description": "Add layered keyboard-underlay and keycap visual effects with customizable palettes.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Learn typed words",
+      "description": "Gboard remembers the words you type (Arabic and English), stores them only on the phone, and suggests them from the first letters once you have typed a word twice.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Long-Press Editing Shortcuts",
       "description": "在英文 QWERTY 與注音鍵盤加入全選、復原、複製、剪下、貼上與重做長按快捷鍵\nAdd Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts to English QWERTY and Zhuyin.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rounded Keyboard Panel",
+      "description": "調整鍵盤面板圓角，支援每個角獨立設定半徑\nAdjust keyboard panel corner radii, with per-corner radius control.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1334,9 +1406,9 @@
       "options": []
     },
     {
-      "name": "Swipe Right to Undo",
-      "description": "向右滑動以還原上一次滑動刪除的文字。\nSwipe right after deleting to put the words back, using Gboard's own undo.",
-      "use": true,
+      "name": "Smooth Suggestion Animations",
+      "description": "Animate updated suggestions with one of six selectable visual styles.",
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1358,8 +1430,87 @@
       "options": []
     },
     {
-      "name": "Bigger Toolbar",
-      "description": "Raises how many icons Gboard's toolbar can hold - five on a stock build - to 12. How many actually show stays yours, set by dragging them in Gboard's toolbar settings. Force-stop Gboard afterwards: a cached keyboard view can go on showing the old capacity.",
+      "name": "Swipe Right to Undo",
+      "description": "向右滑動以還原上一次滑動刪除的文字。\nSwipe right after deleting to put the words back, using Gboard's own undo.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Toolbar Hotkeys",
+      "description": "Add eight configurable hotkey slots to Gboard's toolbar.",
+      "use": true,
+      "dependencies": [
+        "Toolbar Hotkeys Resources",
+        "Toolbar ID Admission",
+        "Toolbar Text Action Service Capture"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Toolbar Hotkeys Resources",
+      "description": "Adds the Flexboard hotkey icon pack and marks the toolbar hotkeys feature as present.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Toolbar ID Admission",
+      "description": "Admits Flexboard's toolbar button ids into Gboard's allowed-set array.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Toolbar Text Action Buttons",
+      "description": "Add Select all, Copy and Paste buttons to the toolbar.",
+      "use": true,
+      "dependencies": [
+        "Toolbar ID Admission",
+        "Toolbar Text Action Service Capture"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Toolbar Text Action Service Capture",
+      "description": "Bind Gboard's InputMethodService instance to the extension so toolbar text actions can operate on the current input connection, and release it when the service is destroyed.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Vietnamese Tone Style",
+      "description": "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
