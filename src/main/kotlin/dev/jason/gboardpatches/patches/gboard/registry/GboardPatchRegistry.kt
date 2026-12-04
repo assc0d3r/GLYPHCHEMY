@@ -137,6 +137,7 @@ import dev.jason.gboardpatches.patches.gboard.features.clipboardhistory.gboardCl
 import dev.jason.gboardpatches.patches.gboard.features.crashreporter.gboardCrashReporterPatch
 import dev.jason.gboardpatches.patches.gboard.features.bottomrow.gboardSpaceBarRowHeightPatch
 import dev.jason.gboardpatches.patches.gboard.features.appicon.gboardCustomAppIconResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardImeServiceCapturePatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarButtonsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarHotkeysBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarIdAdmissionPatch
@@ -1222,6 +1223,7 @@ object GboardPublishedPatchCatalog {
         gboardCustomAppIconResourcePatch,
         gboardToolbarButtonsBytecodePatch,
         gboardToolbarHotkeysBytecodePatch,
+        gboardImeServiceCapturePatch,
         gboardToolbarIdAdmissionPatch,
         gboardDisablePlayStoreUpdatesResourcePatch,
         gboardTextShortcutsFeatureMarkerPatch,
