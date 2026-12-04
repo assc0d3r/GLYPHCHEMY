@@ -140,6 +140,7 @@ import dev.jason.gboardpatches.patches.gboard.features.appicon.gboardCustomAppIc
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardImeServiceCapturePatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarButtonsBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarHotkeysBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarHotkeysFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarIdAdmissionPatch
 import dev.jason.gboardpatches.patches.gboard.features.playstoreupdates.gboardDisablePlayStoreUpdatesResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
@@ -1225,6 +1226,7 @@ object GboardPublishedPatchCatalog {
         gboardToolbarHotkeysBytecodePatch,
         gboardImeServiceCapturePatch,
         gboardToolbarIdAdmissionPatch,
+        gboardToolbarHotkeysFeatureMarkerPatch,
         gboardDisablePlayStoreUpdatesResourcePatch,
         gboardTextShortcutsFeatureMarkerPatch,
         gboardSmoothSuggestionsFeatureMarkerPatch,

@@ -1368,4 +1368,21 @@
     <string name="gboard_patches_vietnamese_tone_style_title">Vietnamese Tone Style Title</string>
     <string name="gboard_patches_vietnamese_tone_summary">Vietnamese Tone Summary</string>
     <string name="gboard_patches_vietnamese_tone_title">Vietnamese Tone Title</string>
+    <string name="gboard_patches_toolbar_hotkeys_title">Toolbar hotkeys</string>
+    <string name="gboard_patches_toolbar_hotkeys_summary">Fill toolbar slots with saved text and an icon.</string>
+    <string name="gboard_patches_toolbar_hotkeys_section_slots">Slots</string>
+    <string name="gboard_patches_toolbar_hotkeys_section_share">Share</string>
+    <string name="gboard_patches_toolbar_hotkeys_slot_title">Hotkey %1$d</string>
+    <string name="gboard_patches_toolbar_hotkeys_slot_empty">Not set. Tap to choose text and an icon.</string>
+    <string name="gboard_patches_toolbar_hotkeys_slot_summary">Inserts %1$s</string>
+    <string name="gboard_patches_toolbar_hotkeys_editor_title">Hotkey %1$d</string>
+    <string name="gboard_patches_toolbar_hotkeys_editor_hint">Text to commit</string>
+    <string name="gboard_patches_toolbar_hotkeys_editor_icon">Icon</string>
+    <string name="gboard_patches_toolbar_hotkeys_export_title">Export</string>
+    <string name="gboard_patches_toolbar_hotkeys_export_summary">Copy all configured hotkeys to the clipboard.</string>
+    <string name="gboard_patches_toolbar_hotkeys_import_title">Import</string>
+    <string name="gboard_patches_toolbar_hotkeys_import_summary">Paste a hotkey export to apply it.</string>
+    <string name="gboard_patches_toolbar_hotkeys_import_dialog_title">Import hotkeys</string>
+    <string name="gboard_patches_toolbar_hotkeys_import_hint">Paste a Flexboard export here</string>
+    <string name="gboard_patches_toolbar_hotkeys_import_apply">Apply</string>
 </resources>

@@ -13,6 +13,10 @@ public final class ImeService {
         service = inputMethodService;
     }
 
+    public static void clearService() {
+        service = null;
+    }
+
     public static InputMethodService get() {
         return service;
     }

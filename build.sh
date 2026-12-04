@@ -100,6 +100,8 @@ cd "${SCRIPT_DIR}"
 # Fail if a feature is implemented twice in different source groups: only one copy is
 # wired into the bundle, so edits to the other would be silently ignored.
 bash "${SCRIPT_DIR}/tools/check-duplicate-sources.sh"
+# Fail if the hotkey icon pack injected by the patch drifts from the extension's icon tables.
+bash "${SCRIPT_DIR}/tools/check-hotkey-icons.sh"
 # Compile per package group: a single invocation for the whole tree
 # exceeds the Windows command-line limit once both ported suites exist.
 KT_GROUPS=()
