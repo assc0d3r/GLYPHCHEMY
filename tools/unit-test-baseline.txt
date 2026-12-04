@@ -9,4 +9,3 @@ dev.jason.gboardpatches.extension.lanftp.runtime.fs.LocalLanFtpDocumentStoreTest
 dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#broadSearchDoesNotTruncateAtThirtyAndExactLocaleFilters  # IndexOutOfBoundsException reading the locale list of the current data
 dev.jason.gboardpatches.extension.languagemodels.GboardDictionaryLanguagesFeatureTest#emptyQueryShowsEveryLocaleAndSeparatesSearchFromResults  # IndexOutOfBoundsException reading the locale list of the current data
 dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsFeatureHostTest#customFeatureDialogsUseManagedIntentSeam  # expects a "show Top Row Swipe import error dialog" seam the host no longer reports
-dev.jason.gboardpatches.extension.settings.GboardSettingsAccessArchitectureTest#newDirectStorageAccessRequiresReview  # finds direct prefs access the runtime contract forbids; needs a Direct Boot review
