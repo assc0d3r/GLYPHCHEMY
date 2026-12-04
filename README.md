@@ -15,11 +15,11 @@
     <img src="https://img.shields.io/badge/ADD%20SOURCE-MORPHE-00d6df?style=for-the-badge&logo=android&logoColor=white&labelColor=171528" alt="Add source to Morphe">
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.0.64-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-97-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-67-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-30-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
-<!-- PATCH-STATS:END -->
+    <img src="https://img.shields.io/badge/MANIFEST-1.0.64-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+    <img src="https://img.shields.io/badge/PATCHES-97-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+    <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-67-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+    <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-30-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <!-- PATCH-STATS:END -->
 </p>
 
 <p align="center">
@@ -169,6 +169,7 @@ Clipboard controls, toolbar actions, quick insertion, local file transfer, scrip
 | **Snippets & Scripts** | 🟢 **ON** | Adds a toolbar floating panel for inserting saved text snippets or running JavaScript scripts. |
 | **Second Toolbar Row** | 🟢 **ON** | Keeps a persistent second row of Gboard toolbar buttons visible even while typing. |
 | **Top Toolbar Item Count** | 🟢 **ON** | Customizes the Gboard top toolbar item count. |
+| **Bigger Toolbar** | 🟢 **ON** | Raises how many icons Gboard's toolbar can hold - five on a stock build - to 12. How many actually show stays yours, set by dragging them in Gboard's toolbar settings. Force-stop Gboard afterwards: a cached keyboard view can go on showing the old capacity. |
 | **Clear Unpinned Clipboard Button** | 🟠 **OFF** | Adds a trash button to the clipboard header that deletes every unpinned clipboard item in one tap and keeps pinned items. |
 | **Clipboard history** | 🟠 **OFF** | Keeps clipboard history longer: forever, or for a chosen number of hours. |
 | **Clipboard Drag-to-Reorder** | 🟠 **OFF** | Enables tap-and-hold drag-to-reorder on Gboard 18.5.4's clipboard grid/list (rearranges within Pinned or Recent and persists across reopens/reboots) while preserving stationary long-press Pin/Delete popup, swipe-to-delete with Undo, and a live Settings toggle. |
@@ -213,6 +214,8 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Key Mapper Watchdog** | 🟠 **OFF** | Uses Shizuku to restart Key Mapper's Expert Mode system bridge when it stops. Lets Gboard run shell commands, so only use it if you want this. |
 | **Per-app profiles** | 🟢 **ON** | Applies per-app keyboard profiles, including incognito and no-suggestions rules, toolbar order, theme or keyboard height, and temporary session overrides. |
 | **Hidden Flags Override** | 🟠 **OFF** | Applies curated Gboard 18.5.4 hidden/beta flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4. |
+| **Crash reporter (debug)** | 🟠 **OFF** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
+| **Suggested Settings** | 🟢 **ON** | Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks. |
 <!-- PATCH-FEATURES:END -->
 
 ---
