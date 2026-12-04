@@ -13,7 +13,7 @@ table's name second. So this is an allowlist: two files may call ``getIdentifier
 checked by presence alone.
 
 * ``core/GboardResourceIds.java`` **is** the fallback. Every call it makes is checked on its own:
-  it may ask the package name it was handed or the table's, nothing else.
+  it may ask exactly the package name it was handed or the table's, nothing else.
 * ``clipboard/header/GboardClipboardHeaderLayout.java`` starts from an id it has already resolved
   and takes the package off the table with ``getResourcePackageName``. Every call it makes is
   checked on its own: its package argument must be one of those table-derived names.
@@ -38,15 +38,12 @@ EXTENSION_PACKAGE = Path(
 )
 
 STOCK_PACKAGE_LITERAL = "com.google.android.inputmethod.latin"
-# Package arguments that ask the resource table rather than the manifest.
-TABLE_PACKAGE_MARKERS = (
+# Package arguments that ask the resource table rather than the manifest. Compared against the
+# call's final argument, so a lookup has to pass one of these verbatim.
+TABLE_PACKAGE_FINAL_ARGS = {
     "GboardPackageIdentity.OFFICIAL_PACKAGE",
     f'"{STOCK_PACKAGE_LITERAL}"',
-)
-
-# The helper's handed-in parameter, matched as a whole identifier: not a substring of another
-# name (e.g. `otherPackageName`) and not a member access (e.g. `context.packageName`).
-HANDED_NAME = re.compile(r"(?<![.\w])packageName(?![\w])")
+}
 
 HELPER_FILE = "core/GboardResourceIds.java"
 CLIPBOARD_HEADER_FILE = "clipboard/header/GboardClipboardHeaderLayout.java"
@@ -77,6 +74,11 @@ def unreadable_calls(path_name: str, text: str) -> list[str]:
     ]
 
 
+def _package_argument(flat: str) -> str:
+    """The final argument of a single-line call, or the whole text when there is no comma."""
+    return flat.rsplit(",", 1)[-1].strip() if "," in flat else flat
+
+
 def check_helper(text: str) -> list[str]:
     problems = unreadable_calls(HELPER_FILE, text)
     calls = CALL.findall(text)
@@ -87,19 +89,27 @@ def check_helper(text: str) -> list[str]:
                 f"{HELPER_FILE} calls getIdentifier({flat}) with a nested call in its arguments; "
                 "keep each lookup's arguments simple enough to check"
             )
-        elif "getPackageName(" in flat:
+            continue
+        package_argument = _package_argument(flat)
+        if "getPackageName(" in flat:
             problems.append(
                 f"{HELPER_FILE} calls getIdentifier({flat}), asking the app's own package name "
                 "outright; it must ask the name it was handed, or the table's"
             )
-        elif any(marker in flat for marker in TABLE_PACKAGE_MARKERS):
+        elif package_argument in TABLE_PACKAGE_FINAL_ARGS:
             continue
-        elif not HANDED_NAME.search(flat):
+        elif package_argument == "packageName":
+            continue
+        else:
             problems.append(
                 f"{HELPER_FILE} calls getIdentifier({flat}), which asks neither the package name "
                 "it was handed nor the table's"
             )
-    if not any(marker in arguments for arguments in calls for marker in TABLE_PACKAGE_MARKERS):
+    if not any(
+        _package_argument(arguments.strip()) in TABLE_PACKAGE_FINAL_ARGS
+        for arguments in calls
+        if arguments.strip().count("(") == arguments.strip().count(")")
+    ):
         problems.append(
             f"{HELPER_FILE} never asks GboardPackageIdentity.OFFICIAL_PACKAGE, so its fallback "
             "is gone and every lookup is back to the app's own package name"
