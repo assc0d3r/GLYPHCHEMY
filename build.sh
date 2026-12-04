@@ -102,6 +102,21 @@ cd "${SCRIPT_DIR}"
 bash "${SCRIPT_DIR}/tools/check-duplicate-sources.sh"
 # Fail if the hotkey icon pack injected by the patch drifts from the extension's icon tables.
 bash "${SCRIPT_DIR}/tools/check-hotkey-icons.sh"
+# Fail if a patch emits code that reaches ImeService without depending on the patch that captures
+# it: those taps build and install, then silently do nothing.
+PYTHON=""
+for candidate in python3 python; do
+    if command -v "${candidate}" >/dev/null 2>&1 &&
+        "${candidate}" -c 'import sys' >/dev/null 2>&1; then
+        PYTHON="${candidate}"
+        break
+    fi
+done
+if [ -z "${PYTHON}" ]; then
+    echo "Error: Python 3 is required for the ImeService dependency check." >&2
+    exit 1
+fi
+"${PYTHON}" "${SCRIPT_DIR}/tools/check-ime-service-dependencies.py"
 # Compile per package group: a single invocation for the whole tree
 # exceeds the Windows command-line limit once both ported suites exist.
 KT_GROUPS=()
