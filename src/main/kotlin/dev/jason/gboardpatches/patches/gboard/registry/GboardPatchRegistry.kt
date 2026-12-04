@@ -90,6 +90,7 @@ import dev.jason.gboardpatches.patches.gboard.features.packagerename.applyGboard
 import dev.jason.gboardpatches.patches.gboard.features.packagerename.isValidGboardAppDisplayName
 import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.googlecomponents.gboardRemoveGoogleComponentsPatch
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassFeatureMarkerPatch
@@ -516,8 +517,7 @@ val gboardZhuyinQuickTraditionalSimplifiedTogglePatch = gboardPublicResourcePatc
 @Suppress("unused")
 val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
     featureId = "custom_symbols",
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Custom Symbols",
     description = "新增獨立的特殊符號分頁，長按逗號->愛心\nAdd a dedicated custom symbols tab and replace the long-press comma entry with a heart shortcut.",
     // Verified on Gboard 18.6.3 arm64: the provider/receiver wrapper is
     // Lpey; (KeyboardProviderReceiverWrapper, per its own log strings), the keyboard
@@ -530,6 +530,21 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardAboutPageResourcePatch,
         gboardCustomSymbolsFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardRoundedKeyboardPatch = gboardPublicResourcePatch(
+    featureId = "rounded_keyboard_panel",
+    name = "Rounded Keyboard Panel",
+    description = "調整鍵盤面板圓角，支援每個角獨立設定半徑\nAdjust keyboard panel corner radii, with per-corner radius control.",
+    default = true
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardRoundedKeyboardFeatureMarkerPatch,
+        gboardRoundedKeyboardBytecodePatch,
     )
 }
 
@@ -1149,6 +1164,7 @@ object GboardPublishedPatchCatalog {
         gboardQuickInsertPatch,
         gboardZhuyinQuickTraditionalSimplifiedTogglePatch,
         gboardCustomSymbolsPatch,
+        gboardRoundedKeyboardPatch,
         gboardCustomTopRowSwipePatch,
         gboardSecondToolbarRowPatch,
         gboardBackupRestorePatch,
