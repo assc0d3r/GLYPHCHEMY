@@ -38,6 +38,7 @@ GROUPS = [
         "At-Mention & Email Strip Suggestions", "SwiftKey Mode", "Long-Press Editing Shortcuts",
         "Samsung Spacebar Gestures", "Swipe Right to Undo",
         "Custom Key Sounds", "Custom Symbols", "Learn typed words", "Smooth Suggestion Animations",
+        "Expressive Keyboard (Beta)",
     ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",

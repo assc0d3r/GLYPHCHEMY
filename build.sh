@@ -122,13 +122,18 @@ done
 for kt_group in "${KT_GROUPS[@]}"; do
     mapfile -t KT_SOURCES < <(find "${kt_group}" -name "*.kt" | sort)
     echo "  ${kt_group} (${#KT_SOURCES[@]} files)"
+    # Write sources to an argument file to avoid the Windows command-line length
+    # limit when a group contains hundreds of Kotlin files.
+    ARG_FILE="$(mktemp)"
+    printf '%s\n' "${KT_SOURCES[@]}" > "${ARG_FILE}"
     "${JAVA}" -cp "${KOTLINC_CP}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
         -cp "${PATCH_CLASSPATH}" \
         -d "${BUILD_DIR}" \
         -jvm-target 11 \
         -Xskip-metadata-version-check \
         -Xcontext-parameters \
-        "${KT_SOURCES[@]}"
+        @"${ARG_FILE}"
+    rm -f "${ARG_FILE}"
 done
 
 # 5c. Compile and run the Expressive Keyboard patch shape test.

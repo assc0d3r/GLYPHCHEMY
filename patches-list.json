@@ -1519,6 +1519,18 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Expressive Keyboard (Beta)",
+      "description": "[Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }
