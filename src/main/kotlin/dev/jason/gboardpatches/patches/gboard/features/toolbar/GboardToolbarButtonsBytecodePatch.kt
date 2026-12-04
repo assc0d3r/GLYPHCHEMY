@@ -19,6 +19,9 @@ internal val gboardToolbarButtonsBytecodePatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
     dependsOn(gboardToolbarIdAdmissionPatch)
+    // The buttons' actions work on the live InputConnection, which they reach through ImeService;
+    // without the capture patch TextAction finds no service and every tap is a silent no-op.
+    dependsOn(gboardImeServiceCapturePatch)
 
     execute {
         val builder = resolveAccessPointBuilder()

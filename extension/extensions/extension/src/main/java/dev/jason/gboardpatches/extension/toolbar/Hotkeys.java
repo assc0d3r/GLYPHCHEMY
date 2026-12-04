@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 
+import dev.jason.gboardpatches.extension.packagerename.GboardPackageIdentity;
 import dev.jason.gboardpatches.extension.prefs.Preferences;
 
 /**
@@ -46,6 +47,17 @@ public final class Hotkeys {
 
     /** Toolbar labels cap out visually at about this many characters; clamp by code point. */
     private static final int LABEL_MAX = 12;
+
+    /**
+     * Never 0: what a slot renders when neither its stored token nor its default names a drawable.
+     *
+     * <p>Only reachable when the icon pack is not in the APK at all — the resource patch was not
+     * applied — because every name in {@link #DEFAULT_ICON_NAMES} is injected with it. The bar
+     * takes the int this class answers straight into its icon field, and a 0 there is a resource
+     * id this APK cannot resolve; a System icon is always addressable, so the slot draws a generic
+     * button instead of handing Gboard an id that resolves to nothing.
+     */
+    private static final int FALLBACK_ICON = android.R.drawable.ic_menu_edit;
 
     /**
      * The Flexboard vector pack's front half, resolved by NAME at runtime (getIdentifier) so
@@ -172,7 +184,11 @@ public final class Hotkeys {
         if (resolved != 0) {
             return resolved;
         }
-        return resolveIcon(context, DEFAULT_ICON_NAMES[slot - 1]);
+        resolved = resolveIcon(context, DEFAULT_ICON_NAMES[slot - 1]);
+        if (resolved != 0) {
+            return resolved;
+        }
+        return FALLBACK_ICON;
     }
 
     /**
@@ -203,7 +219,31 @@ public final class Hotkeys {
         } catch (NumberFormatException ignored) {
             // not decimal: treat as a drawable name
         }
-        return context.getResources().getIdentifier(token.trim(), "drawable", context.getPackageName());
+        return drawableIdByName(context, token.trim());
+    }
+
+    /**
+     * name → drawable id, asked the way the app is named first and then the way the resource table
+     * was built.
+     *
+     * <p>{@code getIdentifier}'s package argument is matched against the <em>resource table's</em>
+     * package name, not the manifest's, and those two are not the same on a build made with Change
+     * package name: that patch rewrites {@code AndroidManifest.xml} while {@code resources.arsc}
+     * stays {@code com.google.android.inputmethod.latin}. Passing {@code getPackageName()} alone
+     * would then ask for a package the table does not contain, and a miss answers 0 — an icon pack
+     * that resolves to nothing on exactly the installs that renamed Gboard to keep it beside the
+     * stock copy. The second ask costs nothing when the first succeeds.
+     */
+    private static int drawableIdByName(Context context, String name) {
+        if (name.isEmpty()) {
+            return 0;
+        }
+        android.content.res.Resources resources = context.getResources();
+        int id = resources.getIdentifier(name, "drawable", context.getPackageName());
+        if (id != 0) {
+            return id;
+        }
+        return resources.getIdentifier(name, "drawable", GboardPackageIdentity.OFFICIAL_PACKAGE);
     }
 
     /**
