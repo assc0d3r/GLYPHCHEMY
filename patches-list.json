@@ -1531,6 +1531,37 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Install a Copy",
+      "description": "Installs this Gboard next to the original one.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "packageSuffix",
+          "title": "Package name suffix",
+          "description": "Suffix appended to the package name (e.g. clone).",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "clone",
+          "values": null
+        },
+        {
+          "key": "appLabel",
+          "title": "App display name",
+          "description": "Custom display name for the cloned app. Leave empty for default.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        }
+      ]
     }
   ]
 }
