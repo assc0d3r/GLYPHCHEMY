@@ -16,7 +16,7 @@ jobs:
         uses: cssnr/mirror-repository-action@v1
         with:
           host: https://codeberg.org
-          create: true
+          create: false
           username: asscod3r
           owner: asscod3r
           password: ${{ secrets.CODEBERG_TOKEN }}
