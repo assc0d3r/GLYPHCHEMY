@@ -17,5 +17,5 @@ jobs:
         with:
           host: https://codeberg.org
           create: true
-          username: YOUR_CODEBERG_USERNAME
+          username: assc0d3r
           password: ${{ secrets.CODEBERG_TOKEN }}
