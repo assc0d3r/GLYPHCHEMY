@@ -152,6 +152,27 @@ import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextS
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardSmoothSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
+import app.morphe.patches.gboard.gboardAaptWorkaroundPatch
+import app.morphe.patches.gboard.gboardAmoledPatch
+import app.morphe.patches.gboard.gboardBlockTelemetryPatch
+import app.morphe.patches.gboard.gboardClipboardEnhancementsPatch
+import app.morphe.patches.gboard.gboardClonePatch
+import app.morphe.patches.gboard.gboardCoreIntegrityPatch
+import app.morphe.patches.gboard.gboardDecoupleHapticsPatch
+import app.morphe.patches.gboard.gboardDisableBackgroundSyncPatch
+import app.morphe.patches.gboard.gboardDisableCloudBackupPatch
+import app.morphe.patches.gboard.gboardDisablePhenotypeSyncPatch
+import app.morphe.patches.gboard.gboardDisablePlayServicesPatch
+import app.morphe.patches.gboard.gboardFeatureFlagsPatch
+import app.morphe.patches.gboard.gboardHardenedIntentSecurityPatch
+import app.morphe.patches.gboard.gboardModernHapticsPatch
+import app.morphe.patches.gboard.gboardOfflineOnlyPatch
+import app.morphe.patches.gboard.gboardResourceSlimmerPatch
+import app.morphe.patches.gboard.gboardSettingsMenuPatch
+import app.morphe.patches.gboard.gboardStripPermissionsPatch
+import app.morphe.patches.gboard.gboardTranslateLimitPatch
+import app.morphe.patches.gboard.gboardVoiceTypingIncognitoPatch
+import app.morphe.patches.gboard.gboardZeroBottomInsetPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1202,6 +1223,73 @@ val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
 }
 
 object GboardPublishedPatchCatalog {
+@Suppress("unused")
+val gboardKveldCoreIntegrityPatch = gboardCoreIntegrityPatch
+
+@Suppress("unused")
+val gboardKveldAaptWorkaroundPatch = gboardAaptWorkaroundPatch
+
+@Suppress("unused")
+val gboardKveldAmoledPatch = gboardAmoledPatch
+
+@Suppress("unused")
+val gboardKveldBlockTelemetryPatch = gboardBlockTelemetryPatch
+
+@Suppress("unused")
+val gboardKveldClipboardEnhancementsPatch = gboardClipboardEnhancementsPatch
+
+@Suppress("unused")
+val gboardKveldClonePatch = gboardClonePatch
+
+@Suppress("unused")
+val gboardKveldDecoupleHapticsPatch = gboardDecoupleHapticsPatch
+
+@Suppress("unused")
+val gboardKveldDisableBackgroundSyncPatch = gboardDisableBackgroundSyncPatch
+
+@Suppress("unused")
+val gboardKveldDisableCloudBackupPatch = gboardDisableCloudBackupPatch
+
+@Suppress("unused")
+val gboardKveldDisablePhenotypeSyncPatch = gboardDisablePhenotypeSyncPatch
+
+@Suppress("unused")
+val gboardKveldDisablePlayServicesPatch = gboardDisablePlayServicesPatch
+
+@Suppress("unused")
+val gboardKveldFeatureFlagsPatch = gboardFeatureFlagsPatch
+
+@Suppress("unused")
+val gboardKveldHardenedIntentSecurityPatch = gboardHardenedIntentSecurityPatch
+
+@Suppress("unused")
+val gboardKveldModernHapticsPatch = gboardModernHapticsPatch
+
+@Suppress("unused")
+val gboardKveldOfflineOnlyPatch = gboardOfflineOnlyPatch
+
+@Suppress("unused")
+val gboardKveldResourceSlimmerPatch = gboardResourceSlimmerPatch
+
+@Suppress("unused")
+val gboardKveldSettingsMenuPatch = gboardSettingsMenuPatch
+
+@Suppress("unused")
+val gboardKveldStripPermissionsPatch = gboardStripPermissionsPatch
+
+@Suppress("unused")
+val gboardKveldTranslateLimitPatch = gboardTranslateLimitPatch
+
+@Suppress("unused")
+val gboardKveldVoiceTypingIncognitoPatch = gboardVoiceTypingIncognitoPatch
+
+@Suppress("unused")
+val gboardKveldZeroBottomInsetPatch = gboardZeroBottomInsetPatch
+
+// Deduplication notes:
+// - GboardTopToolbarItemCount skipped: duplicates gboardAccessPointCountPatch ("Top Toolbar Item Count")
+// - GboardForceIncognito skipped: duplicates gboardManualIncognitoFeatureMarkerPatch
+
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
         gboardEnglishQwertySlideUppercaseTogglePatch,
@@ -1278,6 +1366,27 @@ object GboardPublishedPatchCatalog {
         gboardCrashReporterPatch,
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
+        gboardKveldCoreIntegrityPatch,
+        gboardKveldAaptWorkaroundPatch,
+        gboardKveldAmoledPatch,
+        gboardKveldBlockTelemetryPatch,
+        gboardKveldClipboardEnhancementsPatch,
+        gboardKveldClonePatch,
+        gboardKveldDecoupleHapticsPatch,
+        gboardKveldDisableBackgroundSyncPatch,
+        gboardKveldDisableCloudBackupPatch,
+        gboardKveldDisablePhenotypeSyncPatch,
+        gboardKveldDisablePlayServicesPatch,
+        gboardKveldFeatureFlagsPatch,
+        gboardKveldHardenedIntentSecurityPatch,
+        gboardKveldModernHapticsPatch,
+        gboardKveldOfflineOnlyPatch,
+        gboardKveldResourceSlimmerPatch,
+        gboardKveldSettingsMenuPatch,
+        gboardKveldStripPermissionsPatch,
+        gboardKveldTranslateLimitPatch,
+        gboardKveldVoiceTypingIncognitoPatch,
+        gboardKveldZeroBottomInsetPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {
