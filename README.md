@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/ADD%20SOURCE-MORPHE-00d6df?style=for-the-badge&logo=android&logoColor=white&labelColor=171528" alt="Add source to Morphe">
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.0.64-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/MANIFEST-1.0.66-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
   <img src="https://img.shields.io/badge/PATCHES-118-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
   <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-84-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-34-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
@@ -64,7 +64,7 @@ six-style suggestion animation studio. Preview images are adapted from
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.64` · **118 patches** · **84 ON by default** · **34 OFF by default**
+**Manifest:** `1.0.66` · **118 patches** · **84 ON by default** · **34 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
