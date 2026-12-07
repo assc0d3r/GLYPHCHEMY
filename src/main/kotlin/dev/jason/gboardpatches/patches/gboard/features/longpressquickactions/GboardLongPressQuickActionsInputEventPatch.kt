@@ -1,7 +1,7 @@
 package dev.jason.gboardpatches.patches.gboard.features.longpressquickactions
 
 import dev.jason.gboardpatches.patches.gboard.shared.GboardMethodTarget
-import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardVersionBindings
 import dev.jason.gboardpatches.patches.gboard.shared.selectReleaseTargets
 
@@ -81,7 +81,7 @@ private val LONG_PRESS_QUICK_ACTIONS_INPUT_EVENT_BRANCH = """
 internal val gboardLongPressQuickActionsInputEventPatch = bytecodePatch(
     description = "在 18.0.3 Gboard input event dispatcher 前處理 exact editing shortcuts。",
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute {
@@ -213,3 +213,4 @@ private fun List<Instruction>.hasExactBranchTarget(
 
 private fun List<Instruction>.codeAddressOf(index: Int): Int =
     take(index).sumOf { instruction -> instruction.codeUnits }
+

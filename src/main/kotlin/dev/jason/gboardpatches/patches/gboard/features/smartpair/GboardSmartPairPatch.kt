@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import dev.custom.gboardpatches.patches.shared.commitFunnel
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.applyFeatureMarker
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardImeServiceCapturePatch
-import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.mutableClass
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
@@ -50,7 +50,7 @@ internal val gboardSmartPairFeatureMarkerPatch = resourcePatch(
 internal val gboardSmartPairBytecodePatch = bytecodePatch(
     description = "Observe Gboard's commit and delete funnels for Smart Pair.",
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     execute {
         val commit = commitFunnel { mutableClassDefByOrNull(it) }
@@ -101,7 +101,7 @@ val gboardSmartPairPatch = bytecodePatch(
         "characters.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
     // The runtime reads the live editor's EditorInfo through ImeService to leave password fields
     // alone; without the capture patch the service is null and that check would be skipped, so the
     // dependency is declared rather than assumed. It is its own call so the ImeService gate can
@@ -182,3 +182,4 @@ private fun MutableMethod.callsRuntime(name: String): Boolean =
         val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
         reference != null && reference.definingClass == HELPER_CLASS && reference.name == name
     }
+

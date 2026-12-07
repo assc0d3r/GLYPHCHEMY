@@ -127,6 +127,7 @@ import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowS
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.accesspoint.gboardAccessPointContributions1803Patch
@@ -241,7 +242,7 @@ val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
         "Hide accented Latin variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards unchanged.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardAboutPageResourcePatch,
@@ -259,7 +260,7 @@ val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
         "to English QWERTY and Zhuyin.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -311,7 +312,7 @@ val gboardSwipeDismissPatch = gboardPublicResourcePatch(
 ) {
     // KeyboardViewHolder.dispatchTouchEvent(MotionEvent)Z is not obfuscated and keeps its six
     // registers on 18.8.0, so the interceptor needs no per-release target and only the gate.
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -328,7 +329,7 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
         "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor, and optionally hide the language switch key.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -351,7 +352,10 @@ val gboardAdvancedVoiceTypingPatch = gboardPublicResourcePatch(
     // 18.6.3; not yet runtime-verified on a device, so the flag overrides stay best-effort.
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // Advanced Voice Typing binds to classes absent from the 18.8.3 release APK
+    // (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;), so it stays on the beta-only
+    // target set. All other features use COMPATIBILITY_GBOARD which now includes the release.
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -425,7 +429,9 @@ val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
     description = "啟用分離式鍵盤\nEnable the split keyboard layout.",
         default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // Split Keyboard binds to classes absent from the 18.8.3 release APK
+    // (Lafvk;, Lafri;), so it stays on the beta-only target set.
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -636,7 +642,7 @@ val gboardSymbolsFooterOrderPatch = gboardPublicResourcePatch(
     description = "自訂 Gboard「Emojis, stickers & GIFs」底部 tabs 的排序，支援拖曳調整\nCustomize the bottom tab order in Gboard's Emojis, stickers & GIFs panel with drag-and-drop reordering.",
         default = true
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -753,7 +759,7 @@ val gboardSettingsHomepagePatch = gboardPublicResourcePatch(
     description = "允許切換新版或舊版 Gboard 設定頁面\nAllow switching between the new and legacy Gboard settings pages.",
     default = true
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -924,7 +930,7 @@ val gboardSimpleCalculatorPatch = gboardDirectResourcePatch(
     description = "Type an expression and show a scrollable equation plus its answer in Gboard's suggestion row.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -939,7 +945,7 @@ val gboardKeyPressVisualEffectsPatch = gboardDirectResourcePatch(
     description = "Add layered keyboard-underlay and keycap visual effects with customizable palettes.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -954,7 +960,7 @@ val gboardCustomKeySoundsPatch = gboardDirectResourcePatch(
     description = "Import sound packs and assign sounds to regular, backspace, and function keys.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -969,7 +975,7 @@ val gboardSmoothSuggestionAnimationsPatch = gboardDirectResourcePatch(
     description = "Animate updated suggestions with one of six selectable visual styles.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1179,7 +1185,7 @@ val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
     description = "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1196,7 +1202,7 @@ val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
         "the phone, and suggests them from the first letters once you have typed a word twice.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardLearnTypedWordsBytecodePatch,
@@ -1350,3 +1356,4 @@ object GboardPublishedPatchCatalog {
         )
     }
 }
+

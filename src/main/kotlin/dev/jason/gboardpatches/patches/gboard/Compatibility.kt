@@ -5,6 +5,7 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_1_TARGET
+import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_3_RELEASE_TARGET
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_3_TARGET
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_VERSION_CODES
 
@@ -27,6 +28,13 @@ private fun gboardTargets(experimental: Boolean) = listOf(
         version = GBOARD_18_8_3_TARGET, minSdk = 26,
         versionCodes = mapOf(
             SupportedAbi.ARM64_V8A to GBOARD_18_8_VERSION_CODES.getValue(GBOARD_18_8_3_TARGET),
+        ),
+        isExperimental = experimental,
+    ),
+    AppTarget(
+        version = GBOARD_18_8_3_RELEASE_TARGET, minSdk = 26,
+        versionCodes = mapOf(
+            SupportedAbi.ARM64_V8A to GBOARD_18_8_VERSION_CODES.getValue(GBOARD_18_8_3_RELEASE_TARGET),
         ),
         isExperimental = experimental,
     ),

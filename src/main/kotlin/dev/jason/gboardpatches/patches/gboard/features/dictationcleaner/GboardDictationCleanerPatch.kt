@@ -10,7 +10,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.applyFeatureMarker
-import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.mutableClass
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
@@ -50,7 +50,7 @@ internal val gboardDictationCleanerFeatureMarkerPatch = resourcePatch(
 internal val gboardDictationCleanerBytecodePatch = bytecodePatch(
     description = "Clean final on-device dictation results before Gboard forwards them.",
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     execute {
         val targets = mutableListOf<MutableMethod>()
@@ -154,7 +154,7 @@ val gboardDictationCleanerPatch = bytecodePatch(
         "password and private fields, and unknown editors are never cleaned.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardDictationCleanerFeatureMarkerPatch,
@@ -169,3 +169,4 @@ private fun MutableMethod.callsCleaner(): Boolean =
             reference.definingClass == HELPER_CLASS &&
             reference.name == "cleanResult"
     } == true
+

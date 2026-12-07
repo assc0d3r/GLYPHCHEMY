@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.applyFeatureMarker
 import dev.jason.gboardpatches.patches.gboard.shared.ANDROID_NS
 import dev.jason.gboardpatches.patches.gboard.shared.childElements
-import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.mutableClass
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
@@ -138,7 +138,7 @@ internal val gboardMicUnblockManifestPatch = resourcePatch(
 internal val gboardMicUnblockBytecodePatch = bytecodePatch(
     description = "Observe Gboard voice start/stop for the microphone unblock.",
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
 
     execute {
         val voiceHandler = mutableClass(VOICE_HANDLER).methods.firstOrNull { method ->
@@ -201,7 +201,7 @@ val gboardMicUnblockPatch = bytecodePatch(
         "Shizuku and Android 12+; off by default.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8())
+    compatibleWith(gboardCompatibility18_8Release())
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardMicUnblockManifestPatch,
@@ -228,3 +228,4 @@ private fun MutableMethod.callsRuntime(name: String): Boolean =
         val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
         reference != null && reference.definingClass == HELPER_CLASS && reference.name == name
     }
+
