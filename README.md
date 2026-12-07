@@ -313,6 +313,7 @@ The table below is generated from every package/build pair in `compatiblePackage
 | --- | --- | :---: |
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 122 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **122 / 122 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **122 / 122 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
