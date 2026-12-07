@@ -15,8 +15,15 @@ internal const val GBOARD_18_8_TARGET = "18.8.0.1022711984-beta-arm64-v8a"
  */
 internal const val GBOARD_18_8_1_TARGET = "18.8.1.1022711984-beta-arm64-v8a"
 
+/**
+ * The 18.8.3 beta upload. Its `classes2..4.dex` are byte-identical to 18.8.1, `classes.dex` keeps
+ * the same size, and the class list is the same 42,458 types, so every audited table resolves
+ * unchanged and only the advertised target differs.
+ */
+internal const val GBOARD_18_8_3_TARGET = "18.8.3.1022711984-beta-arm64-v8a"
+
 /** Every 18.8-line build the audited target tables have been checked against. */
-internal val GBOARD_18_8_TARGETS = listOf(GBOARD_18_8_TARGET, GBOARD_18_8_1_TARGET)
+internal val GBOARD_18_8_TARGETS = listOf(GBOARD_18_8_TARGET, GBOARD_18_8_1_TARGET, GBOARD_18_8_3_TARGET)
 
 /**
  * The arm64-v8a manifest version code of each 18.8-line build.
@@ -28,6 +35,7 @@ internal val GBOARD_18_8_TARGETS = listOf(GBOARD_18_8_TARGET, GBOARD_18_8_1_TARG
 internal val GBOARD_18_8_VERSION_CODES = mapOf(
     GBOARD_18_8_TARGET to 176124766,
     GBOARD_18_8_1_TARGET to 176124934,
+    GBOARD_18_8_3_TARGET to 176125046,
 )
 
 /**
@@ -46,6 +54,10 @@ internal fun gboardCompatibility18_8(): Compatibility = Compatibility(
     targets = listOf(
         AppTarget(
             version = GBOARD_18_8_1_TARGET,
+            isExperimental = false,
+        ),
+        AppTarget(
+            version = GBOARD_18_8_3_TARGET,
             isExperimental = false,
         ),
     ),

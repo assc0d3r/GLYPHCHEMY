@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.patches.shared
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_1_TARGET
+import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_18_8_3_TARGET
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmission
 
 internal object Constants {
@@ -24,6 +25,10 @@ internal object Constants {
         targets = listOf(
             AppTarget(
                 version = GBOARD_18_8_1_TARGET,
+                isExperimental = false,
+            ),
+            AppTarget(
+                version = GBOARD_18_8_3_TARGET,
                 isExperimental = false,
             ),
         ),
