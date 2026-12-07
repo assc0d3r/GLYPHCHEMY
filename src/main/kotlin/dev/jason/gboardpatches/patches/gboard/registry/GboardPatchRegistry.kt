@@ -271,6 +271,37 @@ val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
+    featureId = "vietnamese_tone_style",
+    name = "Vietnamese Tone Style",
+    description = "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardVietnameseToneFeatureMarkerPatch,
+        gboardVietnameseToneBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
+    featureId = "learn_typed_words",
+    name = "Learn typed words",
+    description = "Gboard remembers the words you type (Arabic and English), stores them only on " +
+        "the phone, and suggests them from the first letters once you have typed a word twice.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8())
+
+    dependsOn(
+        gboardLearnTypedWordsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
 val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
     featureId = "long_press_editing_shortcuts",
     name = "Long-Press Editing Shortcuts",
@@ -1191,37 +1222,6 @@ val gboardSpaceBarRowHeightPublicPatch = gboardDirectResourcePatch(
     compatibleWith(COMPATIBILITY_GBOARD)
 
     dependsOn(gboardSpaceBarRowHeightPatch)
-}
-
-@Suppress("unused")
-val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
-    featureId = "vietnamese_tone_style",
-    name = "Vietnamese Tone Style",
-    description = "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
-    default = true,
-) {
-    compatibleWith(gboardCompatibility18_8())
-
-    dependsOn(
-        gboardPatchesSettingsPatch,
-        gboardVietnameseToneFeatureMarkerPatch,
-        gboardVietnameseToneBytecodePatch,
-    )
-}
-
-@Suppress("unused")
-val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
-    featureId = "learn_typed_words",
-    name = "Learn typed words",
-    description = "Gboard remembers the words you type (Arabic and English), stores them only on " +
-        "the phone, and suggests them from the first letters once you have typed a word twice.",
-    default = true,
-) {
-    compatibleWith(gboardCompatibility18_8())
-
-    dependsOn(
-        gboardLearnTypedWordsBytecodePatch,
-    )
 }
 
 object GboardPublishedPatchCatalog {

@@ -115,6 +115,12 @@ public final class GboardPatchesFeatureAvailability {
     public static final String FEATURE_TOOLBAR_HOTKEYS =
             "dev.jason.gboardpatches.feature.toolbar_hotkeys";
 
+    public static final String FEATURE_VIETNAMESE_TONE_STYLE =
+            "dev.jason.gboardpatches.feature.vietnamese_tone_style";
+
+    public static final String FEATURE_CUSTOM_STICKERS =
+            "dev.jason.gboardpatches.feature.custom_stickers";
+
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 
     private static final String TAG = "GboardPatches";
