@@ -16,6 +16,8 @@ internal val gboardLearnTypedWordsBytecodePatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
+    // The backup screen is the only UI over the learned-word store; keep it with the feature.
+    dependsOn(gboardLearnedWordsBackupPatch)
 
     execute {
         // New text field: remember its type (passwords etc. are skipped) and reset the state.

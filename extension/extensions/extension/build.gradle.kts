@@ -188,6 +188,10 @@ android {
 
 dependencies {
     compileOnly("androidx.annotation:annotation:1.9.1")
+    // Shizuku API/provider for the opt-in microphone unblock patch. The provider is packaged so
+    // Shizuku can hand the shell binder to this process; the API is small and reflection-free.
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation(libs.apache.ftpserver.core)
     implementation(libs.apache.mina.core)
     implementation(libs.hidden.api.bypass)

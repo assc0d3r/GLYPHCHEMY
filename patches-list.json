@@ -1531,6 +1531,44 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Auto unblock microphone",
+      "description": "Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+; off by default.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Smart Pair Auto-Close & Wrap Selection",
+      "description": "Typing (, [, {, \", or ` wraps the selected text or inserts the matching pair and places the cursor between them; backspacing between an empty pair deletes both characters.",
+      "use": false,
+      "dependencies": [
+        "Toolbar Text Action Service Capture"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Dictation filler cleaner",
+      "description": "Removes um, uh, er and similar fillers, plus stutters such as I-I or th-the, from each final on-device dictation chunk. Shows a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never changed. Off by default.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }
