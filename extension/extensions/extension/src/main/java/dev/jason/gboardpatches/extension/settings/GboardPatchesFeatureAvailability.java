@@ -131,6 +131,12 @@ public final class GboardPatchesFeatureAvailability {
     public static final String FEATURE_DICTATION_CLEANER =
             "dev.jason.gboardpatches.feature.dictation_cleaner";
 
+    public static final String FEATURE_AMOLED_DARK =
+            "dev.jason.gboardpatches.feature.amoled_dark";
+
+    public static final String FEATURE_PATCH_ADVISOR =
+            "dev.jason.gboardpatches.feature.patch_advisor";
+
     private static final String TAG = "GboardPatches";
 
     private GboardPatchesFeatureAvailability() {

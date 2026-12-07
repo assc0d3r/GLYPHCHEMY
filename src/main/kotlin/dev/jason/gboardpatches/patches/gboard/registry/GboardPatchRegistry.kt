@@ -15,6 +15,7 @@ import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAc
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.advisor.gboardPatchAdvisorPatch
 import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardAdvancedVoiceFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.atmention.gboardAtMentionSuggestionsPatch
 import dev.jason.gboardpatches.patches.gboard.features.swiftkey.gboardSwiftKeyModePatch
@@ -1230,6 +1231,7 @@ object GboardPublishedPatchCatalog {
         gboardCustomTopRowSwipePatch,
         gboardSecondToolbarRowPatch,
         gboardBackupRestorePatch,
+        gboardPatchAdvisorPatch,
         gboardDeveloperOptionsPatch,
         gboardSymbolsFooterOrderPatch,
         gboardClipboardContentLimitPatch,

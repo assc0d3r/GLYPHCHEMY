@@ -228,6 +228,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Access Points menu style** | 🟠 **OFF** | Switches between the new and legacy Access Points menu styles. |
 | **Crash reporter (debug)** | 🟢 **ON** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
 | **Developer options** | 🟢 **ON** | Enables Developer options and the Flag Editor, allowing you to modify flag values. |
+| **Patch Conflict & Synergy Advisor** | 🟢 **ON** | Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings. |
 | **Settings Homepage Override** | 🟢 **ON** | Allows switching between the new and legacy Gboard settings pages. |
 | **Block App Hijacking** | 🟢 **ON** | Protects against other apps hijacking Gboard and removes debug tools. |
 | **Disable Cloud Backup** | 🟢 **ON** | Keeps keyboard data off Google Drive backups. |
@@ -244,7 +245,7 @@ Package identity, branding, app profiles, settings access, system integration an
 
 ---
 
-## 🧭 Patch Roadmap (36 Ideas)
+## 🧭 Patch Roadmap (35 Ideas)
 
 Brainstormed, non-overlapping Gboard patch concepts grounded in GLYPHCHEMY's existing hooks. Status labels are **Planned**, **Prototyping**, **Exploring** and **Idea Backlog**; effort labels are **Quick win**, **Medium** and **Deep hook**. The same roadmap is interactive inside the app's **Roadmap** section.
 
@@ -296,7 +297,6 @@ Brainstormed, non-overlapping Gboard patch concepts grounded in GLYPHCHEMY's exi
 
 ### 6. 🛡️ Privacy, architecture & quality-of-life
 
-- **Patch Conflict & Synergy Advisor** — *Planned · Quick win.* In-settings diagnostics listing missing companion patches, overlapping gestures and recommended pairings. **Builds on:** Developer options, SwiftKey Mode, At-Mention & Email Strip Suggestions.
 - **Safe-Mode Boot Trigger** — *Prototyping · Quick win.* If Gboard crashes twice within 10 seconds, relaunch with experimental visual/shader overlays temporarily paused so PIN entry stays accessible. **Builds on:** Expressive Keyboard (Beta), Key Press Visual Effects, Crash reporter (debug).
 - **Scheduled & Focus-Mode Profiles** — *Idea Backlog · Medium.* Tie per-app keyboard profiles to time-of-day or Do Not Disturb schedules. **Builds on:** Per-app profiles, AMOLED dark keyboard, Custom Key Sounds.
 - **Sanitized Shareable Recipe Export** — *Exploring · Quick win.* Export non-sensitive preset bundles (theme, key shape, toolbar layout, sound pack ref, public snippets) without leaking learned words or clipboard data. **Builds on:** Backup & Restore, Suggested Settings.

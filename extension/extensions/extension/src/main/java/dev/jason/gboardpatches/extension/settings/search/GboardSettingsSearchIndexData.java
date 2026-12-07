@@ -128,6 +128,8 @@ final class GboardSettingsSearchIndexData {
                     "dev.jason.gboardpatches.extension.backuprestore.GboardBackupRestoreSettingsFeature",
                     "dev.jason.gboardpatches.extension.backuprestore.flagstore.GboardFlagStoreSettingsFeature"},
             {"dev.jason.gboardpatches.extension.settings.GboardMoreSettingsGroupFeature",
+                    "dev.jason.gboardpatches.extension.advisor.GboardPatchAdvisorSettingsFeature"},
+            {"dev.jason.gboardpatches.extension.settings.GboardMoreSettingsGroupFeature",
                     "dev.jason.gboardpatches.extension.developeroptions.GboardDeveloperOptionsSettingsFeature"},
     };
 
@@ -373,6 +375,11 @@ final class GboardSettingsSearchIndexData {
             {59, R.string.gboard_flag_store_replacement_title, 0, 1},
             {59, R.string.gboard_flag_store_replacement_export_file, R.string.gboard_flag_store_replacement_file_missing, 0},
             {59, R.string.gboard_flag_store_replacement_choose_title, 0, 0},
-            {60, R.string.gboard_patches_developer_options_title, R.string.gboard_patches_developer_options_summary, 1},
+            {60, R.string.gboard_patches_advisor_title, 0, 1},
+            {60, R.string.gboard_patches_advisor_open_title, R.string.gboard_patches_advisor_open_summary, 0},
+            {60, R.string.gboard_patches_advisor_dismiss_title, R.string.gboard_patches_advisor_dismiss_summary, 0},
+            {60, R.string.gboard_patches_advisor_show_dismissed_title, R.string.gboard_patches_advisor_show_dismissed_summary, 0},
+            {60, R.string.gboard_patches_advisor_copy_report_title, R.string.gboard_patches_advisor_copy_report_summary, 0},
+            {61, R.string.gboard_patches_developer_options_title, R.string.gboard_patches_developer_options_summary, 1},
     };
 }
