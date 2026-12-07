@@ -1560,8 +1560,20 @@
     },
     {
       "name": "Dictation filler cleaner",
-      "description": "Removes um, uh, er and similar fillers, plus stutters such as I-I or th-the, from each final on-device dictation chunk. Shows a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never changed. Off by default.",
+      "description": "Removes spoken fillers (um, uh, er, hmm and your own list) and stutters from final offline dictation chunks, and offers a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never cleaned.",
       "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Patch Conflict & Synergy Advisor",
+      "description": "Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings.",
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

@@ -68,7 +68,7 @@ GROUPS = [
     ]),
     ("🛡️ Settings, controls & privacy", "Package identity, branding, app profiles, settings access, system integration and permission controls.", [
         "Change package name", "Custom branding", "Access Points menu style", "Crash reporter (debug)",
-        "Developer options",
+        "Developer options", "Patch Conflict & Synergy Advisor",
         "Settings Homepage Override", "Block App Hijacking", "Disable Cloud Backup", "Disable Play Services",
         "Remove Extra Files", "Remove Permissions", "Remove Google components", "Key Mapper Watchdog", "Per-app profiles",
         "Hidden Flags Override", "Suggested Settings",

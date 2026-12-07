@@ -2,6 +2,7 @@ package dev.jason.gboardpatches.patches.gboard
 
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.amoleddark.gboardAmoledDarkFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.amoleddark.gboardAmoledDynamicDarkBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeAssetsPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
@@ -126,7 +127,10 @@ val gboardAmoledDynamicDarkPatch = bytecodePatch(
 ) {
     compatibleWith(gboardExperimental)
 
-    dependsOn(gboardAmoledDynamicDarkBytecodePatch)
+    dependsOn(
+        gboardAmoledDarkFeatureMarkerPatch,
+        gboardAmoledDynamicDarkBytecodePatch,
+    )
 }
 
 /**

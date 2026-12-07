@@ -16,8 +16,8 @@
   </a>
   <!-- PATCH-STATS:START -->
   <img src="https://img.shields.io/badge/MANIFEST-1.0.66-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-121-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-84-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/PATCHES-122-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-85-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-37-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
@@ -64,7 +64,7 @@ six-style suggestion animation studio. Preview images are adapted from
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.66` · **121 patches** · **84 ON by default** · **37 OFF by default**
+**Manifest:** `1.0.66` · **122 patches** · **85 ON by default** · **37 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -226,6 +226,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Access Points menu style** | 🟠 **OFF** | Switches between the new and legacy Access Points menu styles. |
 | **Crash reporter (debug)** | 🟠 **OFF** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
 | **Developer options** | 🟢 **ON** | Enables Developer options and the Flag Editor, allowing you to modify flag values. |
+| **Patch Conflict & Synergy Advisor** | 🟢 **ON** | Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings. |
 | **Settings Homepage Override** | 🟢 **ON** | Allows switching between the new and legacy Gboard settings pages. |
 | **Block App Hijacking** | 🟢 **ON** | Protects against other apps hijacking Gboard and removes debug tools. |
 | **Disable Cloud Backup** | 🟢 **ON** | Keeps keyboard data off Google Drive backups. |
@@ -241,7 +242,7 @@ Package identity, branding, app profiles, settings access, system integration an
 
 ---
 
-## 🧭 Patch Roadmap (36 Ideas)
+## 🧭 Patch Roadmap (35 Ideas)
 
 Brainstormed, non-overlapping Gboard patch concepts grounded in GLYPHCHEMY's existing hooks. Status labels are **Planned**, **Prototyping**, **Exploring** and **Idea Backlog**; effort labels are **Quick win**, **Medium** and **Deep hook**. The same roadmap is interactive inside the app's **Roadmap** section.
 
@@ -293,7 +294,6 @@ Brainstormed, non-overlapping Gboard patch concepts grounded in GLYPHCHEMY's exi
 
 ### 6. 🛡️ Privacy, architecture & quality-of-life
 
-- **Patch Conflict & Synergy Advisor** — *Planned · Quick win.* In-settings diagnostics listing missing companion patches, overlapping gestures and recommended pairings. **Builds on:** Developer options, SwiftKey Mode, At-Mention & Email Strip Suggestions.
 - **Safe-Mode Boot Trigger** — *Prototyping · Quick win.* If Gboard crashes twice within 10 seconds, relaunch with experimental visual/shader overlays temporarily paused so PIN entry stays accessible. **Builds on:** Expressive Keyboard (Beta), Key Press Visual Effects, Crash reporter (debug).
 - **Scheduled & Focus-Mode Profiles** — *Idea Backlog · Medium.* Tie per-app keyboard profiles to time-of-day or Do Not Disturb schedules. **Builds on:** Per-app profiles, AMOLED dark keyboard, Custom Key Sounds.
 - **Sanitized Shareable Recipe Export** — *Exploring · Quick win.* Export non-sensitive preset bundles (theme, key shape, toolbar layout, sound pack ref, public snippets) without leaking learned words or clipboard data. **Builds on:** Backup & Restore, Suggested Settings.
@@ -308,8 +308,8 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 121 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **121 / 121 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 122 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **122 / 122 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
