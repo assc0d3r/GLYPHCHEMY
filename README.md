@@ -219,6 +219,7 @@ Generated from every package/build pair in `compatiblePackages`; coverage counts
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 123 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **121 / 123 patches** |
 <!-- PATCH-COMPAT:END -->
 
 <sub>Do not infer support for another Gboard version or ABI from a similar version label. Always match the exact package/build shown in Morphe and in the manifest.</sub>
