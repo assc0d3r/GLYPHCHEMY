@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import viceBackdrop from './assets/images/hero_vice_glass_keycaps_1796649104399.jpg';
 import { ComparisonSection } from './components/ComparisonSection';
 import { CompatibilitySection } from './components/CompatibilitySection';
 import { Footer } from './components/Footer';
@@ -37,7 +38,7 @@ function getInitialTheme(): ThemeMode {
   if (saved === 'dark' || saved === 'light' || saved === 'system') {
     return saved;
   }
-  return 'light';
+  return 'dark';
 }
 
 export default function App() {
@@ -153,6 +154,16 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+
+      <div className="vice-atmosphere" aria-hidden="true">
+        <img
+          src={viceBackdrop}
+          alt=""
+          className="vice-atmosphere-photo"
+          referrerPolicy="no-referrer"
+        />
+        <div className="vice-atmosphere-wash" />
+      </div>
 
       <Header />
 

@@ -1,47 +1,54 @@
 <div align="center">
 
+<br />
+
 <img src="assets/glyphchemy-banner.svg" alt="GLYPHCHEMY — Alchemy for Every Key" width="100%">
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=header&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=header&text=âœ§%20GLYPHCHEMY%20âœ§&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20â€¢%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
 </p>
 
 <div align="center">
 
 <br />
 
-<!-- Replace path if hosting assets in a different folder on GitHub -->
-<img src="assets/glyphchemy-banner.svg" alt="GLYPHCHEMY — Alchemy for Every Key" width="100%" />
+<!-- Replace ./src/assets/images/ if hosting assets in a different folder on GitHub -->
+<img src="./src/assets/images/hero_vice_glass_keycaps_1796649104399.jpg" alt="GLYPHCHEMY — Translucent frosted glass keyboard at golden-hour twilight" width="100%" />
 
 <br />
 <br />
 
-<h1>GLYPHCHEMY</h1>
+<img src="./src/assets/images/vice_glass_title.svg" alt="GLYPHCHEMY — Your keyboard, modded in liquid glass" width="100%" />
+
+<br />
 
 <p>
-  <strong>Your keyboard, modded your way.</strong><br />
+  <strong>Sun-drenched frosted glass, true AMOLED black, custom key sounds &amp; swipe precision.</strong><br />
   An independently selectable Morphe patch collection for Google Gboard — skip the bloated all-or-nothing mods.
 </p>
 
 <p align="center">
   <a href="https://morphe.software/add-source?github=assc0d3r/GLYPHCHEMY">
-    <img src="https://img.shields.io/badge/ADD%20TO%20MORPHE-%E2%86%97-C8FF2E?style=for-the-badge&logo=android&logoColor=C8FF2E&labelColor=111111" alt="Add source to Morphe" />
+    <img src="https://img.shields.io/badge/ADD%20TO%20MORPHE-%E2%86%97-FF8E64?style=for-the-badge&logo=android&logoColor=FFD089&labelColor=140E24" alt="Add source to Morphe" />
+  </a>
+  <a href="https://assc0d3r.github.io/GLYPHCHEMY">
+    <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.0.66-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-123-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-109-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-14-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/MANIFEST-1.0.66-261B3B?style=for-the-badge&logo=json&logoColor=FFD089&labelColor=140E24" alt="Manifest version" />
+  <img src="https://img.shields.io/badge/PATCHES-123-261B3B?style=for-the-badge&logo=stackblitz&logoColor=FF8E64&labelColor=140E24" alt="Patch count" />
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-109-1F6F5B?style=for-the-badge&logo=checkmarx&logoColor=6EE7B7&labelColor=140E24" alt="Patches on by default" />
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-14-8C5327?style=for-the-badge&logo=toggleleft&logoColor=FFD089&labelColor=140E24" alt="Patches off by default" />
 <!-- PATCH-STATS:END -->
 </p>
 
 <p align="center">
   <a href="#pick-your-typing-vibe">Vibes</a> &nbsp;·&nbsp;
   <a href="#keyboard-effects--sounds-showcase">Showcase</a> &nbsp;·&nbsp;
+  <a href="#quick-run-install">Install</a> &nbsp;·&nbsp;
+  <a href="#compatibility-check">Compatibility</a> &nbsp;·&nbsp;
   <a href="#patch-features">123 Patches</a> &nbsp;·&nbsp;
   <a href="#patch-roadmap-36-ideas">Roadmap</a> &nbsp;·&nbsp;
-  <a href="#compatibility-check">Compatibility</a> &nbsp;·&nbsp;
-  <a href="#quick-run-install">Install</a> &nbsp;·&nbsp;
   <a href="#build-from-source">Build</a>
 </p>
 
@@ -50,30 +57,29 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/assets/preview-key-effects-studio-keyboard.jpg" alt="Thwack acid-lime keycap sticker" width="76" /><br />
+      <img src="./src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Thwack acid-lime keycap sticker" width="76" /><br />
       <sub><strong>Custom Sounds</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/preview-key-effects-studio-keycolor.jpg" alt="Frosted glass prism sticker" width="76" /><br />
+      <img src="./src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism sticker" width="76" /><br />
       <sub><strong>Frosted Glass</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/preview-custom-sounds.jpg" alt="Chrome cursor swipe sticker" width="76" /><br />
+      <img src="./src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe sticker" width="76" /><br />
       <sub><strong>Swipe Gestures</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/preview-smooth-suggestions-studio.jpg" alt="Sunglasses mascot spacebar sticker" width="76" /><br />
+      <img src="./src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar sticker" width="76" /><br />
       <sub><strong>Ghost Mode</strong></sub>
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
-</p>
-
 </div>
----
+
+<p align="center">
+  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+</p>
 
 ## What is GLYPHCHEMY?
 
@@ -88,17 +94,27 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 > [!NOTE]
 > **ON by default** does not mean already installed or active on your phone — it only means Morphe pre-selects that patch when you build your APK.
 
+<!-- PATCH-FEATURES:START -->
+<!-- PATCH-FEATURES:END -->
+
+<!-- PATCH-COMPAT:START -->
+| Package | Gboard build | Manifest coverage |
+| --- | --- | :---: |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **121 / 123 patches** |
+<!-- PATCH-COMPAT:END -->
+
 ---
 
 ## Pick your typing vibe
 
-Not sure where to start across 122 tweaks? Pick a preset vibe and toggle those patches in Morphe:
+Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those patches in Morphe:
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="docs/assets/preview-key-effects-studio-keycolor.jpg" alt="Frosted glass prism vinyl sticker" width="84" align="right" />
+        <img src="./src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism vinyl sticker" width="84" align="right" />
       </p>
       <sub>01 · VISUALS</sub>
       <h3>Frosted Glass &amp; Effects</h3>
@@ -107,7 +123,7 @@ Not sure where to start across 122 tweaks? Pick a preset vibe and toggle those p
     </td>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="docs/assets/preview-custom-sounds.jpg" alt="Chrome cursor swipe arrow vinyl sticker" width="84" align="right" />
+        <img src="./src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe arrow vinyl sticker" width="84" align="right" />
       </p>
       <sub>02 · SPEED</sub>
       <h3>Speed &amp; Gestures</h3>
@@ -118,7 +134,7 @@ Not sure where to start across 122 tweaks? Pick a preset vibe and toggle those p
   <tr>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="docs/assets/preview-key-effects-studio-keyboard.jpg" alt="Acid-lime mechanical keycap vinyl sticker" width="84" align="right" />
+        <img src="./src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Acid-lime mechanical keycap vinyl sticker" width="84" align="right" />
       </p>
       <sub>03 · DARK MODE</sub>
       <h3>True Midnight AMOLED</h3>
@@ -127,7 +143,7 @@ Not sure where to start across 122 tweaks? Pick a preset vibe and toggle those p
     </td>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="docs/assets/preview-smooth-suggestions-studio.jpg" alt="Sunglasses mascot spacebar vinyl sticker" width="84" align="right" />
+        <img src="./src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar vinyl sticker" width="84" align="right" />
       </p>
       <sub>04 · PRIVACY</sub>
       <h3>Ghost Mode &amp; Clean Clips</h3>
@@ -137,7 +153,9 @@ Not sure where to start across 122 tweaks? Pick a preset vibe and toggle those p
   </tr>
 </table>
 
----
+<p align="center">
+  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+</p>
 
 ## Keyboard effects & sounds showcase
 
@@ -168,19 +186,22 @@ Animated key-press effects, editable effect palettes, custom sound packs, and a 
   </tr>
 </table>
 
----
+<p align="center">
+  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+</p>
 
 ## Quick Run (Install)
 
 <div align="center">
   <a href="https://morphe.software/add-source?github=assc0d3r/GLYPHCHEMY">
-    <img src="https://img.shields.io/badge/OPEN%20IN%20MORPHE-ADD%20GLYPHCHEMY%20%E2%86%97-C8FF2E?style=for-the-badge&logo=android&logoColor=C8FF2E&labelColor=111111" alt="Add GLYPHCHEMY to Morphe" />
+    <img src="https://img.shields.io/badge/OPEN%20IN%20MORPHE-ADD%20GLYPHCHEMY%20%E2%86%97-FF8E64?style=for-the-badge&logo=android&logoColor=FFD089&labelColor=140E24" alt="Add GLYPHCHEMY to Morphe" />
   </a>
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
-</p>
-
+  &nbsp;
+  <a href="https://assc0d3r.github.io/GLYPHCHEMY">
+    <img src="https://img.shields.io/badge/WEB%20PREVIEW-OPEN%20SITE%20%E2%86%97-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open web preview" />
+  </a>
 </div>
+
 <br />
 
 <table>
@@ -212,15 +233,6 @@ Animated key-press effects, editable effect palettes, custom sound packs, and a 
 ## Compatibility Check
 
 Generated from every package/build pair in `compatiblePackages`; coverage counts are recalculated from the current manifest.
-
-<!-- PATCH-COMPAT:START -->
-| Package | Gboard build | Manifest coverage |
-| --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 123 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **121 / 123 patches** |
-<!-- PATCH-COMPAT:END -->
 
 <sub>Do not infer support for another Gboard version or ABI from a similar version label. Always match the exact package/build shown in Morphe and in the manifest.</sub>
 
@@ -391,7 +403,6 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Access Points menu style** | 🟠 **OFF** | Switches between the new and legacy Access Points menu styles. |
 | **Crash reporter (debug)** | 🟢 **ON** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
 | **Developer options** | 🟢 **ON** | Enables Developer options and the Flag Editor, allowing you to modify flag values. |
-| **Patch Conflict & Synergy Advisor** | 🟢 **ON** | Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings. |
 | **Settings Homepage Override** | 🟢 **ON** | Allows switching between the new and legacy Gboard settings pages. |
 | **Block App Hijacking** | 🟢 **ON** | Protects against other apps hijacking Gboard and removes debug tools. |
 | **Disable Cloud Backup** | 🟢 **ON** | Keeps keyboard data off Google Drive backups. |
@@ -559,17 +570,19 @@ To enable it under **Settings → Secrets and variables → Actions → New repo
 
 </details>
 
----
+<p align="center">
+  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=âœ§%20GLYPHCHEMY%20âœ§&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20â€¢%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
+</p>
 
 <div align="center">
   <br />
   <p>
-    <strong>GLYPHCHEMY</strong> — Distributed under the <a href="LICENSE">GNU General Public License v3.0</a>.<br />
+    <strong>GLYPHCHEMY</strong> — Distributed under the <a href="LICENSE">GNU General Public License v3.0</a> · <a href="https://assc0d3r.github.io/GLYPHCHEMY">Live Catalogue ↗</a><br />
     <sub>Gboard is a trademark of Google LLC. GLYPHCHEMY is an independent project and is not affiliated with or endorsed by Google.</sub>
   </p>
   <br />
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
-</p>
-
 </div>

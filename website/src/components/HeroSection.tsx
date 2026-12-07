@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import heroPhoto from '../assets/images/hero_custom_keycaps_1796644542841.jpg';
+import heroPhoto from '../assets/images/hero_vice_glass_keycaps_1796649104399.jpg';
 import stickerGlass from '../assets/images/sticker_frosted_glass_1796644544555.jpg';
 import stickerIncognito from '../assets/images/sticker_incognito_visor_1796644547159.jpg';
 import stickerSwipe from '../assets/images/sticker_swipe_arrow_1796644545049.jpg';
@@ -443,14 +443,21 @@ export function HeroSection({
           <div
             ref={stageRef}
             className="hero-stage"
-            aria-label="Interactive keyboard showcase with draggable vinyl stickers"
+            aria-label="Interactive frosted glass keyboard showcase with draggable vinyl stickers"
+            onPointerMove={(e) => {
+              const el = stageRef.current;
+              if (!el) return;
+              const rect = el.getBoundingClientRect();
+              el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+              el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            }}
           >
             {heroImgFailed ? (
-              <div className="hero-stage-fallback">GLYPHCHEMY · Custom Keycaps</div>
+              <div className="hero-stage-fallback">GLYPHCHEMY · Vice Glass</div>
             ) : (
               <img
                 src={heroPhoto}
-                alt="Frosted polycarbonate custom mechanical keyboard with acid-lime accent keycaps on a concrete desk"
+                alt="Translucent frosted glass custom mechanical keyboard reflecting golden-hour Miami sunset light beside coastal palm shadows"
                 className="hero-stage-photo"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
