@@ -40,6 +40,8 @@ GLYPHCHEMY is a **Morphe source for Gboard patches**. It lets you select individ
 
 This README focuses on the feature inventory. Patch names, ON/OFF defaults, summary badges and compatibility counts are reconciled against the repository's `patches-list.json` manifest. The one-line descriptions are reader-facing summaries of the source descriptions; dependency and option notes are refreshed from the manifest.
 
+> **Note:** ON by default does not mean already installed or active. Each patch must be individually enabled in the Morphe source before it takes effect on your device.
+
 ## 📸 Keyboard effects & sounds showcase
 
 The port adds animated key-press effects, editable effect palettes, custom sound packs, and a
@@ -309,3 +311,9 @@ The table below is generated from every package/build pair in `compatiblePackage
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 119 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **119 / 119 patches** |
 <!-- PATCH-COMPAT:END -->
+
+---
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=100&section=footer&text=✧%20GLYPHCHEMY%20✧&fontSize=30&fontAlignY=40&desc=Gboard%20Patch%20Collection%20for%2018.8.1&descAlignY=60&descSize=14&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY Footer">
+</p>
