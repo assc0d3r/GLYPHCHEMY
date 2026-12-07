@@ -16,8 +16,8 @@
   </a>
   <!-- PATCH-STATS:START -->
   <img src="https://img.shields.io/badge/MANIFEST-1.0.66-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-122-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-108-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/PATCHES-123-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-109-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-14-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
@@ -66,7 +66,7 @@ six-style suggestion animation studio. Preview images are adapted from
 ## 🧩 Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.0.66` · **122 patches** · **108 ON by default** · **14 OFF by default**
+**Manifest:** `1.0.66` · **123 patches** · **109 ON by default** · **14 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -311,9 +311,9 @@ The table below is generated from every package/build pair in `compatiblePackage
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 122 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **122 / 122 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **122 / 122 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 123 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
 <!-- PATCH-COMPAT:END -->
 
 Do not infer support for another Gboard version or ABI from a similar version label. Use the exact package/build shown in Morphe and in the manifest.
