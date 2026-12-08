@@ -43,7 +43,7 @@ private val INPUT_EVENT_RUNTIME_DESCRIPTOR = RuntimeAbiCatalog.abi(INPUT_EVENT_R
 private val GBOARD_LONG_PRESS_INPUT_EVENT_18_8 = GboardMethodTarget(
     classType = "Lpki;",
     name = "ay",
-    parameterTypes = listOf("Ladan;"),
+    parameterTypes = listOf("Lojj;"),
     returnType = "Z",
 )
 
