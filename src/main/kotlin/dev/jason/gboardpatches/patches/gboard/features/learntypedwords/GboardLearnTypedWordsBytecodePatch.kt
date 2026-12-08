@@ -23,7 +23,7 @@ internal val gboardLearnTypedWordsBytecodePatch = bytecodePatch(
         // New text field: remember its type (passwords etc. are skipped) and reset the state.
         // p0 = the input service, p1 = EditorInfo.
         val onStartInputView = findMutableMethodOrThrow(
-            classType = "Lafae;",
+            classType = "Lpki;",
             name = "onStartInputView",
             returnType = "V",
             parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
@@ -37,7 +37,7 @@ internal val gboardLearnTypedWordsBytecodePatch = bytecodePatch(
         // Every cursor / text change: learn finished words and show matching ones.
         // p0 = the input service, p3 / p4 = new selection start / end.
         val onUpdateSelection = findMutableMethodOrThrow(
-            classType = "Lafae;",
+            classType = "Lpki;",
             name = "onUpdateSelection",
             returnType = "V",
             parameterTypes = listOf("I", "I", "I", "I", "I", "I"),
@@ -81,7 +81,7 @@ internal val gboardLearnTypedWordsBytecodePatch = bytecodePatch(
 
         // Keyboard hidden: remove the suggestion bar.
         val onWindowHidden = findMutableMethodOrThrow(
-            classType = "Lafae;",
+            classType = "Lpki;",
             name = "onWindowHidden",
             returnType = "V",
             parameterTypes = emptyList(),

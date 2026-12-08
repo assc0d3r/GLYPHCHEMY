@@ -41,7 +41,7 @@ private val INPUT_EVENT_RUNTIME_DESCRIPTOR = RuntimeAbiCatalog.abi(INPUT_EVENT_R
  * v26 and the event at v27, which is the register the stock move reads.
  */
 private val GBOARD_LONG_PRESS_INPUT_EVENT_18_8 = GboardMethodTarget(
-    classType = "Lafae;",
+    classType = "Lpki;",
     name = "ay",
     parameterTypes = listOf("Ladan;"),
     returnType = "Z",
