@@ -99,7 +99,7 @@ val gboardSmartPairPatch = bytecodePatch(
     description = "Typing (, [, {, \", or ` wraps the selected text or inserts the matching pair " +
         "and places the cursor between them; backspacing between an empty pair deletes both " +
         "characters.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
     // The runtime reads the live editor's EditorInfo through ImeService to leave password fields

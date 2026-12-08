@@ -46,7 +46,7 @@
     {
       "name": "Access Points menu style",
       "description": "切換新版或舊版 Access Points 選單樣式\nSwitch between the new and legacy Access Points menu styles.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -267,7 +267,7 @@
     {
       "name": "Clipboard history",
       "description": "延長剪貼簿歷史保留時間：永久，或指定小時數。\nKeep clipboard history longer: forever, or a chosen number of hours.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -323,7 +323,7 @@
     {
       "name": "Custom Key Sounds",
       "description": "Import sound packs and assign sounds to regular, backspace, and function keys.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -742,7 +742,7 @@
     {
       "name": "Hide Long-Press Accents",
       "description": "隱藏拉丁字母長按彈窗中的重音變體，同時保留符號、編輯快捷鍵與非拉丁鍵盤\nHide accented Latin variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards unchanged.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -784,7 +784,7 @@
     {
       "name": "Key Mapper Watchdog",
       "description": "Uses Shizuku to restart Key Mapper's Expert Mode system bridge when it stops. Lets Gboard run shell commands, so only use it if you want this.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -798,7 +798,7 @@
     {
       "name": "Key Press Visual Effects",
       "description": "Add layered keyboard-underlay and keycap visual effects with customizable palettes.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1168,7 +1168,7 @@
     {
       "name": "Remove Google components",
       "description": "移除 Play services、Phenotype 與 Pixel 應用會呼叫的 receiver 和 service，以及 Google 套件可見性與 Google metadata。\nRemove the receivers and services that Play services, Phenotype and Pixel apps call into, Google package visibility, and Google metadata.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1340,7 +1340,7 @@
     {
       "name": "Smooth Suggestion Animations",
       "description": "Animate updated suggestions with one of six selectable visual styles.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1368,7 +1368,7 @@
     {
       "name": "Space bar row height",
       "description": "縮短空白鍵所在的鍵盤底排，讓鍵盤佔用更少螢幕。\nShrink the keyboard row that holds the space bar so the keyboard takes less of the screen.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1741,7 +1741,7 @@
     {
       "name": "iOS QWERTY layout",
       "description": "Puts the globe key of the letter keyboards at the bottom left, where it is on the Japanese 12-key keyboards, and lays out the English symbol keyboard like the iOS \"123\" and \"#+=\" pages. Gboard's number row setting keeps working.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1755,7 +1755,7 @@
     {
       "name": "iOS flick layout",
       "description": "Changes the Japanese 12-key keyboard to the layout of iOS with \"flick only\" enabled: 123, ABC and あいう keys and the globe key on the left, and backspace, space and a two-row enter key on the right.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1768,8 +1768,8 @@
     },
     {
       "name": "Auto unblock microphone",
-      "description": "Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+; off by default.",
-      "use": false,
+      "description": "Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+.",
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1783,7 +1783,7 @@
     {
       "name": "Smart Pair Auto-Close & Wrap Selection",
       "description": "Typing (, [, {, \", or ` wraps the selected text or inserts the matching pair and places the cursor between them; backspacing between an empty pair deletes both characters.",
-      "use": false,
+      "use": true,
       "dependencies": [
         "Toolbar Text Action Service Capture"
       ],
@@ -1799,7 +1799,7 @@
     {
       "name": "Dictation filler cleaner",
       "description": "Removes spoken fillers (um, uh, er, hmm and your own list) and stutters from final offline dictation chunks, and offers a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never cleaned.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

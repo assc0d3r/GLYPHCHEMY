@@ -240,7 +240,7 @@ val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
     name = "Hide Long-Press Accents",
     description = "隱藏拉丁字母長按彈窗中的重音變體，同時保留符號、編輯快捷鍵與非拉丁鍵盤\n" +
         "Hide accented Latin variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards unchanged.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 
@@ -411,7 +411,7 @@ val gboardAccessPointsMenuStylePatch = gboardPublicResourcePatch(
     // 18.6.3 moved the access-point menu onto Lmpq (fields p/r/k still match) but the menu
     // panel contract (Lmte/Lmtc + Lpms body id) no longer exists, so this needs a rewrite,
     // not a rebind. Disabled until that is done.
-    default = false,
+        default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -779,7 +779,7 @@ val gboardLatinGlobeKeyIgnoreIntervalPatch = gboardPublicResourcePatch(
     // LatinIme->Q()Lykz is the 18.6.3 globe factory, but Lykz has several float fields and
     // nothing marks which one is the ignore interval; guessing would silently change the
     // keyboard delay. Disabled until the field is confirmed.
-    default = false
+        default = true
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -943,7 +943,7 @@ val gboardSimpleCalculatorPatch = gboardDirectResourcePatch(
 val gboardKeyPressVisualEffectsPatch = gboardDirectResourcePatch(
     name = "Key Press Visual Effects",
     description = "Add layered keyboard-underlay and keycap visual effects with customizable palettes.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 
@@ -958,7 +958,7 @@ val gboardKeyPressVisualEffectsPatch = gboardDirectResourcePatch(
 val gboardCustomKeySoundsPatch = gboardDirectResourcePatch(
     name = "Custom Key Sounds",
     description = "Import sound packs and assign sounds to regular, backspace, and function keys.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 
@@ -973,7 +973,7 @@ val gboardCustomKeySoundsPatch = gboardDirectResourcePatch(
 val gboardSmoothSuggestionAnimationsPatch = gboardDirectResourcePatch(
     name = "Smooth Suggestion Animations",
     description = "Animate updated suggestions with one of six selectable visual styles.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 
@@ -1009,7 +1009,7 @@ val gboardIosQwertyLayoutPublicPatch = gboardDirectResourcePatch(
     description = "Puts the globe key of the letter keyboards at the bottom left, where it is on the " +
         "Japanese 12-key keyboards, and lays out the English symbol keyboard like the iOS \"123\" and " +
         "\"#+=\" pages. Gboard's number row setting keeps working.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -1022,7 +1022,7 @@ val gboardIosFlickLayoutPublicPatch = gboardDirectResourcePatch(
     description = "Changes the Japanese 12-key keyboard to the layout of iOS with \"flick only\" enabled: " +
         "123, ABC and あいう keys and the globe key on the left, and backspace, space and a two-row " +
         "enter key on the right.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -1110,7 +1110,7 @@ val gboardKeyMapperWatchdogPublicPatch = gboardDirectResourcePatch(
     name = "Key Mapper Watchdog",
     description = "Uses Shizuku to restart Key Mapper's Expert Mode system bridge when it stops. " +
         "Lets Gboard run shell commands, so only use it if you want this.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -1127,7 +1127,7 @@ val gboardRemoveGoogleComponentsPublicPatch = gboardDirectResourcePatch(
         "以及 Google 套件可見性與 Google metadata。\n" +
         "Remove the receivers and services that Play services, Phenotype and Pixel apps call " +
         "into, Google package visibility, and Google metadata.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -1141,7 +1141,7 @@ val gboardClipboardHistoryPublicPatch = gboardDirectResourcePatch(
     name = "Clipboard history",
     description = "延長剪貼簿歷史保留時間：永久，或指定小時數。\n" +
         "Keep clipboard history longer: forever, or a chosen number of hours.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -1171,7 +1171,7 @@ val gboardSpaceBarRowHeightPublicPatch = gboardDirectResourcePatch(
     name = "Space bar row height",
     description = "縮短空白鍵所在的鍵盤底排，讓鍵盤佔用更少螢幕。\n" +
         "Shrink the keyboard row that holds the space bar so the keyboard takes less of the screen.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 

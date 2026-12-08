@@ -152,7 +152,7 @@ val gboardDictationCleanerPatch = bytecodePatch(
     description = "Removes spoken fillers (um, uh, er, hmm and your own list) and stutters from " +
         "final offline dictation chunks, and offers a one-tap Undo chip. Partial results, " +
         "password and private fields, and unknown editors are never cleaned.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
     dependsOn(

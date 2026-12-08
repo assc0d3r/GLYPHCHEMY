@@ -198,8 +198,8 @@ val gboardMicUnblockPatch = bytecodePatch(
     name = "Auto unblock microphone",
     description = "Turns the system microphone privacy toggle off while Gboard is dictating and " +
         "restores it afterwards, but only if this patch was the one that unblocked it. Needs " +
-        "Shizuku and Android 12+; off by default.",
-    default = false,
+        "Shizuku and Android 12+.",
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
     dependsOn(
