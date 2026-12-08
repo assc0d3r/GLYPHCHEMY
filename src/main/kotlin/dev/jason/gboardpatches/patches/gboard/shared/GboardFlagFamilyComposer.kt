@@ -199,7 +199,8 @@ private val GBOARD_FLAG_STORE_18_8 = GboardFlagStoreTargets(
     flagNameField = GboardFieldTarget(
         classType = "Ladfs;",
         name = "a",
-        type = "Ljava/lang/String;",
+        type = "Ladej;",
+        isStatic = true,
     ),
     flagBoolGetter = GboardMethodTarget(
         classType = "Ladfs;",
@@ -531,8 +532,13 @@ private fun buildFlagFamilyDelegate(
     store: GboardFlagStoreTargets,
 ): String = buildString {
     registers.flagNameScratch?.let { scratch ->
-        append("iget-object v$scratch, v${registers.receiver}, ")
-        append(store.flagNameField.reference)
+        if (store.flagNameField.isStatic) {
+            append("sget-object v$scratch, ")
+            append(store.flagNameField.reference)
+        } else {
+            append("iget-object v$scratch, v${registers.receiver}, ")
+            append(store.flagNameField.reference)
+        }
         append("\n\n")
     }
     append(selected.joinToString("\n\n") { spec -> spec.delegate(resultRegister, registers) })
