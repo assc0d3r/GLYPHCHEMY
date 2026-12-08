@@ -35,10 +35,10 @@
     <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.0.66-261B3B?style=for-the-badge&logo=json&logoColor=FFD089&labelColor=140E24" alt="Manifest version" />
-  <img src="https://img.shields.io/badge/PATCHES-123-261B3B?style=for-the-badge&logo=stackblitz&logoColor=FF8E64&labelColor=140E24" alt="Patch count" />
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-109-1F6F5B?style=for-the-badge&logo=checkmarx&logoColor=6EE7B7&labelColor=140E24" alt="Patches on by default" />
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-14-8C5327?style=for-the-badge&logo=toggleleft&logoColor=FFD089&labelColor=140E24" alt="Patches off by default" />
+  <img src="https://img.shields.io/badge/MANIFEST-1.0.66-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-123-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-109-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-14-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -94,13 +94,12 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 > [!NOTE]
 > **ON by default** does not mean already installed or active on your phone — it only means Morphe pre-selects that patch when you build your APK.
 
-<!-- PATCH-FEATURES:START -->
-<!-- PATCH-FEATURES:END -->
-
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 123 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **123 / 123 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **121 / 123 patches** |
 <!-- PATCH-COMPAT:END -->
 
@@ -403,6 +402,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Access Points menu style** | 🟠 **OFF** | Switches between the new and legacy Access Points menu styles. |
 | **Crash reporter (debug)** | 🟢 **ON** | For debugging. After a keyboard crash, the error is saved and copied to your clipboard the next time the keyboard starts, so it can be pasted into a bug report. This replaces whatever was on the clipboard. Off by default. |
 | **Developer options** | 🟢 **ON** | Enables Developer options and the Flag Editor, allowing you to modify flag values. |
+| **Patch Conflict & Synergy Advisor** | 🟢 **ON** | Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings. |
 | **Settings Homepage Override** | 🟢 **ON** | Allows switching between the new and legacy Gboard settings pages. |
 | **Block App Hijacking** | 🟢 **ON** | Protects against other apps hijacking Gboard and removes debug tools. |
 | **Disable Cloud Backup** | 🟢 **ON** | Keeps keyboard data off Google Drive backups. |
