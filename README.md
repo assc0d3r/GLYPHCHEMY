@@ -5,20 +5,20 @@
 <img src="assets/glyphchemy-banner.svg" alt="GLYPHCHEMY — Alchemy for Every Key" width="100%">
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=header&text=âœ§%20GLYPHCHEMY%20âœ§&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20â€¢%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=header&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
 </p>
 
 <div align="center">
 
 <br />
 
-<!-- Replace ./src/assets/images/ if hosting assets in a different folder on GitHub -->
-<img src="./src/assets/images/hero_vice_glass_keycaps_1796649104399.jpg" alt="GLYPHCHEMY — Translucent frosted glass keyboard at golden-hour twilight" width="100%" />
+<!-- Replace website/src/assets/images/ if hosting assets in a different folder on GitHub -->
+<img src="website/src/assets/images/hero_vice_glass_keycaps_1796649104399.jpg" alt="GLYPHCHEMY — Translucent frosted glass keyboard at golden-hour twilight" width="100%" />
 
 <br />
 <br />
 
-<img src="./src/assets/images/vice_glass_title.svg" alt="GLYPHCHEMY — Your keyboard, modded in liquid glass" width="100%" />
+<img src="website/src/assets/images/vice_glass_title.svg" alt="GLYPHCHEMY — Your keyboard, modded in liquid glass" width="100%" />
 
 <br />
 
@@ -57,19 +57,19 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Thwack acid-lime keycap sticker" width="76" /><br />
+      <img src="website/src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Thwack acid-lime keycap sticker" width="76" /><br />
       <sub><strong>Custom Sounds</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism sticker" width="76" /><br />
+      <img src="website/src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism sticker" width="76" /><br />
       <sub><strong>Frosted Glass</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe sticker" width="76" /><br />
+      <img src="website/src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe sticker" width="76" /><br />
       <sub><strong>Swipe Gestures</strong></sub>
     </td>
     <td align="center" width="25%">
-      <img src="./src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar sticker" width="76" /><br />
+      <img src="website/src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar sticker" width="76" /><br />
       <sub><strong>Ghost Mode</strong></sub>
     </td>
   </tr>
@@ -78,7 +78,7 @@
 </div>
 
 <p align="center">
-  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+  <img src="website/src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
 </p>
 
 ## What is GLYPHCHEMY?
@@ -113,7 +113,7 @@ Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those p
   <tr>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="./src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism vinyl sticker" width="84" align="right" />
+        <img src="website/src/assets/images/sticker_frosted_glass_1796644544555.jpg" alt="Frosted glass prism vinyl sticker" width="84" align="right" />
       </p>
       <sub>01 · VISUALS</sub>
       <h3>Frosted Glass &amp; Effects</h3>
@@ -122,7 +122,7 @@ Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those p
     </td>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="./src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe arrow vinyl sticker" width="84" align="right" />
+        <img src="website/src/assets/images/sticker_swipe_arrow_1796644545049.jpg" alt="Chrome cursor swipe arrow vinyl sticker" width="84" align="right" />
       </p>
       <sub>02 · SPEED</sub>
       <h3>Speed &amp; Gestures</h3>
@@ -133,7 +133,7 @@ Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those p
   <tr>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="./src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Acid-lime mechanical keycap vinyl sticker" width="84" align="right" />
+        <img src="website/src/assets/images/sticker_thock_keycap_1796644543974.jpg" alt="Acid-lime mechanical keycap vinyl sticker" width="84" align="right" />
       </p>
       <sub>03 · DARK MODE</sub>
       <h3>True Midnight AMOLED</h3>
@@ -142,7 +142,7 @@ Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those p
     </td>
     <td width="50%" valign="top">
       <p align="right">
-        <img src="./src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar vinyl sticker" width="84" align="right" />
+        <img src="website/src/assets/images/sticker_incognito_visor_1796644547159.jpg" alt="Sunglasses mascot spacebar vinyl sticker" width="84" align="right" />
       </p>
       <sub>04 · PRIVACY</sub>
       <h3>Ghost Mode &amp; Clean Clips</h3>
@@ -153,7 +153,7 @@ Not sure where to start across 123 tweaks? Pick a preset vibe and toggle those p
 </table>
 
 <p align="center">
-  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+  <img src="website/src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
 </p>
 
 ## Keyboard effects & sounds showcase
@@ -186,7 +186,7 @@ Animated key-press effects, editable effect palettes, custom sound packs, and a 
 </table>
 
 <p align="center">
-  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+  <img src="website/src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
 </p>
 
 ## Quick Run (Install)
@@ -571,11 +571,11 @@ To enable it under **Settings → Secrets and variables → Actions → New repo
 </details>
 
 <p align="center">
-  <img src="./src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
+  <img src="website/src/assets/images/vice_glass_divider.svg" alt="" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=âœ§%20GLYPHCHEMY%20âœ§&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20â€¢%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,9,14,23,26&height=220&section=footer&text=✧%20GLYPHCHEMY%20✧&fontSize=52&fontAlignY=38&desc=Alchemy%20for%20Every%20Key%20•%20Gboard%20Patch%20Collection&descAlignY=58&descSize=18&fontColor=ffffff&stroke=ffffff&strokeWidth=0.5" width="100%" alt="GLYPHCHEMY — Alchemy for Every Key">
 </p>
 
 <div align="center">
