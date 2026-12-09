@@ -1654,14 +1654,14 @@ internal object GboardVersionBindings {
         classType = "Lcom/google/android/libraries/inputmethod/popup/BasicPopupView;",
         name = "b",
         parameterTypes = listOf("Lcom/google/android/libraries/inputmethod/widgets/SoftKeyboardView;", "Landroid/view/View;", "F", "F", "Lcom/google/android/libraries/inputmethod/metadata/ActionDef;", "[I", "Z"),
-        returnType = "Lpva;",
+        returnType = "Lqey;",
     )
 
     val `zhuyinTogglePopupTarget` = GboardMethodTarget(
         classType = "Lcom/google/android/libraries/inputmethod/popup/BasicPopupView;",
         name = "b",
         parameterTypes = listOf("Lcom/google/android/libraries/inputmethod/widgets/SoftKeyboardView;", "Landroid/view/View;", "F", "F", "Lcom/google/android/libraries/inputmethod/metadata/ActionDef;", "[I", "Z"),
-        returnType = "Lpva;",
+        returnType = "Lqey;",
     )
 
     val `zhuyinTogglePreferenceFactory` = GboardMethodTarget(
