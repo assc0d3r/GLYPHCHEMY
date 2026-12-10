@@ -99,12 +99,12 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 | --- | --- | :---: |
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 130 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **123 / 130 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **94 / 130 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **89 / 130 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **92 / 130 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **87 / 130 patches** |
 <!-- PATCH-COMPAT:END -->
 
 > [!NOTE]
-> **Manifest coverage** counts patches declared as compatible in `patches-list.json`, not patches that successfully apply. For `18.8.3.1022711984-release-arm64-v8a` (version code `176125038`), `tools/check-18-8-3-targets.sh` applies every patch the manifest lists for that build (89 of 130) with `--validate`, and all of them apply. `Advanced Voice Typing` and `Enable split keyboard` stay off that build because their target classes are absent from it. The patches that failed an apply on the 18.8.3 release were narrowed to 18.8.1 until their bindings are re-audited there, so the manifest no longer offers them for that build. No device or runtime verification has been performed; the patched APK is unsigned and should not be treated as a production build.
+> **Manifest coverage** counts patches declared as compatible in `patches-list.json`, not patches that successfully apply. For `18.8.3.1022711984-release-arm64-v8a` (version code `176125038`), `tools/check-18-8-3-targets.sh` applies every patch the manifest lists for that build (87 of 130) with `--validate`, and all of them apply. The check now also fails when a patch that a selected patch depends on fails, because such a dependency can leave the feature reporting applied while its composer never ran. `Advanced Voice Typing` and `Enable split keyboard` stay off that build because their target classes are absent from it. `English QWERTY Flick Case` and `Zhuyin Slide Input` stay off it until the pointer-owner composer has an audited English helper fingerprint for that build's owner (`Lqmf;`); the remaining previously failing patches were narrowed to 18.8.1 until their bindings are re-audited there. No device or runtime verification has been performed; the patched APK is unsigned and should not be treated as a production build.
 
 ---
 

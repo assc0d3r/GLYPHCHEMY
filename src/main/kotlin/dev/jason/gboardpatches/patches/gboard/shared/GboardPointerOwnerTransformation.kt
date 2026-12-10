@@ -435,10 +435,9 @@ private val POINTER_RUNTIME_CALLS_BY_FEATURE = mapOf(
 private val gboardPointerOwnerComposerPatch = bytecodePatch(
     description = "Compose the admitted Gboard pointer-owner transformations in a verified order.",
 ) {
-    // The 18.8.3 apply check fails this composer on the release upload ("Could not find class:
-    // Lagyw;"), so it stops claiming that build rather than letting its dependants report applied
-    // while the transformation never runs. 18.8.1 and the 18.8.3 beta share the class list.
-    compatibleWith(gboardCompatibility18_8())
+    // The release renamed the owner (`Lagyw;` -> `Lqmf;`) and the dispatcher (`Lagyx;` -> `Lqmg;`), so
+    // it resolves through GBOARD_POINTER_18_8_3_RELEASE instead of the 18.8 table.
+    compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }

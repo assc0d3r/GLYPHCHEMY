@@ -14,6 +14,14 @@
 # it skipped a patch as incompatible, so the run is judged by tools/check-apply-evidence.sh, which
 # needs an "Applied: <name>" line for every selected patch.
 #
+# A dependency can still fail without failing its dependant: morphe-cli applies the dependency
+# first, records "Failed: <name>", and then runs the dependant's own step, which reports
+# "Applied:". The evidence check only reads the names it was given, so a composer that never
+# transformed anything left the feature looking applied (the pointer-owner, flag-family and
+# gesture-family composers did exactly that on the 18.8.3 release). With --exclusive nothing but the
+# selection and its dependencies is loaded, so every other failure line names a dependency of a
+# selected patch, and the run fails on it.
+#
 # Usage:
 #   tools/check-18-8-3-targets.sh [--apk PATH] [--target VERSION] [--patches MPP]
 #                                 [--patch NAME]... [--require-apk] [--keep]
@@ -169,6 +177,20 @@ set -e
 if ! bash "${HERE}/check-apply-evidence.sh" "${LOG}" "${SELECTED[@]}"; then
     echo "error: ${TARGET} is advertised by those patches but not every one resolved on this APK." >&2
     echo "error: a patch that depends on a bytecode patch without this build fails exactly here." >&2
+    exit 1
+fi
+
+# morphe-cli prints a failing dependency as "ERROR: Failed: <name>" and carries on with the patch
+# that depends on it, so its "Applied:" line alone is not evidence that the chain worked. Names are
+# taken from the one prefix the tool uses, with the CR of a Windows log dropped.
+DEPENDENCY_FAILURES="$(tr -d '\r' <"${LOG}" | sed -n 's/^ERROR: Failed: //p' | sort -u)"
+if [ -n "${DEPENDENCY_FAILURES}" ]; then
+    while IFS= read -r failed_name; do
+        [ -n "${failed_name}" ] || continue
+        echo "error: dependency failed on ${TARGET}: ${failed_name}" >&2
+    done <<< "${DEPENDENCY_FAILURES}"
+    echo "error: a selected patch depends on those patches, so its Applied line does not mean its" >&2
+    echo "error: chain ran. Fix the dependency, or stop the dependants claiming ${TARGET}." >&2
     exit 1
 fi
 

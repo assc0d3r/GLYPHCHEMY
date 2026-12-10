@@ -201,14 +201,20 @@ internal fun gboardFlagStoreTargets(context: BytecodePatchContext): GboardFlagSt
     if (projected.flagBoolGetter.resolveOrNull(context) != null) {
         return projected
     }
-    // 18.8.1 first: its class name is reused by an unrelated 18.8.3 type, so probing the newer
-    // table first could pick a getter that only happens to share a name. The 18.8.3 definition is
-    // `Lomn;`; 18.8.1's `Ladfs;` has no `g()` in that build, so the fallback is unambiguous.
-    if (GBOARD_FLAG_STORE_18_8.flagBoolGetter.resolveOrNull(context) != null) {
-        return GBOARD_FLAG_STORE_18_8
+    // The getter `Lomn;->g()` and the 18.8.1 name field `Ladfs;->a` both exist on the 18.8.3 release
+    // (an unrelated class keeps that name), so neither can tell the tables apart. The cached holder
+    // type does: the release's getter loads `Lomn;->f:Lomw;`, 18.8.1's loads `Lomn;->f:Ladgf;`.
+    if (FLAG_HOLDER_18_8_3.resolveOrNull(context) != null) {
+        return GBOARD_FLAG_STORE_18_8_3
     }
-    return GBOARD_FLAG_STORE_18_8_3
+    return GBOARD_FLAG_STORE_18_8
 }
+
+private val FLAG_HOLDER_18_8_3 = GboardFieldTarget(
+    classType = "Lomn;",
+    name = "f",
+    type = "Lomw;",
+)
 
 private fun projectedFlagStoreTargets() = GboardFlagStoreTargets(
     contractVersion = GboardVersionBindings.targetVersion,
@@ -291,9 +297,7 @@ internal val gboardFlagFamilyTransformation = GboardFlagFamilyTransformation { m
 private val gboardFlagFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard flag getter policies in one verified transformation.",
 ) {
-    // The 18.8.3 apply check fails this composer on the release upload, so it stops claiming that
-    // build instead of advertising a release where its transformation never installs the hooks.
-    compatibleWith(gboardCompatibility18_8_1())
+    compatibleWith(gboardCompatibility18_8And18_8_3())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
@@ -493,6 +497,8 @@ private data class GboardFlagFamilyTransformationPlan(
                     ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationState.PATCHED
                 else -> error(
                     "Malformed or extraneous flag-family transformation before mutation: " +
+                        "${method.definingClass}->${method.name} registers=" +
+                        "${method.implementation?.registerCount}: " +
                         "receiverMoves=$receiverMoves, familyCalls=$familyCallIndices, " +
                         "returns=$returnIndices",
                 )
