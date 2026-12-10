@@ -1165,8 +1165,7 @@ val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
 // character selection. Hooks Lpki;->onStartInputView, Lpki;->onWindowHidden, and
 // SoftKeyboardView.dispatchTouchEvent (obfuscated target — release-gated).
 @Suppress("unused")
-val gboardSwipeSelectionPatch = gboardPublicResourcePatch(
-    featureId = "swipe_selection",
+val gboardSwipeSelectionPatch = gboardDirectResourcePatch(
     name = "Swipe Selection",
     description = "Swipe horizontally across the keyboard to move the cursor linearly, or drag " +
         "starting from Shift / Delete for character selection. Off by default; symbols, editing " +
@@ -1186,8 +1185,7 @@ val gboardSwipeSelectionPatch = gboardPublicResourcePatch(
 // write-freeze triggers on Gboard's emoji_shares table so Gboard cannot overwrite pinned rows.
 // Hooks Lpki;->onStartInputView (obfuscated target — release-gated).
 @Suppress("unused")
-val gboardFavemojiPatch = gboardPublicResourcePatch(
-    featureId = "favemoji",
+val gboardFavemojiPatch = gboardDirectResourcePatch(
     name = "Favemoji",
     description = "Pin favorite emojis in Gboard's Recent Emojis tab in exact user-defined order. " +
         "Installs SQLite write-freeze triggers on the emoji_shares table so Gboard cannot " +
@@ -1299,6 +1297,7 @@ object GboardPublishedPatchCatalog {
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
+        gboardEmojiKitchenBrowsePatch,
         gboardSwipeSelectionPatch,
         gboardFavemojiPatch,
         gboardCustomSettingsPatch,
