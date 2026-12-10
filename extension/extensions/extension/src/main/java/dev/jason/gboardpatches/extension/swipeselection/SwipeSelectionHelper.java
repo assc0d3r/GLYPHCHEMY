@@ -67,8 +67,10 @@ public final class SwipeSelectionHelper {
         if (pointerIndex < 0) {
             return false;
         }
-        float dx = event.getRawX(pointerIndex) - sDownX;
-        float dy = event.getRawY(pointerIndex) - sDownY;
+        // getRawX(int)/getRawY(int) require API 29; minSdk is 26. Compute raw coordinates for any
+        // pointer index from pointer 0's raw position plus the per-pointer offset from pointer 0.
+        float dx = event.getRawX() + (event.getX(pointerIndex) - event.getX(0)) - sDownX;
+        float dy = event.getRawY() + (event.getY(pointerIndex) - event.getY(0)) - sDownY;
         // Only engage on clearly horizontal movement.
         if (Math.abs(dx) <= Math.abs(dy)) {
             return false;
