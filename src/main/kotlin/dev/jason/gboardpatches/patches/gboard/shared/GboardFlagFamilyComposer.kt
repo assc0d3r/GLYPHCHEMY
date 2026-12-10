@@ -2,6 +2,7 @@ package dev.jason.gboardpatches.patches.gboard.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -148,6 +149,26 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
+    TYPING_LAYOUT_FLAGS(
+        1600,
+        RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    CLUTTER_FLAGS(
+        1610,
+        RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    VOICE_PROMO_FLAGS(
+        1620,
+        RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    EMOJI_KITCHEN_BROWSE(
+        1630,
+        RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
     ;
 
     val spec: GboardFlagFamilyFeatureSpec
@@ -175,13 +196,19 @@ internal data class GboardFlagStoreTargets(
  * Resolves the flag store by what the APK declares. The generated projection only describes
  * 18.6.3, so an 18.8 build falls through to the audited table instead of looking for `Lodo;`.
  */
-internal fun gboardFlagStoreTargets(context: BytecodePatchContext): GboardFlagStoreTargets =
-    selectReleaseTargets(
-        context = context,
-        projection = ::projectedFlagStoreTargets,
-        probe = GboardFlagStoreTargets::flagBoolGetter,
-        audited = GBOARD_FLAG_STORE_18_8,
-    )
+internal fun gboardFlagStoreTargets(context: BytecodePatchContext): GboardFlagStoreTargets {
+    val projected = projectedFlagStoreTargets()
+    if (projected.flagBoolGetter.resolveOrNull(context) != null) {
+        return projected
+    }
+    // 18.8.1 first: its class name is reused by an unrelated 18.8.3 type, so probing the newer
+    // table first could pick a getter that only happens to share a name. The 18.8.3 definition is
+    // `Lomn;`; 18.8.1's `Ladfs;` has no `g()` in that build, so the fallback is unambiguous.
+    if (GBOARD_FLAG_STORE_18_8.flagBoolGetter.resolveOrNull(context) != null) {
+        return GBOARD_FLAG_STORE_18_8
+    }
+    return GBOARD_FLAG_STORE_18_8_3
+}
 
 private fun projectedFlagStoreTargets() = GboardFlagStoreTargets(
     contractVersion = GboardVersionBindings.targetVersion,
@@ -194,6 +221,27 @@ private fun projectedFlagStoreTargets() = GboardFlagStoreTargets(
  * loads `Lomn;->f:Lomw;` then `Lomw;->a:Ljava/lang/Object;`. Audited against
  * rea-1883-release/apktool/smali/omn.smali and smali_classes2/adfs.smali.
  */
+/**
+ * The 18.8.3 flag definition: `Lomn;->a:Ljava/lang/String;` names the flag, `Lomn;->f:Lomw;`
+ * caches the holder and `Lomn;->g()Ljava/lang/Object;` returns `Lomw;->a`. Audited against
+ * gboard-18.8.3.1022711984-release-arm64-v8a (rea-1883-release): the getter is `.locals 2` with
+ * the receiver in p2 and a single `return-object p0`, which is the layout the family hook requires.
+ */
+private val GBOARD_FLAG_STORE_18_8_3 = GboardFlagStoreTargets(
+    contractVersion = "18.8.3",
+    flagNameField = GboardFieldTarget(
+        classType = "Lomn;",
+        name = "a",
+        type = "Ljava/lang/String;",
+    ),
+    flagBoolGetter = GboardMethodTarget(
+        classType = "Lomn;",
+        name = "g",
+        parameterTypes = emptyList(),
+        returnType = "Ljava/lang/Object;",
+    ),
+)
+
 private val GBOARD_FLAG_STORE_18_8 = GboardFlagStoreTargets(
     contractVersion = "18.8.3",
     flagNameField = GboardFieldTarget(
@@ -243,7 +291,7 @@ internal val gboardFlagFamilyTransformation = GboardFlagFamilyTransformation { m
 private val gboardFlagFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard flag getter policies in one verified transformation.",
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8And18_8_3())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
@@ -265,8 +313,9 @@ private val gboardFlagFamilyComposerPatch = bytecodePatch(
 internal fun gboardFlagFamilyFeaturePatch(
     description: String,
     feature: GboardFlagFamilyFeature,
+    compatibility: Compatibility = COMPATIBILITY_GBOARD,
 ) = bytecodePatch(description = description) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(compatibility)
     dependsOn(gboardFlagFamilyComposerPatch)
 
     execute {
@@ -641,6 +690,7 @@ private val GBOARD_FLAG_STOCK_CONTRACTS = listOf(
     "18.8.0" to GboardFlagStockContract(snapshotField = "f", holderField = "a", holderType = "Ladgf;"),
     // 18.8.3 keeps the same getter shape as 18.8.0 but the holder class is Lomw; and the
     // flag definition class is Lomn;; audited in rea-1883-release/apktool/smali_classes2/.
+    // The value field on that holder is still `a`.
     "18.8.3" to GboardFlagStockContract(snapshotField = "f", holderField = "a", holderType = "Lomw;"),
 )
 
@@ -834,6 +884,22 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
         RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
+    RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
+    RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
+    RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
+    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
     else -> error("Runtime call $call does not belong to the flag family")
 }
 
@@ -855,6 +921,9 @@ private val GUARDED_FLAG_FAMILY_CALLS = setOf(
     // built before GboardDataBackupFlagRuntime exists must keep the stock flag result rather than
     // fail extension linkage.
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
+    // Emoji Kitchen Browse ships after the patch side does, so an APK built before its policy
+    // class exists must keep the stock descriptor rather than fail extension linkage.
+    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
 )
 
 private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
@@ -883,4 +952,8 @@ private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
     RuntimeCallId.RAMBLER_CUSTOM_INSTRUCTIONS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_CURSOR_EDITING_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
 )

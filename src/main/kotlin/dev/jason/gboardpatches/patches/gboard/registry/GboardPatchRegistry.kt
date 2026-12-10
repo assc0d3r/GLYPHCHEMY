@@ -50,6 +50,8 @@ import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomT
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeOfficialImportPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomKeySoundsFeatureMarkerPatch
@@ -109,6 +111,10 @@ import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSig
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardAccessPointPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardModePatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
@@ -126,8 +132,14 @@ import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowP
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowSwipeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardClutterFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.fullkeyboardsetting.gboardFullKeyboardLayoutSettingResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardTypingLayoutFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardVoiceFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8And18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.accesspoint.gboardAccessPointContributions1803Patch
@@ -155,6 +167,7 @@ import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextS
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardSmoothSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8_1
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -260,7 +273,7 @@ val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
         "to English QWERTY and Zhuyin.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -288,7 +301,7 @@ val gboardFloatingWebSearchPatch = gboardPublicResourcePatch(
         "Open a floating web page directly from Gboard to quickly search for the information you need.",
         default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -442,6 +455,35 @@ val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardSuggestionSlotsPatch = resourcePatch(
+    name = "Suggestion Strip Slots",
+    description = "讓鍵盤上方的建議列可顯示 5 個字詞，而不是 3 個（預設仍為 3）。\nLets the suggestion strip above the keys show 5 words instead of 3 (3 by default).",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardSuggestionSlotsFeatureMarkerPatch,
+        gboardSuggestionSlotsBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSpaceSwipeLanguagePatch = resourcePatch(
+    name = "Swipe Space to Switch Language",
+    description = "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\nSwipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardSpaceSwipeLanguageFeatureMarkerPatch,
+        gboardSpaceSwipeLanguageBytecodePatch,
+    )
+}
+
+
+@Suppress("unused")
 val gboardAccessibilityLayoutPatch = gboardPublicResourcePatch(
     featureId = "enable_accessibility_layout",
     name = "Enable accessibility layout",
@@ -499,6 +541,88 @@ val gboardCloseProactiveSuggestionsPatch = gboardPublicResourcePatch(
     )
 }
 
+@Suppress("unused")
+val gboardTypingLayoutFlagsPatch = resourcePatch(
+    name = "Typing & Layout Flags (18.8.3)",
+    description = "Typing and layout flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\n" +
+        "Manual capitals are protected, physical-keyboard auto-capitalization is on, and Emoji " +
+        "Kitchen suggestions stay out of the typing strip.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardTypingLayoutFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardClutterFlagsPatch = resourcePatch(
+    name = "Paste, Privacy & Promo Flags (18.8.3)",
+    description = "Clipboard, privacy and clutter flags for Gboard 18.8.3, ported from " +
+        "bin0culars/bin0culars-patches:\n" +
+        "A plain-text paste chip, no Rambler voice clips kept for training, and Gboard tips, " +
+        "promos, banners and tooltips turned off.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardClutterFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardVoiceFlagsPatch = resourcePatch(
+    name = "Voice & Rambler Flags (18.8.3)",
+    description = "Voice and Rambler flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\n" +
+        "Calmer Rambler animations, no Rambler promos or survey, voice auto-punctuation and end " +
+        "beep, and an Enter key on the voice toolbar.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardVoiceFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardFullKeyboardOptionPatch = resourcePatch(
+    name = "Full keyboard option (18.8.3)",
+    description = "Gboard's own option for a full keyboard with Esc, Tab, Ctrl and arrow keys, " +
+        "which it hides behind the enable_pk_simulator flag. Ported from " +
+        "bin0culars/bin0culars-patches.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardFullKeyboardLayoutSettingResourcePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardEmojiKitchenBrowsePatch = resourcePatch(
+    name = "Emoji Kitchen Browse",
+    description = "啟用表情符號廚房右側展開瀏覽按鈕\n" +
+        "Restore Emoji Kitchen Browse by enforcing the reviewed public MDD descriptor and the " +
+        "Browse UI flags a patched build never receives from Phenotype. Ported from " +
+        "jasonwu1994/Gboard-patches v5.0.0-dev.2.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesExtensionCarrierPatch,
+        gboardEmojiKitchenBrowseFeatureMarkerPatch,
+        gboardEmojiKitchenBrowseFlagValuePatch,
+    )
+}
+
 // Duplicate of a patch already shipped by the ported suite: this registration was
 // removed so the bundle exposes a single implementation of the feature.
 
@@ -527,7 +651,7 @@ val gboardZhuyinQuickTraditionalSimplifiedTogglePatch = gboardPublicResourcePatc
     description = "注音 ㄥ 上滑快速切換繁簡\nSwipe up on Zhuyin ㄥ to quickly toggle Traditional and Simplified Chinese.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardZhuyinSlideInputPatch,
@@ -545,7 +669,7 @@ val gboardCustomSymbolsPatch = gboardPublicResourcePatch(
     // Lidl;->b(Lpwf;)Lxai; and the footer consumer is Lgve;. All six sub-patches apply.
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardAboutPageResourcePatch,
@@ -560,7 +684,7 @@ val gboardRoundedKeyboardPatch = gboardPublicResourcePatch(
     description = "調整鍵盤面板圓角，支援每個角獨立設定半徑\nAdjust keyboard panel corner radii, with per-corner radius control.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardRoundedKeyboardFeatureMarkerPatch,
@@ -575,7 +699,7 @@ val gboardCustomTopRowSwipePatch = gboardDirectResourcePatch(
         "Insert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -592,7 +716,7 @@ val gboardSecondToolbarRowPatch = gboardDirectResourcePatch(
         "Keep a persistent second row of Gboard toolbar buttons visible even while typing.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -642,7 +766,7 @@ val gboardSymbolsFooterOrderPatch = gboardPublicResourcePatch(
     description = "自訂 Gboard「Emojis, stickers & GIFs」底部 tabs 的排序，支援拖曳調整\nCustomize the bottom tab order in Gboard's Emojis, stickers & GIFs panel with drag-and-drop reordering.",
         default = true
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -879,7 +1003,7 @@ val gboardEditingAccessPointsPatch = gboardDirectResourcePatch(
     description = "Add Select All, Copy, Cut and Paste to the menu.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -945,7 +1069,7 @@ val gboardKeyPressVisualEffectsPatch = gboardDirectResourcePatch(
     description = "Add layered keyboard-underlay and keycap visual effects with customizable palettes.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -960,7 +1084,7 @@ val gboardCustomKeySoundsPatch = gboardDirectResourcePatch(
     description = "Import sound packs and assign sounds to regular, backspace, and function keys.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -990,7 +1114,7 @@ val gboardExpressiveKeyboardPatch = gboardDirectResourcePatch(
     description = "[Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1011,7 +1135,7 @@ val gboardIosQwertyLayoutPublicPatch = gboardDirectResourcePatch(
         "\"#+=\" pages. Gboard's number row setting keeps working.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(gboardIosQwertyLayoutPatch)
 }
@@ -1024,7 +1148,7 @@ val gboardIosFlickLayoutPublicPatch = gboardDirectResourcePatch(
         "enter key on the right.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(gboardIosFlickLayoutPatch)
 }
@@ -1185,7 +1309,7 @@ val gboardVietnameseToneStylePatch = gboardPublicResourcePatch(
     description = "Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1227,6 +1351,8 @@ object GboardPublishedPatchCatalog {
         gboardEmojiSizePatch,
         gboardAccessPointsMenuStylePatch,
         gboardSplitKeyboardPatch,
+        gboardSuggestionSlotsPatch,
+        gboardSpaceSwipeLanguagePatch,
         gboardAccessibilityLayoutPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
@@ -1288,6 +1414,11 @@ object GboardPublishedPatchCatalog {
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
+        gboardTypingLayoutFlagsPatch,
+        gboardClutterFlagsPatch,
+        gboardVoiceFlagsPatch,
+        gboardFullKeyboardOptionPatch,
+        gboardEmojiKitchenBrowsePatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {

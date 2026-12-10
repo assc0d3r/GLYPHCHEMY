@@ -8,9 +8,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -23,8 +21,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -36,9 +33,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -190,9 +185,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": [
@@ -228,9 +221,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -327,9 +318,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -341,9 +330,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -355,9 +342,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -466,9 +451,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -494,9 +477,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -563,9 +544,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -592,8 +571,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -605,9 +583,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -619,9 +595,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -662,8 +636,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -704,8 +677,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -802,9 +774,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -833,8 +803,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -874,9 +843,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -903,8 +870,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -917,8 +883,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -931,8 +896,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1260,9 +1224,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1288,9 +1250,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1331,8 +1291,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1358,9 +1317,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1387,8 +1344,7 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1456,9 +1412,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1470,9 +1424,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1512,9 +1464,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1530,9 +1480,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1589,9 +1537,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1673,9 +1619,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1717,9 +1661,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1745,9 +1687,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1759,9 +1699,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1773,9 +1711,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1789,9 +1725,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1803,9 +1737,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.1.1022711984-beta-arm64-v8a"
         ]
       },
       "options": []
@@ -1852,6 +1784,90 @@
         "com.google.android.inputmethod.latin": [
           "18.8.1.1022711984-beta-arm64-v8a",
           "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Emoji Kitchen Browse",
+      "description": "啟用表情符號廚房右側展開瀏覽按鈕\nRestore Emoji Kitchen Browse by enforcing the reviewed public MDD descriptor and the Browse UI flags a patched build never receives from Phenotype. Ported from jasonwu1994/Gboard-patches v5.0.0-dev.2.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Full keyboard option (18.8.3)",
+      "description": "Gboard's own option for a full keyboard with Esc, Tab, Ctrl and arrow keys, which it hides behind the enable_pk_simulator flag. Ported from bin0culars/bin0culars-patches.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Paste, Privacy & Promo Flags (18.8.3)",
+      "description": "Clipboard, privacy and clutter flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nA plain-text paste chip, no Rambler voice clips kept for training, and Gboard tips, promos, banners and tooltips turned off.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Suggestion Strip Slots",
+      "description": "讓鍵盤上方的建議列可顯示 5 個字詞，而不是 3 個（預設仍為 3）。\nLets the suggestion strip above the keys show 5 words instead of 3 (3 by default).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Swipe Space to Switch Language",
+      "description": "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\nSwipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Typing & Layout Flags (18.8.3)",
+      "description": "Typing and layout flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nManual capitals are protected, physical-keyboard auto-capitalization is on, and Emoji Kitchen suggestions stay out of the typing strip.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Voice & Rambler Flags (18.8.3)",
+      "description": "Voice and Rambler flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nCalmer Rambler animations, no Rambler promos or survey, voice auto-punctuation and end beep, and an Enter key on the voice toolbar.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
