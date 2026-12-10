@@ -33,6 +33,8 @@ import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboard
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardLinkCleanerBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardLinkCleanerFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.ramblerSilenceStop
+import dev.zioyre.ramblercustomendpoint.patches.ramblerCustomEndpointPatch
+import dev.zioyre.ramblercustomendpoint.patches.ramblerCustomEndpointResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardItemBindPatch
@@ -1292,6 +1294,7 @@ object GboardPublishedPatchCatalog {
         gboardClipboardHistoryPublicPatch,
         gboardClipboardLinkCleanerPublicPatch,
         ramblerSilenceStop,
+        ramblerCustomEndpointPatch,
         gboardSpaceBarRowHeightPublicPatch,
         gboardCrashReporterPatch,
         gboardBiggerToolbarPatch,
