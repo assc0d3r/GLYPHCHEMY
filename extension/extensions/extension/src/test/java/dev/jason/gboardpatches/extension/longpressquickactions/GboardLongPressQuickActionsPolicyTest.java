@@ -14,45 +14,45 @@ public final class GboardLongPressQuickActionsPolicyTest {
 
     @Test
     public void mapsAllEnglishLowerAndUppercaseTargetKeysToExactActions() throws Exception {
-        assertPlan(0x7f0b18d4, "a", -0x2766, 0x7f0804c1,
+        assertPlan(0x7f0b18d4, "a", -0x2766, "ic_menu_selectall",
                 "Select all", 0x102001f);
-        assertPlan(0x7f0b17f7, "A", -0x2766, 0x7f0804c1,
+        assertPlan(0x7f0b17f7, "A", -0x2766, "ic_menu_selectall",
                 "Select all", 0x102001f);
-        assertPlan(0x7f0b1a0d, "z", -0x273d, 0x7f0804fd,
+        assertPlan(0x7f0b1a0d, "z", -0x273d, "ic_undo",
                 "Undo", 0);
-        assertPlan(0x7f0b18ad, "Z", -0x273d, 0x7f0804fd,
+        assertPlan(0x7f0b18ad, "Z", -0x273d, "ic_undo",
                 "Undo", 0);
-        assertPlan(0x7f0b18e9, "c", -0x2767, 0x7f08042b,
+        assertPlan(0x7f0b18e9, "c", -0x2767, "ic_copy",
                 "Copy", 0x1020021);
-        assertPlan(0x7f0b1808, "C", -0x2767, 0x7f08042b,
+        assertPlan(0x7f0b1808, "C", -0x2767, "ic_copy",
                 "Copy", 0x1020021);
-        assertPlan(0x7f0b1a03, "x", -0x2769, 0x7f08042c,
+        assertPlan(0x7f0b1a03, "x", -0x2769, "ic_cut",
                 "Cut", 0x1020020);
-        assertPlan(0x7f0b18a8, "X", -0x2769, 0x7f08042c,
+        assertPlan(0x7f0b18a8, "X", -0x2769, "ic_cut",
                 "Cut", 0x1020020);
-        assertPlan(0x7f0b19fb, "v", -0x2768, 0x7f08042e,
+        assertPlan(0x7f0b19fb, "v", -0x2768, "ic_paste",
                 "Paste", 0x1020022);
-        assertPlan(0x7f0b18a3, "V", -0x2768, 0x7f08042e,
+        assertPlan(0x7f0b18a3, "V", -0x2768, "ic_paste",
                 "Paste", 0x1020022);
-        assertPlan(0x7f0b1a06, "y", -0x27a3, 0x7f0804bd,
+        assertPlan(0x7f0b1a06, "y", -0x27a3, "ic_redo",
                 "Redo", 0);
-        assertPlan(0x7f0b18a9, "Y", -0x27a3, 0x7f0804bd,
+        assertPlan(0x7f0b18a9, "Y", -0x27a3, "ic_redo",
                 "Redo", 0);
     }
 
     @Test
     public void mapsExactZhuyinTargetKeysToActions() throws Exception {
-        assertPlan(0x7f0b28d1, "a", -0x2766, 0x7f0804c1,
+        assertPlan(0x7f0b28d1, "a", -0x2766, "ic_menu_selectall",
                 "Select all", 0x102001f);
-        assertPlan(0x7f0b28c8, "z", -0x273d, 0x7f0804fd,
+        assertPlan(0x7f0b28c8, "z", -0x273d, "ic_undo",
                 "Undo", 0);
-        assertPlan(0x7f0b28cb, "c", -0x2767, 0x7f08042b,
+        assertPlan(0x7f0b28cb, "c", -0x2767, "ic_copy",
                 "Copy", 0x1020021);
-        assertPlan(0x7f0b28d0, "x", -0x2769, 0x7f08042c,
+        assertPlan(0x7f0b28d0, "x", -0x2769, "ic_cut",
                 "Cut", 0x1020020);
-        assertPlan(0x7f0b28e2, "v", -0x2768, 0x7f08042e,
+        assertPlan(0x7f0b28e2, "v", -0x2768, "ic_paste",
                 "Paste", 0x1020022);
-        assertPlan(0x7f0b28e4, "y", -0x27a3, 0x7f0804bd,
+        assertPlan(0x7f0b28e4, "y", -0x27a3, "ic_redo",
                 "Redo", 0);
     }
 
@@ -164,11 +164,11 @@ public final class GboardLongPressQuickActionsPolicyTest {
     }
 
     private static void assertPlan(int keyId, String pressText, int actionCode,
-            int iconResId, String debugName, int contextMenuActionId) throws Exception {
+            String iconResName, String debugName, int contextMenuActionId) throws Exception {
         Object plan = invokePlan(keyId, pressText, new int[0]);
         Assert.assertNotNull("missing plan for key id 0x" + Integer.toHexString(keyId), plan);
         Assert.assertEquals(actionCode, intField(plan, "actionCode"));
-        Assert.assertEquals(iconResId, intField(plan, "iconResId"));
+        Assert.assertEquals(iconResName, objectField(plan, "iconResName"));
         Assert.assertEquals(debugName, objectField(plan, "debugName"));
         Assert.assertEquals(contextMenuActionId, intField(plan, "contextMenuActionId"));
         assertMissingField(plan, "labelResId");

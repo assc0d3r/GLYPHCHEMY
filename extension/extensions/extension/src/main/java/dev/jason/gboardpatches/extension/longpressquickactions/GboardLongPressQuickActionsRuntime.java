@@ -80,7 +80,7 @@ public final class GboardLongPressQuickActionsRuntime {
                         "inserted " + (shortcutFirst ? "first" : "last")
                                 + " keycode=" + action.actionCode
                                 + ", name=" + action.debugName
-                                + ", icon=0x" + Integer.toHexString(action.iconResId));
+                                + ", icon=" + action.iconResName);
             }
             return patched;
         });

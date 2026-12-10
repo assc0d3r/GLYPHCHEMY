@@ -1,18 +1,33 @@
 package dev.jason.gboardpatches.extension.longpressquickactions;
 
+import android.content.res.Resources;
+
 public final class GboardLongPressQuickActionsPolicy {
+    // Drawable resource names resolved at runtime via Resources.getIdentifier().
+    // Hardcoded Gboard drawable IDs (0x7f08*) shift between releases and break patching.
     private static final QuickAction SELECT_ALL = new QuickAction(
-            -0x2766, 0x7f0804c1, GboardEditingShortcutPolicy.Shortcut.SELECT_ALL, true);
+            -0x2766, "ic_menu_selectall", GboardEditingShortcutPolicy.Shortcut.SELECT_ALL, true);
     private static final QuickAction UNDO = new QuickAction(
-            -0x273d, 0x7f0804fd, GboardEditingShortcutPolicy.Shortcut.UNDO, false);
+            -0x273d, "ic_undo", GboardEditingShortcutPolicy.Shortcut.UNDO, false);
     private static final QuickAction COPY = new QuickAction(
-            -0x2767, 0x7f08042b, GboardEditingShortcutPolicy.Shortcut.COPY, true);
+            -0x2767, "ic_copy", GboardEditingShortcutPolicy.Shortcut.COPY, true);
     private static final QuickAction CUT = new QuickAction(
-            -0x2769, 0x7f08042c, GboardEditingShortcutPolicy.Shortcut.CUT, true);
+            -0x2769, "ic_cut", GboardEditingShortcutPolicy.Shortcut.CUT, true);
     private static final QuickAction PASTE = new QuickAction(
-            -0x2768, 0x7f08042e, GboardEditingShortcutPolicy.Shortcut.PASTE, true);
+            -0x2768, "ic_paste", GboardEditingShortcutPolicy.Shortcut.PASTE, true);
     private static final QuickAction REDO = new QuickAction(
-            -0x27a3, 0x7f0804bd, GboardEditingShortcutPolicy.Shortcut.REDO, false);
+            -0x27a3, "ic_redo", GboardEditingShortcutPolicy.Shortcut.REDO, false);
+
+    /**
+     * Resolves a Gboard drawable resource ID by name at release time.
+     * Returns 0 if the name is not found (caller should handle gracefully).
+     */
+    public static int resolveIconResId(Resources res, String packageName, String name) {
+        if (res == null || name == null) {
+            return 0;
+        }
+        return res.getIdentifier(name, "drawable", packageName);
+    }
 
     private GboardLongPressQuickActionsPolicy() {
     }
@@ -125,16 +140,16 @@ public final class GboardLongPressQuickActionsPolicy {
 
     public static final class QuickAction {
         public final int actionCode;
-        public final int iconResId;
+        public final String iconResName;
         public final String debugName;
         public final int contextMenuActionId;
         public final GboardEditingShortcutPolicy.Shortcut shortcut;
 
-        private QuickAction(int actionCode, int iconResId,
+        private QuickAction(int actionCode, String iconResName,
                 GboardEditingShortcutPolicy.Shortcut shortcut,
                 boolean dispatchThroughInputConnection) {
             this.actionCode = actionCode;
-            this.iconResId = iconResId;
+            this.iconResName = iconResName;
             this.shortcut = shortcut;
             this.debugName = shortcut.debugName;
             this.contextMenuActionId = dispatchThroughInputConnection
