@@ -186,6 +186,13 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     AT_MENTION_RUNTIME_TRY_HANDLE_NATIVE_CANDIDATE_EVENT("Ldev/jason/gboardpatches/extension/atmention/AtMentionStripRuntime;->tryHandleNativeCandidateEvent(Ljava/lang/Object;Ljava/lang/Object;)Z"),
     CLIPBOARD_CLEAR_ALL_RUNTIME_SYNC("Ldev/jason/gboardpatches/extension/clipboard/GboardClipboardClearAllEntry;->syncFromKeyboard(Ljava/lang/Object;)V"),
     CANDIDATE_EMOJI_RUNTIME_ADJUST_CANDIDATE_PAINT("Ldev/jason/gboardpatches/extension/emoji/GboardCandidateEmojiRuntime;->adjustCandidatePaint(Landroid/widget/TextView;Landroid/text/TextPaint;)V"),
+    SWIPE_SELECTION_RUNTIME_SET_ACTIVE_SERVICE("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->setActiveService(Landroid/inputmethodservice/InputMethodService;)V"),
+    SWIPE_SELECTION_RUNTIME_RESET_STATE("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->resetState()V"),
+    SWIPE_SELECTION_RUNTIME_ON_DISPATCH_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->onDispatchTouchEvent(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"),
+    FAVEMOJI_RUNTIME_ENSURE_SYNCED_ON_STARTUP("Ldev/jason/gboardpatches/extension/favemoji/FavemojiHelper;->ensureSyncedOnStartup(Landroid/content/Context;)V"),
+    CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    CUSTOMSETTINGS_RUNTIME_UNDO_SUPPRESS_APP_PATTERN("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
 }
 
 internal data class RuntimeAbi(

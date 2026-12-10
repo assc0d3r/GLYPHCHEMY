@@ -151,6 +151,8 @@ import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextS
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardSmoothSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.swipeselection.gboardSwipeSelectionLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.favemoji.gboardFavemojiLifecyclePatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1158,6 +1160,69 @@ val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
     )
 }
 
+// Ported from leverageinventions/GboardTweaks (v1.0.47, GPL-3.0).
+// Horizontal swipe across the keyboard to move the cursor, or drag from Shift/Delete for
+// character selection. Hooks Lpki;->onStartInputView, Lpki;->onWindowHidden, and
+// SoftKeyboardView.dispatchTouchEvent (obfuscated target — release-gated).
+@Suppress("unused")
+val gboardSwipeSelectionPatch = gboardPublicResourcePatch(
+    featureId = "swipe_selection",
+    name = "Swipe Selection",
+    description = "Swipe horizontally across the keyboard to move the cursor linearly, or drag " +
+        "starting from Shift / Delete for character selection. Off by default; symbols, editing " +
+        "shortcuts, and non-Latin keyboards are unaffected.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8Release())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSwipeSelectionLifecyclePatch,
+    )
+}
+
+// Ported from leverageinventions/GboardTweaks (v1.0.47, GPL-3.0).
+// Pins favorite emojis in Gboard's Recent Emojis tab in user-defined order. Installs SQLite
+// write-freeze triggers on Gboard's emoji_shares table so Gboard cannot overwrite pinned rows.
+// Hooks Lpki;->onStartInputView (obfuscated target — release-gated).
+@Suppress("unused")
+val gboardFavemojiPatch = gboardPublicResourcePatch(
+    featureId = "favemoji",
+    name = "Favemoji",
+    description = "Pin favorite emojis in Gboard's Recent Emojis tab in exact user-defined order. " +
+        "Installs SQLite write-freeze triggers on the emoji_shares table so Gboard cannot " +
+        "overwrite or reorder pinned rows.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8Release())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardFavemojiLifecyclePatch,
+    )
+}
+
+// Ported from leverageinventions/GboardTweaks (v1.0.47, GPL-3.0).
+// Adds Custom Settings entry in Gboard Settings and 3 Phenotype flag overrides
+// (undo_max_chunk, undo_suppress_app_pattern, emoji_picker_columns). Flag overrides are routed
+// through GboardFlagFamilyComposer; the settings-activity interception bytecode patch is
+// pending implementation.
+@Suppress("unused")
+val gboardCustomSettingsPatch = gboardPublicResourcePatch(
+    featureId = "custom_settings",
+    name = "Custom Settings",
+    description = "Adds a Custom Settings entry in Gboard Settings and applies 3 Phenotype flag " +
+        "overrides: undo_max_chunk, undo_suppress_app_pattern, emoji_picker_columns. " +
+        "Requires Gboard Patches settings host.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8Release())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+    )
+}
+
 object GboardPublishedPatchCatalog {
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
@@ -1234,6 +1299,9 @@ object GboardPublishedPatchCatalog {
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
+        gboardSwipeSelectionPatch,
+        gboardFavemojiPatch,
+        gboardCustomSettingsPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {

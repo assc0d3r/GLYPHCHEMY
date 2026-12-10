@@ -2,7 +2,25 @@ package dev.jason.gboardpatches.extension.longpressquickactions;
 
 import android.content.res.Resources;
 
+/**
+ * Policy for long-press quick actions (editing shortcuts, KeyShortcut A–Z suite, snippet slots).
+ *
+ * <p>Action routing uses the following bitmasks on {@link QuickAction#routeCode}:
+ * <ul>
+ *   <li>{@code 0x40000000 | keyCode} → raw {@link KeyEvent} dispatch via {@code sendKeyEvent}</li>
+ *   <li>{@code 0x20000000 | ordinal} → special KeyShortcutHelper action (ordinal 1–0x17)</li>
+ *   <li>{@code 0x20000000 | 0x100 | digit} → dynamic snippet slot 0–9</li>
+ *   <li>otherwise → {@code contextMenuActionId} dispatched via {@code performContextMenuAction}</li>
+ * </ul>
+ */
 public final class GboardLongPressQuickActionsPolicy {
+    /** Bit indicating raw {@link KeyEvent} dispatch (set bit 30). */
+    public static final int ROUTE_RAW_KEYEVENT = 0x40000000;
+    /** Bit indicating a KeyShortcutHelper special action (set bit 29). */
+    public static final int ROUTE_SHORTCUT_HELPER = 0x20000000;
+    /** Base for dynamic snippet slots 0–9 (ORed with the digit 0–9). */
+    public static final int ROUTE_SNIPPET_BASE = 0x20000100;
+
     // Drawable resource names resolved at runtime via Resources.getIdentifier().
     // Hardcoded Gboard drawable IDs (0x7f08*) shift between releases and break patching.
     private static final QuickAction SELECT_ALL = new QuickAction(
@@ -29,6 +47,41 @@ public final class GboardLongPressQuickActionsPolicy {
         return res.getIdentifier(name, "drawable", packageName);
     }
 
+    /** True when routeCode indicates raw KeyEvent dispatch. */
+    public static boolean isRawKeyEventDispatch(int routeCode) {
+        return (routeCode & ROUTE_RAW_KEYEVENT) != 0;
+    }
+
+    /** True when routeCode indicates a KeyShortcutHelper special action. */
+    public static boolean isShortcutHelperAction(int routeCode) {
+        return (routeCode & ROUTE_SHORTCUT_HELPER) != 0
+                && (routeCode & ROUTE_RAW_KEYEVENT) == 0;
+    }
+
+    /** True when routeCode indicates a dynamic snippet slot. */
+    public static boolean isSnippetSlot(int routeCode) {
+        return (routeCode & 0x20000000) != 0
+                && (routeCode & 0x0000FF00) == 0x00000100;
+    }
+
+    /** Extracts the keyCode from a raw KeyEvent routeCode. */
+    public static int keyCodeFromRawRoute(int routeCode) {
+        return routeCode & 0x0FFFFFFF;
+    }
+
+    /** Extracts the ordinal (1–0x17) from a KeyShortcutHelper routeCode. */
+    public static int ordinalFromHelperRoute(int routeCode) {
+        return routeCode & 0x0000001F;
+    }
+
+    /** Extracts the digit (0–9) from a snippet slot routeCode, or -1. */
+    public static int digitFromSnippetRoute(int routeCode) {
+        if (!isSnippetSlot(routeCode)) {
+            return -1;
+        }
+        return routeCode & 0x0000000F;
+    }
+
     private GboardLongPressQuickActionsPolicy() {
     }
 
@@ -50,6 +103,28 @@ public final class GboardLongPressQuickActionsPolicy {
             return null;
         }
         return Integer.valueOf(action.contextMenuActionId);
+    }
+
+    /**
+     * Returns the routeCode for a recognized quick action event, or null if not a quick action.
+     * The routeCode determines how the action is dispatched:
+     * <ul>
+     *   <li>{@code 0x40000000 | keyCode} → raw {@link KeyEvent} dispatch</li>
+     *   <li>{@code 0x20000000 | ordinal} → KeyShortcutHelper special action</li>
+     *   <li>{@code 0x20000000 | 0x100 | digit} → dynamic snippet slot</li>
+     *   <li>otherwise → {@code contextMenuActionId} via {@code performContextMenuAction}</li>
+     * </ul>
+     */
+    public static Integer routeCodeFor(int keyId, String pressText,
+            String actionTypeName, int selectedCode) {
+        if (!isQuickActionEvent(keyId, pressText, actionTypeName, selectedCode)) {
+            return null;
+        }
+        QuickAction action = resolve(keyId, pressText);
+        if (action == null) {
+            return null;
+        }
+        return Integer.valueOf(action.routeCode);
     }
 
     public static boolean isQuickActionEvent(int keyId, String pressText,
@@ -140,6 +215,7 @@ public final class GboardLongPressQuickActionsPolicy {
 
     public static final class QuickAction {
         public final int actionCode;
+        public final int routeCode;
         public final String iconResName;
         public final String debugName;
         public final int contextMenuActionId;
@@ -154,6 +230,9 @@ public final class GboardLongPressQuickActionsPolicy {
             this.debugName = shortcut.debugName;
             this.contextMenuActionId = dispatchThroughInputConnection
                     ? shortcut.contextMenuActionId : 0;
+            // routeCode defaults to contextMenuActionId for context-menu dispatch,
+            // or 0 for raw-dispatch shortcuts (callers override via setRouteCode if needed).
+            this.routeCode = this.contextMenuActionId;
         }
     }
 }

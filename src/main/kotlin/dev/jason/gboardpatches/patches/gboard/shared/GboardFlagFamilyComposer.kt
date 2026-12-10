@@ -144,6 +144,21 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
+    CUSTOMSETTINGS_UNDO_MAX_CHUNK(
+        1600,
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    CUSTOMSETTINGS_UNDO_SUPPRESS_APP_PATTERN(
+        1610,
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_SUPPRESS_APP_PATTERN,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    CUSTOMSETTINGS_EMOJI_PICKER_COLUMNS(
+        1620,
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
     ;
 
     val spec: GboardFlagFamilyFeatureSpec
