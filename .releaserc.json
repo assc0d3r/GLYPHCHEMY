@@ -42,7 +42,7 @@
       "@semantic-release/github",
       {
         "assets": [
-          { "path": "dist/patches-${nextRelease.version}.mpp", "name": "patches-${nextRelease.version}.mpp" },
+          { "path": "dist/patches-*.mpp", "name": "patches-${nextRelease.version}.mpp" },
           { "path": "dist/gboard-backspace-haptics.jar", "name": "gboard-backspace-haptics.jar" },
           { "path": "patches-bundle.json", "name": "patches-bundle.json" },
           { "path": "patches-list.json", "name": "patches-list.json" }

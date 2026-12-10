@@ -44,6 +44,9 @@ export async function prepare(_pluginConfig, context) {
   const nextVersion = context.nextRelease.version;
   console.log(`Preparing release ${nextVersion}...`);
 
+  // Clean stale .mpp files to avoid glob matching multiple files
+  run('rm -f dist/patches-*.mpp');
+
   syncVersionSources(nextVersion);
   run('./build.sh');
   regenerateInventory(nextVersion);
