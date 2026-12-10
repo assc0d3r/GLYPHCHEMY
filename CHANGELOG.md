@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.0.71...v1.1.0) (2026-12-10)
+
+### Features
+
+* port rambler-enhancements patches from abotmaker/gboard-rambler-enhancements ([9e7d675](https://github.com/assc0d3r/GLYPHCHEMY/commit/9e7d67589157d1a3dd6d51817614cb5fabdc66e9))
+
 ## [1.0.71](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.0.70...v1.0.71) (2026-12-10)
 
 ### Bug Fixes
