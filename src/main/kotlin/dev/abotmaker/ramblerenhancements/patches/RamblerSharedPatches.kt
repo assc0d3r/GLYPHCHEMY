@@ -301,9 +301,15 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
                 val lifecycleTargets = RamblerDynamicResolver.resolveVoiceLifecycleTargets(agentic.extensionClass)
                 state.voiceLifecycleTargets = lifecycleTargets
                 installVoiceLifecycleStatsHooks(lifecycleTargets)
+                // The 18.8.3 release drops the dictation VoiceSoundManager class entirely, so the
+                // hook is skipped there instead of failing the whole shared patch.
                 val vsmTargets = RamblerDynamicResolver.resolveVoiceSoundManagerTargets(this)
                 state.voiceSoundManagerTargets = vsmTargets
-                installVoiceSoundManagerHook(vsmTargets)
+                if (vsmTargets != null) {
+                    installVoiceSoundManagerHook(vsmTargets)
+                } else {
+                    println("Rambler Enhancements: no VoiceSoundManager on this build, so the voice-sound hook was skipped.")
+                }
             }
         }
 

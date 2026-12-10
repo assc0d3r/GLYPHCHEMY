@@ -243,7 +243,9 @@ val gboardZhuyinSlideInputPatch = gboardPublicResourcePatch(
     description = "注音鍵盤支持上下滑輸入\nEnable slide-up and slide-down input on the Zhuyin keyboard.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // The pointer-owner composer this feature needs still lacks an audited English helper fingerprint
+    // for the 18.8.3 release owner (Lqmf;), so the release stays out until that audit exists.
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardAboutPageResourcePatch,
@@ -258,7 +260,9 @@ val gboardEnglishQwertySlideUppercaseTogglePatch = gboardPublicResourcePatch(
     description = "英文 QWERTY 鍵盤上滑大寫、下滑小寫\nFlick up for uppercase and flick down for lowercase on the English QWERTY keyboard. Flicking down also overrides auto-capitalization.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // Its English pointer helper has no audited fingerprint for the 18.8.3 release owner (Lqmf;), so
+    // the release stays out until that audit exists.
+    compatibleWith(gboardCompatibility18_8_1())
 
     dependsOn(
         gboardAboutPageResourcePatch,

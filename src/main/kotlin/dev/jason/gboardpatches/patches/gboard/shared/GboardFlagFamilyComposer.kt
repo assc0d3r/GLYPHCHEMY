@@ -454,6 +454,8 @@ private data class GboardFlagFamilyTransformationPlan(
                     ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationState.PATCHED
                 else -> error(
                     "Malformed or extraneous flag-family transformation before mutation: " +
+                        "${method.definingClass}->${method.name} registers=" +
+                        "${method.implementation?.registerCount}: " +
                         "receiverMoves=$receiverMoves, familyCalls=$familyCallIndices, " +
                         "returns=$returnIndices",
                 )
