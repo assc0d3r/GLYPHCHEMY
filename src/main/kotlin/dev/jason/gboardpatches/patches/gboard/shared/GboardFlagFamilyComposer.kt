@@ -291,7 +291,9 @@ internal val gboardFlagFamilyTransformation = GboardFlagFamilyTransformation { m
 private val gboardFlagFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard flag getter policies in one verified transformation.",
 ) {
-    compatibleWith(gboardCompatibility18_8And18_8_3())
+    // The 18.8.3 apply check fails this composer on the release upload, so it stops claiming that
+    // build instead of advertising a release where its transformation never installs the hooks.
+    compatibleWith(gboardCompatibility18_8_1())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
