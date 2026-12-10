@@ -33,8 +33,9 @@ function regenerateInventory(nextVersion) {
   const bundle = JSON.parse(bundleContent);
   bundle.version = nextVersion;
   bundle.download_url = `https://github.com/${process.env.GITHUB_REPOSITORY || 'assc0d3r/GLYPHCHEMY'}/releases/download/v${nextVersion}/patches-${nextVersion}.mpp`;
+  bundle.created_at = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   writeFileSync(bundleFile, JSON.stringify(bundle, null, 2) + '\n');
-  console.log(`Updated patches-bundle.json version → ${nextVersion}`);
+  console.log(`Updated patches-bundle.json version → ${nextVersion}, created_at → ${bundle.created_at}`);
 }
 
 const nextVersion = process.env.next_release_version;

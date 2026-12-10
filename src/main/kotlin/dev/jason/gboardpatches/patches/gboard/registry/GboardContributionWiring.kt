@@ -66,15 +66,6 @@ internal object GboardContributionWiring {
             unit("ai_writing_tools.flag") { arrayOf(gboardAiWritingToolsFlagValuePatch) },
             unit("ai_writing_tools.preference_observer") { arrayOf(gboardAiWritingTools1853PreferenceObserverPatch) },
         ),
-            // The bytecode half was written against 18.5.4's access-point menu and its panel
-            // contract (Lmwv/Lmsx/Lmte/Lmtc/Lpms) is gone from 18.6.3, so resolving it there can
-            // only throw and abort the whole run. Wire it only for the build target it was
-            // written for; 18.6.3 keeps the flag half, which stock code honours on its own.
-                } else {
-                    emptyArray()
-                }
-            },
-        ),
         "enable_cursor_trackpad_mode" to listOf(
             unit("enable_cursor_trackpad_mode.flag") { arrayOf(gboardCursorTrackpadFlagValuePatch) },
             unit("enable_cursor_trackpad_mode.preferences") { arrayOf(gboardCursorTrackpadPreferencePatch) },

@@ -24,6 +24,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReference
+import dev.jason.gboardpatches.patches.gboard.shared.*
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import java.util.WeakHashMap
@@ -1273,7 +1275,7 @@ private fun MutableMethod.retainHelperExceptionMetadata(body: String) {
             else -> instructionCount++
         }
     }
-    val code = checkNotNull(implementation)
+    val code = checkNotNull(getMutableImplementation())
     check(instructionCount == code.instructions.size) {
         "Helper catch label/instruction layout drift: $definingClass->$name"
     }
@@ -1290,10 +1292,10 @@ private fun MutableMethod.retainHelperExceptionMetadata(body: String) {
         }
         val exceptionType = match.groupValues[2].takeIf(String::isNotEmpty)
         code.addCatch(
-            exceptionType,
-            code.newLabelForIndex(start),
-            code.newLabelForIndex(end),
-            code.newLabelForIndex(handler),
+            ImmutableTypeReference(exceptionType!!),
+            code.instructions[start].location.addNewLabel(),
+            code.instructions[end].location.addNewLabel(),
+            code.instructions[handler].location.addNewLabel(),
         )
     }
 }
