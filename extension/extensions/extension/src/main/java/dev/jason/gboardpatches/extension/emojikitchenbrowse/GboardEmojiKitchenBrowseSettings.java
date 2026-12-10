@@ -1,14 +1,14 @@
-package dev.jason.gboardpatches.extension.emojisize;
+package dev.jason.gboardpatches.extension.emojikitchenbrowse;
 
 import android.content.SharedPreferences;
 
 import dev.jason.gboardpatches.extension.flagsettings.GboardBooleanFlagSettings;
 
-public final class GboardEmojiSizeSettings {
-    public static final String PREF_KEY_ENABLED = "pref_force_emoji_scale_supported";
-    public static final boolean DEFAULT_ENABLED = true;
+public final class GboardEmojiKitchenBrowseSettings {
+    public static final String PREF_KEY_ENABLED = "pref_emoji_kitchen_browse_enabled";
+    public static final boolean DEFAULT_ENABLED = false;
 
-    private GboardEmojiSizeSettings() {
+    private GboardEmojiKitchenBrowseSettings() {
     }
 
     public static boolean readEnabled(SharedPreferences preferences) {

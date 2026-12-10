@@ -11,10 +11,10 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
 import dev.jason.gboardpatches.patches.gboard.features.accessibilitylayout.gboardAccessibilityLayoutFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accessibilitylayout.gboardAccessibilityLayoutFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFlagValuePatch
-import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.advisor.gboardPatchAdvisorPatch
 import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardAdvancedVoiceFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.atmention.gboardAtMentionSuggestionsPatch
@@ -50,8 +50,6 @@ import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomT
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeManifestPatch
 import dev.jason.gboardpatches.patches.gboard.features.customtheme.gboardCustomThemeOfficialImportPatch
-import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomKeySoundsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardKeyEffectsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardKeyEffectsLifecyclePatch
@@ -94,8 +92,6 @@ import dev.jason.gboardpatches.patches.gboard.features.manualincognito.gboardMan
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.packagerename.applyGboardApplicationDisplayName
 import dev.jason.gboardpatches.patches.gboard.features.packagerename.isValidGboardAppDisplayName
-import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.googlecomponents.gboardRemoveGoogleComponentsPatch
@@ -381,48 +377,6 @@ val gboardBluetoothMicrophonePatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
-val gboardEmojiSizePatch = gboardPublicResourcePatch(
-    featureId = "change_emoji_size",
-    name = "Change emoji size",
-    description = "變更表情符號大小\nChange emoji size.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(
-        gboardPatchesSettingsPatch,
-        gboardEmojiSizeFeatureMarkerPatch,
-        gboardEmojiSizeFlagValuePatch,
-    )
-}
-
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
-
-
-@Suppress("unused")
-val gboardAccessPointsMenuStylePatch = gboardPublicResourcePatch(
-    featureId = "access_points_menu_style",
-    name = "Access Points menu style",
-    description = "切換新版或舊版 Access Points 選單樣式\n" +
-        "Switch between the new and legacy Access Points menu styles.",
-    // Not verified on Gboard 18.6.3: its fingerprints still resolve to the older
-    // (mitigated) binding set and the patch refuses to apply. Kept disabled by default.
-    // 18.6.3 moved the access-point menu onto Lmpq (fields p/r/k still match) but the menu
-    // panel contract (Lmte/Lmtc + Lpms body id) no longer exists, so this needs a rewrite,
-    // not a rebind. Disabled until that is done.
-        default = true,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(
-        gboardPatchesSettingsPatch,
-        gboardAccessPointsMenuFeatureMarkerPatch,
-        gboardAccessPointsMenuFlagValuePatch,
-    )
-}
-
-@Suppress("unused")
 val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
     featureId = "enable_split_keyboard",
     name = "Enable split keyboard",
@@ -454,6 +408,22 @@ val gboardAccessibilityLayoutPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardAccessibilityLayoutFeatureMarkerPatch,
         gboardAccessibilityLayoutFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardEmojiKitchenBrowsePatch = gboardPublicResourcePatch(
+    featureId = "emoji_kitchen_browse",
+    name = "Emoji Kitchen Browse",
+    description = "啟用 Emoji Kitchen 瀏覽介面\nEnable Emoji Kitchen browse interface.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardEmojiKitchenBrowseFeatureMarkerPatch,
+        gboardEmojiKitchenBrowseFlagValuePatch,
     )
 }
 
@@ -496,27 +466,6 @@ val gboardCloseProactiveSuggestionsPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardCloseProactiveSuggestionsFeatureMarkerPatch,
         gboardCloseProactiveSuggestionsFlagValuePatch,
-    )
-}
-
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
-
-
-@Suppress("unused")
-val gboardQuickInsertPatch = gboardPublicResourcePatch(
-    featureId = "quick_insert",
-    name = "Quick Insert",
-    description = "啟用快速插入面板與工具列入口\n" +
-        "Enable the Quick Insert panel and toolbar access point.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(
-        gboardPatchesSettingsPatch,
-        gboardQuickInsertFeatureMarkerPatch,
-        gboardQuickInsertFlagValuePatch,
     )
 }
 
@@ -1224,13 +1173,10 @@ object GboardPublishedPatchCatalog {
         gboardSamsungSpacebarGesturesPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
-        gboardEmojiSizePatch,
-        gboardAccessPointsMenuStylePatch,
         gboardSplitKeyboardPatch,
         gboardAccessibilityLayoutPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,
-        gboardQuickInsertPatch,
         gboardZhuyinQuickTraditionalSimplifiedTogglePatch,
         gboardCustomSymbolsPatch,
         gboardRoundedKeyboardPatch,

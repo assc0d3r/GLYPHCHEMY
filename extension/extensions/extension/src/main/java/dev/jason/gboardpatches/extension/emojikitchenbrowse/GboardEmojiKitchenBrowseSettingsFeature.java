@@ -1,4 +1,4 @@
-package dev.jason.gboardpatches.extension.emojisize;
+package dev.jason.gboardpatches.extension.emojikitchenbrowse;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -9,42 +9,42 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailabili
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
-public final class GboardEmojiSizeSettingsFeature
+public final class GboardEmojiKitchenBrowseSettingsFeature
         extends GboardBooleanFlagSettingsFeature {
-    public GboardEmojiSizeSettingsFeature(Context context) {
+    public GboardEmojiKitchenBrowseSettingsFeature(Context context) {
         super(
-                GboardPatchesFeatureAvailability.FEATURE_EMOJI_SIZE,
-                text(context, R.string.gboard_patches_emoji_size_title),
-                "",
-                text(context, R.string.gboard_patches_emoji_size_title),
+                GboardPatchesFeatureAvailability.FEATURE_EMOJI_KITCHEN_BROWSE,
+                text(context, R.string.gboard_patches_emoji_kitchen_browse_title),
+                text(context, R.string.gboard_patches_emoji_kitchen_browse_summary),
+                text(context, R.string.gboard_patches_emoji_kitchen_browse_title),
                 text(context, R.string.gboard_patches_header_badge),
                 text(context, R.string.gboard_patches_flag_patch_error_title),
                 text(context, R.string.gboard_patches_flag_patch_error_summary),
                 text(context, R.string.gboard_patches_flag_patch_section_feature),
                 new GboardPatchesSettingsContract.PreviewSpec(
-                        text(context, R.string.gboard_patches_emoji_size_title),
+                        text(context, R.string.gboard_patches_emoji_kitchen_browse_title),
                         "",
                         GboardPatchesSettingsContract.PreviewLayout.STACKED,
                         new GboardPatchesSettingsContract.PreviewImage(
-                                "settings-previews/emojisize/05_emoji_size_setting.jpg",
+                                "settings-previews/emojikitchenbrowse/emoji_kitchen_browse.png",
                                 text(context,
-                                        R.string.gboard_patches_emoji_size_preview_setting))),
+                                        R.string.gboard_patches_emoji_kitchen_browse_preview_setting))),
                 new SettingsStore() {
                     @Override
                     public void ensureDefault(SharedPreferences preferences) {
-                        GboardEmojiSizeSettings.ensureDefault(preferences);
+                        GboardEmojiKitchenBrowseSettings.ensureDefault(preferences);
                     }
 
                     @Override
                     public boolean readEnabled(SharedPreferences preferences) {
-                        return GboardEmojiSizeSettings.readEnabled(preferences);
+                        return GboardEmojiKitchenBrowseSettings.readEnabled(preferences);
                     }
 
                     @Override
                     public boolean writeEnabled(
                             SharedPreferences preferences,
                             boolean enabled) {
-                        return GboardEmojiSizeSettings.writeEnabled(preferences, enabled);
+                        return GboardEmojiKitchenBrowseSettings.writeEnabled(preferences, enabled);
                     }
                 });
     }

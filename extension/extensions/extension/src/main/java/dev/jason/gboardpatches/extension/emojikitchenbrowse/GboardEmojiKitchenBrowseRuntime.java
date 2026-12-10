@@ -1,16 +1,16 @@
-package dev.jason.gboardpatches.extension.emojisize;
+package dev.jason.gboardpatches.extension.emojikitchenbrowse;
 
 import android.content.SharedPreferences;
 
 import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
 
-public final class GboardEmojiSizeRuntime {
-    private GboardEmojiSizeRuntime() {
+public final class GboardEmojiKitchenBrowseRuntime {
+    private GboardEmojiKitchenBrowseRuntime() {
     }
 
     public static Object applyOverriddenFlagValue(String flagName, Object stockResult) {
         try {
-            if (!GboardEmojiSizePolicy.EMOJI_SCALE_SUPPORTED_FLAG.equals(flagName)
+            if (!GboardEmojiKitchenBrowsePolicy.EMOJI_KITCHEN_BROWSE_FLAG.equals(flagName)
                     || !Boolean.FALSE.equals(stockResult)) {
                 return stockResult;
             }
@@ -27,9 +27,9 @@ public final class GboardEmojiSizeRuntime {
             String flagName,
             Object stockResult,
             SharedPreferences preferences) {
-        return GboardEmojiSizePolicy.maybeForce(
+        return GboardEmojiKitchenBrowsePolicy.maybeForceFlag(
                 flagName,
                 stockResult,
-                GboardEmojiSizeSettings.readEnabled(preferences));
+                GboardEmojiKitchenBrowseSettings.readEnabled(preferences));
     }
 }
