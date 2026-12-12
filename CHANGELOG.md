@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+### Features
+
+* **gboard:** port GboardSamsung v4.24.0 DELTA patches for 18.8.3 ([f2c83f3](https://github.com/assc0d3r/GLYPHCHEMY/commit/f2c83f351272290f1216cca5c19fbe57a9cf5100))
+
 ## [1.3.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.2.0...v1.3.0) (2026-12-12)
 
 ### Features
