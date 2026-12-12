@@ -910,6 +910,22 @@
       "options": []
     },
     {
+      "name": "Rambler AI Write & Saved Prompts",
+      "description": "Fixes Gboard's AI Write (Writing Tools V2) prompt and <DRAFT> recovery, adds a quick-tap saved prompts bar above Describe your edit, and lets you choose which saved prompts and built-in styles appear on the AI Rewrite bar. Requires Rambler voice typing.",
+      "use": true,
+      "dependencies": [
+        "Rambler voice typing"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Rambler Contact Names",
       "description": "Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
       "use": true,
