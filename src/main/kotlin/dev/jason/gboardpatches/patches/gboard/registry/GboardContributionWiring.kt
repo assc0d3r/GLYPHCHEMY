@@ -34,6 +34,7 @@ import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpa
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsDeltaPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.zhuyinslide.gboardZhuyinSlidePointerAnchorPatch
 import dev.jason.gboardpatches.patches.gboard.features.zhuyinslide.gboardZhuyinSlideSoftKeyPatch
@@ -180,6 +181,9 @@ internal object GboardContributionWiring {
         "second_toolbar_row" to listOf(
             unit("second_toolbar_row.lifecycle") {
                 arrayOf(gboardSecondToolbarLifecyclePatch)
+            },
+            unit("second_toolbar_row.toolbar_round_chips_delta") {
+                arrayOf(gboardToolbarRoundChipsDeltaPatch)
             },
         ),
         "zhuyin_quick_traditional_simplified_toggle" to listOf(

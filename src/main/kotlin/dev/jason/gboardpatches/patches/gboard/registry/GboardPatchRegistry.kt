@@ -143,6 +143,7 @@ import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpa
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsDeltaPatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowPanelLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.toprowswipe.gboardTopRowSwipeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFeatureMarkerPatch
@@ -591,6 +592,7 @@ val gboardSecondToolbarRowPatch = gboardDirectResourcePatch(
         gboardPatchesSettingsPatch,
         gboardSecondToolbarFeatureMarkerPatch,
         gboardSecondToolbarLifecyclePatch,
+        gboardToolbarRoundChipsDeltaPatch,
         gboardAccessPointContributions1803Patch,
     )
 }

@@ -150,6 +150,8 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SPACEBAR_GESTURE_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/spacebargesture/GboardSpacebarGlobeKeyRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
     SPACEBAR_CHEVRON_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/spacebargesture/GboardSpacebarChevronRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
     TOOLBAR_ROUND_CHIPS_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_CREATE_CHIP_DRAWABLE("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->createSecondToolbarChipDrawable(Landroid/content/Context;IZ)Landroid/graphics/drawable/Drawable;"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_SAMPLE_RENDERED_COLOR("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->sampleRenderedColor(Landroid/view/View;)I"),
     SWIPE_DISMISS_RUNTIME_ON_HEADER_TOUCH("Ldev/jason/gboardpatches/extension/swipedismiss/GboardSwipeDismissRuntime;->onHeaderTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z"),
     SWIPE_LEFT_DELETE_RUNTIME_CAPTURE_KEY("Ldev/custom/gboardpatches/keyboard/SwipeLeftDeleteRuntime;->captureKey(Ljava/lang/Object;)V"),
     SWIPE_LEFT_DELETE_RUNTIME_HANDLE_TOUCH("Ldev/custom/gboardpatches/keyboard/SwipeLeftDeleteRuntime;->handleTouch(Ljava/lang/Object;Landroid/view/MotionEvent;I)Z"),
