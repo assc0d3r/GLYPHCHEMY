@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.1.0...v1.2.0) (2026-12-12)
+
+### Features
+
+* add Mic During Call patch from PixelBoard-Pro ([ebf4a08](https://github.com/assc0d3r/GLYPHCHEMY/commit/ebf4a08ecf726895a4fa2fae61f40ead9aa12107))
+
 ## [1.1.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.0.71...v1.1.0) (2026-12-10)
 
 ### Features
