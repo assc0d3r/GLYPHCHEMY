@@ -40,7 +40,8 @@ GROUPS = [
         "Samsung Spacebar Gestures", "Swipe Right to Undo",
         "Custom Key Sounds", "Custom Symbols", "Learn typed words", "Smooth Suggestion Animations",
     "Expressive Keyboard (Beta)", "Favemoji", "Swipe Selection",
-    ]),
+            "Selection Caps Cycling",
+        ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
         "Rambler stop after silence", "Rambler voice typing", "Rambler Custom Endpoint", "Advanced Voice Typing",
@@ -65,7 +66,8 @@ GROUPS = [
         "Zhuyin Bottom Row Key Sizes", "Zhuyin Quick Traditional/Simplified Toggle", "Zhuyin Slide Input",
         "Emoji Key On Right", "iOS QWERTY layout", "iOS flick layout", "Space bar row height",
     "Hide Long-Press Accents", "Vietnamese Tone Style", "Emoji Kitchen Browse",
-    ]),
+                "Emoji Frequent Enhancements", "Emoji Search Fallback", "Disable GIFs & Stickers",
+            ]),
     ("🛡️ Settings, controls & privacy", "Package identity, branding, app profiles, settings access, system integration and permission controls.", [
         "Change package name", "Custom branding", "Access Points menu style", "Crash reporter (debug)",
         "Developer options", "Patch Conflict & Synergy Advisor",

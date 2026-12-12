@@ -13,6 +13,10 @@ import dev.jason.gboardpatches.patches.gboard.features.accessibilitylayout.gboar
 import dev.jason.gboardpatches.patches.gboard.features.accessibilitylayout.gboardAccessibilityLayoutFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.emojienhancements.gboardEmojiFrequentPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojienhancements.gboardEmojiSearchFallbackPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.advisor.gboardPatchAdvisorPatch
@@ -119,6 +123,7 @@ import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFroste
 import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.expressivelook.gboardExpressiveLookPatch
+import dev.jason.gboardpatches.patches.gboard.features.selectioncaps.gboardSelectionCapsPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
@@ -446,6 +451,23 @@ val gboardEmojiKitchenBrowsePatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardEmojiKitchenBrowseFeatureMarkerPatch,
         gboardEmojiKitchenBrowseFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardDisableGifsStickersPatch = gboardPublicResourcePatch(
+    featureId = "disable_gifs_stickers",
+    name = "Disable GIFs & Stickers",
+    description = "禁用 Gboard 表情面板中的 GIF 和貼圖選項卡\n" +
+        "Disable GIFs and Stickers tabs in the Gboard emoji panel.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardDisableGifsStickersFeatureMarkerPatch,
+        gboardDisableGifsStickersFlagValuePatch,
     )
 }
 
@@ -1285,6 +1307,7 @@ object GboardPublishedPatchCatalog {
         gboardSmoothSuggestionAnimationsPatch,
         gboardExpressiveKeyboardPatch,
         gboardExpressiveLookPatch,
+        gboardSelectionCapsPatch,
         gboardIosQwertyLayoutPublicPatch,
         gboardIosFlickLayoutPublicPatch,
         gboardImmersiveKeyboardPublicPatch,
@@ -1328,6 +1351,9 @@ object GboardPublishedPatchCatalog {
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
         gboardEmojiKitchenBrowsePatch,
+        gboardDisableGifsStickersPatch,
+        gboardEmojiFrequentPatch,
+        gboardEmojiSearchFallbackPatch,
         gboardSwipeSelectionPatch,
         gboardFavemojiPatch,
         gboardCustomSettingsPatch,

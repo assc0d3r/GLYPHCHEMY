@@ -772,7 +772,38 @@
                                            ]
                      },
                      {
-                         "feature_id":  "editing_access_points",
+                                                                            "feature_id":  "disable_gifs_stickers",
+                                                                            "public_patch_name":  "Disable GIFs & Stickers",
+                                                                            "feature_marker":  "dev.jason.gboardpatches.feature.disable_gifs_stickers",
+                                                                            "target_family_ids":  [
+                                                                                                      "disablegifsstickers",
+                                                                                                      "flag.reader"
+                                                                                                  ],
+                                                                            "migration_scope":  "version-sensitive",
+                                                                            "consumer_files":  [
+                                                                                                   "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/disablegifsstickers/GboardDisableGifsStickersFeatureMarkerPatch.kt",
+                                                                                                   "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/disablegifsstickers/GboardDisableGifsStickersFlagValuePatch.kt",
+                                                                                                   "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt",
+                                                                                                   "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/GboardFlagFamilyComposer.kt"
+                                                                                               ],
+                                                                            "contributions":  [
+                                                                                                  {
+                                                                                                      "contribution_id":  "disable_gifs_stickers.flag",
+                                                                                                      "anchor_family_id":  "flag_bool_getter",
+                                                                                                      "phase":  "after_stock_result",
+                                                                                                      "order":  650,
+                                                                                                      "required_bindings":  [
+                                                                                                                                "flag_bool_getter",
+                                                                                                                                "flag_name_field"
+                                                                                                                            ],
+                                                                                                      "runtime_calls":  [
+                                                                                                                            "DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE"
+                                                                                                                        ]
+                                                                                                  }
+                                                                                              ]
+                                                                        },
+                                                                        {
+                                                                            "feature_id":  "editing_access_points",
                          "public_patch_name":  "Toolbar Editing Buttons",
                          "feature_marker":  "dev.jason.gboardpatches.feature.editing_access_points",
                          "target_family_ids":  [

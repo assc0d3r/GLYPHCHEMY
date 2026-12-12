@@ -155,6 +155,11 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
+    DISABLE_GIFS_STICKERS(
+        1630,
+        RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
     ;
 
     val spec: GboardFlagFamilyFeatureSpec

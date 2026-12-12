@@ -6,6 +6,7 @@ import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmis
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadPreferencePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingTools1853PreferenceObserverPatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardZhuyinCustomSymbolsCorpusPatch
@@ -73,7 +74,10 @@ internal object GboardContributionWiring {
                 "emoji_kitchen_browse" to listOf(
                     unit("emoji_kitchen_browse.flag") { arrayOf(gboardEmojiKitchenBrowseFlagValuePatch) },
                 ),
-                "advanced_voice_typing" to listOf(
+                                "disable_gifs_stickers" to listOf(
+                                    unit("disable_gifs_stickers.flag") { arrayOf(gboardDisableGifsStickersFlagValuePatch) },
+                                ),
+                                "advanced_voice_typing" to listOf(
             unit("advanced_voice_typing.flag") {
                 arrayOf(gboardAdvancedVoiceFlagValuePatch)
             },
