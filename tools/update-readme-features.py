@@ -45,7 +45,7 @@ GROUPS = [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
         "Rambler stop after silence", "Rambler voice typing", "Rambler Custom Endpoint", "Advanced Voice Typing",
         "Use Bluetooth Microphone", "Auto unblock microphone", "Dictation filler cleaner", "Rambler Waveform Animation", "Rambler Contact Names",
-        "Rambler Bangla Phonetic & Multilingual Engine",
+            "Rambler Bangla Phonetic & Multilingual Engine", "Mic During Call",
     ]),
     ("✍️ Writing, language & text tools", "Writing assistance, scan-to-text, autofill, grammar, smart suggestions and translation behaviour.", [
         "AI Writing Tools", "Enable OCR / Scan Text", "Enable Inline Autofill Suggestions", "Grammar Checker",
