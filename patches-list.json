@@ -1840,6 +1840,20 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Material 3 Expressive Look",
+      "description": "M3 Expressive sunburst/4-leaf clover toolbar + spring physics. Styles header keys, companion widget, key press scale, and popup entrance.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

@@ -118,6 +118,7 @@ import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFroste
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.expressivelook.gboardExpressiveLookPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
@@ -1283,6 +1284,7 @@ object GboardPublishedPatchCatalog {
         gboardCustomKeySoundsPatch,
         gboardSmoothSuggestionAnimationsPatch,
         gboardExpressiveKeyboardPatch,
+        gboardExpressiveLookPatch,
         gboardIosQwertyLayoutPublicPatch,
         gboardIosFlickLayoutPublicPatch,
         gboardImmersiveKeyboardPublicPatch,

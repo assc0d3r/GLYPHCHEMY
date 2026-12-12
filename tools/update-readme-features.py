@@ -28,7 +28,7 @@ GROUPS = [
         "AMOLED dark keyboard", "Key Shape Selection", "Frosted Glass", "G Logo on Spacebar", "Custom Theme",
         "Change emoji size", "Glass Panel", "Glass Press Effect", "Immersive Keyboard", "Theme Follows Dark Mode",
         "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects",
-        "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel",
+            "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel", "Material 3 Expressive Look",
     ]),
     ("⌨️ Typing, editing & suggestions", "Gesture typing, deletion controls, candidate handling, haptics and text-entry behaviour.", [
         "Backspace Repeat Haptic Feedback", "Multilingual Suggestion", "Close Proactive Suggestions",
