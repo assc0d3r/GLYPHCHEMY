@@ -245,7 +245,7 @@ val gboardZhuyinSlideInputPatch = gboardPublicResourcePatch(
 ) {
     // The pointer-owner composer this feature needs still lacks an audited English helper fingerprint
     // for the 18.8.3 release owner (Lqmf;), so the release stays out until that audit exists.
-    compatibleWith(gboardCompatibility18_8_1())
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardAboutPageResourcePatch,
@@ -262,7 +262,7 @@ val gboardEnglishQwertySlideUppercaseTogglePatch = gboardPublicResourcePatch(
 ) {
     // Its English pointer helper has no audited fingerprint for the 18.8.3 release owner (Lqmf;), so
     // the release stays out until that audit exists.
-    compatibleWith(gboardCompatibility18_8_1())
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardAboutPageResourcePatch,

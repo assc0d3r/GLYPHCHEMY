@@ -35,9 +35,9 @@
     <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.3.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-131-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-125-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/MANIFEST-1.5.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-133-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-127-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-6-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
@@ -97,10 +97,10 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **7 / 131 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **131 / 131 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **131 / 131 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **129 / 131 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **8 / 133 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **133 / 133 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **133 / 133 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **129 / 133 patches** |
 <!-- PATCH-COMPAT:END -->
 
 > [!NOTE]
@@ -243,7 +243,7 @@ Generated from every package/build pair in `compatiblePackages`; coverage counts
 ## Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.3.0` · **131 patches** · **125 ON by default** · **6 OFF by default**
+**Manifest:** `1.5.0` · **133 patches** · **127 ON by default** · **6 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -347,6 +347,7 @@ Writing assistance, scan-to-text, autofill, grammar, smart suggestions and trans
 | **Remove Translate Limit** | 🟢 **ON** | Removes the character limit for inline translation. |
 | **Field adaptation** | 🟢 **ON** | Adjusts suggestions and auto-correct to the field being edited (search, URL, email, password, code). Key size and glide sensitivity are not touched. |
 | **Inline Suggestions Override Layer** | 🟠 **OFF** | Add the GboardFlagOverrideLayer check for inline suggestions flag resolution. |
+| **Rambler AI Write & Saved Prompts** | 🟢 **ON** | Fixes Describe your edit, adds one-tap saved prompts to both AI Write panels, and lets you show or hide built-in styles on the AI Rewrite bar. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
 
 ### 📋 Clipboard, toolbar & productivity
 
@@ -426,6 +427,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Suggested Settings** | 🟢 **ON** | Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks. |
 | **Install a Copy** | 🟢 **ON** | Installs this Gboard next to the original one. **Options:** 2 configurable options in Morphe. |
 | **Restart Indicator Counter & Teal Highlight Dots** | 🟠 **OFF** | Track auto-restart on all trackable settings rows and add teal highlight dots for new/changed settings. |
+| **Custom Settings** | 🟢 **ON** | Adds the GboardTweaks controls to the Gboard Patches settings: Swipe Selection, Favemoji, Emoji Picker Columns, Hide Undo/Redo Suggestions and the 0-9 digit snippets. Applies the undo_max_chunk and emoji_picker_columns flag overrides. |
 <!-- PATCH-FEATURES:END -->
 
 ---

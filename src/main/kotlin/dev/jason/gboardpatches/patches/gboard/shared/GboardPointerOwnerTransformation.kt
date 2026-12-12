@@ -435,11 +435,6 @@ private val POINTER_RUNTIME_CALLS_BY_FEATURE = mapOf(
 private val gboardPointerOwnerComposerPatch = bytecodePatch(
     description = "Compose the admitted Gboard pointer-owner transformations in a verified order.",
 ) {
-<<<<<<< HEAD
-=======
-    // The release renamed the owner (`Lagyw;` -> `Lqmf;`) and the dispatcher (`Lagyx;` -> `Lqmg;`), so
-    // it resolves through GBOARD_POINTER_18_8_3_RELEASE instead of the 18.8 table.
->>>>>>> b545ca391 (fix(gboard): resolve the flag, pointer and Rambler chains on the 18.8.3 release)
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
 

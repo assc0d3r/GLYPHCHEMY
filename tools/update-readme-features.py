@@ -54,6 +54,7 @@ GROUPS = [
         "Inline Suggestions", "Remove Translate Limit", "Field adaptation",
         "Rambler Bangla Lite Script Policy",
         "Inline Suggestions Override Layer",
+        "Rambler AI Write & Saved Prompts",
     ]),
     ("📋 Clipboard, toolbar & productivity", "Clipboard controls, toolbar actions, quick insertion, local file transfer, scripts, backup and automation.", [
         "Enter Key Tasker Event", "Web Clipboard", "Toolbar Editing Buttons", "Backup & Restore",
@@ -78,6 +79,7 @@ GROUPS = [
         "Remove Extra Files", "Remove Permissions", "Remove Google components", "Key Mapper Watchdog", "Per-app profiles",
         "Hidden Flags Override", "Suggested Settings", "Install a Copy",
         "Restart Indicator Counter & Teal Highlight Dots",
+        "Custom Settings",
     ]),
 ]
 
