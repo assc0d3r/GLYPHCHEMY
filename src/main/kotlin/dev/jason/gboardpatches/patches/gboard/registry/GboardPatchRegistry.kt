@@ -45,6 +45,7 @@ import dev.zioyre.ramblercustomendpoint.patches.ramblerCustomEndpointResourcePat
 import dev.abotmaker.ramblerenhancements.patches.ramblerWaveformAnimationPatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerContactNamesPatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerProductivityToolsPatch
+import dev.abotmaker.ramblerenhancements.patches.ramblerWritingToolsPatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerToolbarExtrasPatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerAtMentionSuggestionsPatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerSharedExtensionPatch
@@ -56,6 +57,7 @@ import dev.abotmaker.ramblerenhancements.patches.ramblerContactNamesResourcePatc
 import dev.abotmaker.ramblerenhancements.patches.ramblerCursorEditingResourcePatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerAppContextResourcePatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerProductivityToolsResourcePatch
+import dev.abotmaker.ramblerenhancements.patches.ramblerWritingToolsResourcePatch
 import dev.abotmaker.ramblerenhancements.patches.gboardClipboardReorderPatch
 import dev.abotmaker.ramblerenhancements.patches.gboardHiddenFlagsOverridePatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
@@ -183,6 +185,9 @@ import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardT
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipeselection.gboardSwipeSelectionLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.favemoji.gboardFavemojiLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsEmojiColumnsFlagPatch
+import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsUndoFlagPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1301,24 +1306,25 @@ val gboardFavemojiPatch = gboardDirectResourcePatch(
     )
 }
 
-// Ported from leverageinventions/GboardTweaks (v1.0.47, GPL-3.0).
-// Adds Custom Settings entry in Gboard Settings and 3 Phenotype flag overrides
-// (undo_max_chunk, undo_suppress_app_pattern, emoji_picker_columns). Flag overrides are routed
-// through GboardFlagFamilyComposer; the settings-activity interception bytecode patch is
-// pending implementation.
+// Ported from leverageinventions/GboardTweaks (v1.0.52, GPL-3.0).
+// Adds the Custom Settings controls to the Gboard Patches settings host and routes the two
+// Phenotype flag overrides (undo_max_chunk, emoji_picker_columns) through the audited
+// GboardFlagFamilyComposer hook. undo_suppress_app_pattern was dropped upstream in v1.0.48.
 @Suppress("unused")
-val gboardCustomSettingsPatch = gboardPublicResourcePatch(
-    featureId = "custom_settings",
+val gboardCustomSettingsPatch = gboardDirectResourcePatch(
     name = "Custom Settings",
-    description = "Adds a Custom Settings entry in Gboard Settings and applies 3 Phenotype flag " +
-        "overrides: undo_max_chunk, undo_suppress_app_pattern, emoji_picker_columns. " +
-        "Requires Gboard Patches settings host.",
+    description = "Adds the GboardTweaks controls to the Gboard Patches settings: Swipe Selection, " +
+        "Favemoji, Emoji Picker Columns, Hide Undo/Redo Suggestions and the 0-9 digit snippets. " +
+        "Applies the undo_max_chunk and emoji_picker_columns flag overrides.",
     default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
+        gboardCustomSettingsFeatureMarkerPatch,
+        gboardCustomSettingsUndoFlagPatch,
+        gboardCustomSettingsEmojiColumnsFlagPatch,
     )
 }
 
@@ -1400,6 +1406,7 @@ object GboardPublishedPatchCatalog {
         ramblerWaveformAnimationPatch,
         ramblerContactNamesPatch,
         ramblerProductivityToolsPatch,
+        ramblerWritingToolsPatch,
         ramblerToolbarExtrasPatch,
         ramblerAtMentionSuggestionsPatch,
         gboardClipboardReorderPatch,
