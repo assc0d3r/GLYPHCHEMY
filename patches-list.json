@@ -1910,6 +1910,62 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Edge-to-Edge Keyboard Padding",
+      "description": "Apply user setting value for edge_to_edge_keyboard flag after stock getter result.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Inline Suggestions Override Layer",
+      "description": "Add the GboardFlagOverrideLayer check for inline suggestions flag resolution.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Restart Indicator Counter & Teal Highlight Dots",
+      "description": "Track auto-restart on all trackable settings rows and add teal highlight dots for new/changed settings.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Text Shortcut Quick-Add Return to App",
+      "description": "Add finishOnDismiss support so text shortcut quick-add returns to the calling app.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

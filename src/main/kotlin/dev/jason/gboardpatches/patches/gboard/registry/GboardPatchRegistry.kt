@@ -15,6 +15,8 @@ import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboard
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.edge_to_edge_padding.gboardEdgeToEdgeKeyboardFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.edge_to_edge_padding.gboardEdgeToEdgeKeyboardFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojienhancements.gboardEmojiFrequentPatch
 import dev.jason.gboardpatches.patches.gboard.features.emojienhancements.gboardEmojiSearchFallbackPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFeatureMarkerPatch
@@ -93,6 +95,7 @@ import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardGramma
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardGrammarCheckerFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsOverrideLayerMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardKeyShapeSelectionFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardKeyShapeSelectionFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.lanftp.gboardLanFtpFeatureMarkerPatch
@@ -126,6 +129,7 @@ import dev.jason.gboardpatches.patches.gboard.features.expressivelook.gboardExpr
 import dev.jason.gboardpatches.patches.gboard.features.selectioncaps.gboardSelectionCapsPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.settings.gboardNewSettingsHighlightPatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardAccessPointPatch
@@ -472,13 +476,66 @@ val gboardDisableGifsStickersPatch = gboardPublicResourcePatch(
     )
 }
 
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
+@Suppress("unused")
+val gboardEdgeToEdgeKeyboardPatch = gboardPublicResourcePatch(
+    featureId = "edge_to_edge_padding",
+    name = "Edge-to-Edge Keyboard Padding",
+    description = "Apply user setting value for edge_to_edge_keyboard flag after stock getter result.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
 
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardEdgeToEdgeKeyboardFeatureMarkerPatch,
+        gboardEdgeToEdgeKeyboardFlagValuePatch,
+    )
+}
 
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
+@Suppress("unused")
+val gboardInlineSuggestionsOverrideLayerPatch = gboardPublicResourcePatch(
+    featureId = "inline_suggestions",
+    name = "Inline Suggestions Override Layer",
+    description = "Add the GboardFlagOverrideLayer check for inline suggestions flag resolution.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
 
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardInlineSuggestionsOverrideLayerMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardTextShortcutsPatch = gboardPublicResourcePatch(
+    featureId = "text_shortcuts",
+    name = "Text Shortcut Quick-Add Return to App",
+    description = "Add finishOnDismiss support so text shortcut quick-add returns to the calling app.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardTextShortcutsFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardRestartIndicatorPatch = gboardPublicResourcePatch(
+    featureId = "restart_indicator",
+    name = "Restart Indicator Counter & Teal Highlight Dots",
+    description = "Track auto-restart on all trackable settings rows and add teal highlight dots for new/changed settings.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardNewSettingsHighlightPatch,
+    )
+}
 
 @Suppress("unused")
 val gboardAccessPointCountPatch = gboardPublicResourcePatch(
@@ -1354,6 +1411,10 @@ object GboardPublishedPatchCatalog {
         gboardDictationCleanerPatch,
         gboardEmojiKitchenBrowsePatch,
         gboardDisableGifsStickersPatch,
+        gboardEdgeToEdgeKeyboardPatch,
+        gboardInlineSuggestionsOverrideLayerPatch,
+        gboardTextShortcutsPatch,
+        gboardRestartIndicatorPatch,
         gboardEmojiFrequentPatch,
         gboardEmojiSearchFallbackPatch,
         gboardSwipeSelectionPatch,

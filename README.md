@@ -35,10 +35,10 @@
     <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.3.0--SNAPSHOT-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-127-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/MANIFEST-1.3.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-131-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
   <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-125-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-2-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-6-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -97,10 +97,10 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **7 / 127 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **127 / 127 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **127 / 127 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **125 / 127 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **7 / 131 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **131 / 131 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **131 / 131 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **129 / 131 patches** |
 <!-- PATCH-COMPAT:END -->
 
 > [!NOTE]
@@ -243,7 +243,7 @@ Generated from every package/build pair in `compatiblePackages`; coverage counts
 ## Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.3.0-SNAPSHOT` · **127 patches** · **125 ON by default** · **2 OFF by default**
+**Manifest:** `1.3.0` · **131 patches** · **125 ON by default** · **6 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -274,6 +274,7 @@ Theme creation, key styling, blur, transparency, animated feedback and keyboard 
 | **Key Press Visual Effects** | 🟢 **ON** | Add layered keyboard-underlay and keycap visual effects with customizable palettes. |
 | **Rounded Keyboard Panel** | 🟢 **ON** | Adjust keyboard panel corner radii, with per-corner radius control. |
 | **Material 3 Expressive Look** | 🟢 **ON** | M3 Expressive sunburst/4-leaf clover toolbar + spring physics. Styles header keys, companion widget, key press scale, and popup entrance. |
+| **Edge-to-Edge Keyboard Padding** | 🟠 **OFF** | Apply user setting value for edge_to_edge_keyboard flag after stock getter result. |
 
 ### ⌨️ Typing, editing & suggestions
 
@@ -345,6 +346,7 @@ Writing assistance, scan-to-text, autofill, grammar, smart suggestions and trans
 | **Inline Suggestions** | 🟢 **ON** | Enables Gboard Text correction → Smart Compose. |
 | **Remove Translate Limit** | 🟢 **ON** | Removes the character limit for inline translation. |
 | **Field adaptation** | 🟢 **ON** | Adjusts suggestions and auto-correct to the field being edited (search, URL, email, password, code). Key size and glide sensitivity are not touched. |
+| **Inline Suggestions Override Layer** | 🟠 **OFF** | Add the GboardFlagOverrideLayer check for inline suggestions flag resolution. |
 
 ### 📋 Clipboard, toolbar & productivity
 
@@ -375,6 +377,7 @@ Clipboard controls, toolbar actions, quick insertion, local file transfer, scrip
 | **Toolbar ID Admission** | 🟢 **ON** | Admits Flexboard's toolbar button ids into Gboard's allowed-set array. |
 | **Toolbar Text Action Buttons** | 🟢 **ON** | Add Select all, Copy and Paste buttons to the toolbar. **Requires:** `Toolbar ID Admission`, `Toolbar Text Action Service Capture`. |
 | **Toolbar Text Action Service Capture** | 🟢 **ON** | Bind Gboard's InputMethodService instance to the extension so toolbar text actions can operate on the current input connection, and release it when the service is destroyed. |
+| **Text Shortcut Quick-Add Return to App** | 🟠 **OFF** | Add finishOnDismiss support so text shortcut quick-add returns to the calling app. |
 
 ### 🌐 Layouts, languages & emoji
 
@@ -422,6 +425,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Hidden Flags Override** | 🟢 **ON** | Applies curated Gboard 18.5.4 hidden/beta flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4. |
 | **Suggested Settings** | 🟢 **ON** | Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks. |
 | **Install a Copy** | 🟢 **ON** | Installs this Gboard next to the original one. **Options:** 2 configurable options in Morphe. |
+| **Restart Indicator Counter & Teal Highlight Dots** | 🟠 **OFF** | Track auto-restart on all trackable settings rows and add teal highlight dots for new/changed settings. |
 <!-- PATCH-FEATURES:END -->
 
 ---

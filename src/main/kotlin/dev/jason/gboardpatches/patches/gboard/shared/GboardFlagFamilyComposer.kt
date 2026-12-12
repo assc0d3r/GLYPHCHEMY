@@ -48,7 +48,7 @@ internal enum class GboardFlagFamilyFeature(
     INLINE_SUGGESTIONS(
         30,
         RuntimeCallId.INLINE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+        GboardFlagFamilyArgumentShape.RECEIVER_AND_RESULT,
     ),
     KEY_SHAPE_SELECTION(
         40,
@@ -158,6 +158,11 @@ internal enum class GboardFlagFamilyFeature(
     DISABLE_GIFS_STICKERS(
         1630,
         RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    EDGE_TO_EDGE_KEYBOARD(
+        1700,
+        RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ;
@@ -784,12 +789,20 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
             RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
             registers,
         )
+    RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
     RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
+        registers,
+    )
+    RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
     RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE -> RuntimeCallEmitter.invoke(
@@ -866,8 +879,10 @@ private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
     RuntimeCallId.CLIPBOARD_CONTENT_LIMIT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+    RuntimeCallId.DISABLE_GIFS_STICKERS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.EDGE_TO_EDGE_KEYBOARD_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.GRAMMAR_CHECKER_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.INLINE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,

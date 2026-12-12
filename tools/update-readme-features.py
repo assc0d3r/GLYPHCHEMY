@@ -29,6 +29,7 @@ GROUPS = [
         "Change emoji size", "Glass Panel", "Glass Press Effect", "Immersive Keyboard", "Theme Follows Dark Mode",
         "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects",
             "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel", "Material 3 Expressive Look",
+            "Edge-to-Edge Keyboard Padding",
     ]),
     ("⌨️ Typing, editing & suggestions", "Gesture typing, deletion controls, candidate handling, haptics and text-entry behaviour.", [
         "Backspace Repeat Haptic Feedback", "Multilingual Suggestion", "Close Proactive Suggestions",
@@ -52,6 +53,7 @@ GROUPS = [
         "AI Writing Tools", "Enable OCR / Scan Text", "Enable Inline Autofill Suggestions", "Grammar Checker",
         "Inline Suggestions", "Remove Translate Limit", "Field adaptation",
         "Rambler Bangla Lite Script Policy",
+        "Inline Suggestions Override Layer",
     ]),
     ("📋 Clipboard, toolbar & productivity", "Clipboard controls, toolbar actions, quick insertion, local file transfer, scripts, backup and automation.", [
         "Enter Key Tasker Event", "Web Clipboard", "Toolbar Editing Buttons", "Backup & Restore",
@@ -60,6 +62,7 @@ GROUPS = [
         "Clipboard Drag-to-Reorder", "Clean clipboard links", "Simple Calculator", "Rambler Productivity Tools",
         "Rambler Toolbar & Revert Extras", "Toolbar Hotkeys", "Toolbar Hotkeys Resources", "Toolbar ID Admission",
         "Toolbar Text Action Buttons", "Toolbar Text Action Service Capture",
+        "Text Shortcut Quick-Add Return to App",
     ]),
     ("🌐 Layouts, languages & emoji", "Keyboard layouts, accessibility, language-specific controls and emoji-panel arrangement.", [
         "Emojis, stickers & GIFs Tab Order", "Enable accessibility layout", "Enable split keyboard",
@@ -74,6 +77,7 @@ GROUPS = [
         "Settings Homepage Override", "Block App Hijacking", "Disable Cloud Backup", "Disable Play Services",
         "Remove Extra Files", "Remove Permissions", "Remove Google components", "Key Mapper Watchdog", "Per-app profiles",
         "Hidden Flags Override", "Suggested Settings", "Install a Copy",
+        "Restart Indicator Counter & Teal Highlight Dots",
     ]),
 ]
 

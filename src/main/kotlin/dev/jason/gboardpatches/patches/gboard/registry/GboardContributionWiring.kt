@@ -5,8 +5,14 @@ import app.morphe.patcher.patch.ResourcePatchBuilder
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmission
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadPreferencePatch
+import dev.jason.gboardpatches.patches.gboard.features.edge_to_edge_padding.gboardEdgeToEdgeKeyboardFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.disablegifsstickers.gboardDisableGifsStickersFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardInlineSuggestionsOverrideLayerMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.settings.gboardNewSettingsHighlightPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingTools1853PreferenceObserverPatch
 import dev.jason.gboardpatches.patches.gboard.features.addsymbols.gboardZhuyinCustomSymbolsCorpusPatch
@@ -77,6 +83,32 @@ internal object GboardContributionWiring {
                 ),
                                 "disable_gifs_stickers" to listOf(
                                     unit("disable_gifs_stickers.flag") { arrayOf(gboardDisableGifsStickersFlagValuePatch) },
+                                ),
+                                "edge_to_edge_padding" to listOf(
+                                    unit("edge_to_edge_padding.flag") { arrayOf(gboardEdgeToEdgeKeyboardFlagValuePatch) },
+                                ),
+                                "inline_suggestions" to listOf(
+                                    unit("inline_suggestions.flag") {
+                                        arrayOf(gboardInlineSuggestionsFlagValuePatch)
+                                    },
+                                    unit("inline_suggestions.override_layer") {
+                                        arrayOf(gboardInlineSuggestionsOverrideLayerMarkerPatch)
+                                    },
+                                ),
+                                "frosted_glass" to listOf(
+                                    unit("frosted_glass.lifecycle") {
+                                        arrayOf(gboardFrostedGlassLifecyclePatch)
+                                    },
+                                ),
+                                "text_shortcuts" to listOf(
+                                    unit("text_shortcuts.return") {
+                                        arrayOf(gboardTextShortcutsFeatureMarkerPatch)
+                                    },
+                                ),
+                                "restart_indicator" to listOf(
+                                    unit("restart_indicator.highlight") {
+                                        arrayOf(gboardNewSettingsHighlightPatch)
+                                    },
                                 ),
                                 "advanced_voice_typing" to listOf(
             unit("advanced_voice_typing.flag") {
