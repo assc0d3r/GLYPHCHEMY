@@ -190,9 +190,8 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SWIPE_SELECTION_RUNTIME_RESET_STATE("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->resetState()V"),
     SWIPE_SELECTION_RUNTIME_ON_DISPATCH_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->onDispatchTouchEvent(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"),
     FAVEMOJI_RUNTIME_ENSURE_SYNCED_ON_STARTUP("Ldev/jason/gboardpatches/extension/favemoji/FavemojiHelper;->ensureSyncedOnStartup(Landroid/content/Context;)V"),
-    CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
-    CUSTOMSETTINGS_RUNTIME_UNDO_SUPPRESS_APP_PATTERN("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
-    CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyUndoMaxChunkFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyEmojiPickerColumnsFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
 }
 
 internal data class RuntimeAbi(
