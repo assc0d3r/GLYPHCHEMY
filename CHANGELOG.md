@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.2.0...v1.3.0) (2026-12-12)
+
+### Features
+
+* add GboardSamsung v4.24.0 Disable GIFs & Stickers patch ([dbef3f7](https://github.com/assc0d3r/GLYPHCHEMY/commit/dbef3f7593f653c5ea88b1603b3174ba1516eab5))
+* **release:** add Material 3 Expressive Look patch (PixelBoard-Pro Section 4.3) ([06067b1](https://github.com/assc0d3r/GLYPHCHEMY/commit/06067b1bc205a95114c88cd427b38eaeb66b28ea))
+
 ## [1.2.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.1.0...v1.2.0) (2026-12-12)
 
 ### Features
