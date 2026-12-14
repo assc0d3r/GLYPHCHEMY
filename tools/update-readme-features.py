@@ -40,7 +40,7 @@ GROUPS = [
         "At-Mention & Email Strip Suggestions", "SwiftKey Mode", "Long-Press Editing Shortcuts",
         "Samsung Spacebar Gestures", "Swipe Right to Undo",
         "Custom Key Sounds", "Custom Symbols", "Learn typed words", "Smooth Suggestion Animations",
-    "Expressive Keyboard (Beta)", "Favemoji", "Swipe Selection",
+    "Expressive Keyboard", "Favemoji", "Swipe Selection",
             "Selection Caps Cycling",
         ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [

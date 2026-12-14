@@ -98,8 +98,8 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **8 / 133 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **133 / 133 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **133 / 133 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **133 / 133 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **133 / 133 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **129 / 133 patches** |
 <!-- PATCH-COMPAT:END -->
 
@@ -307,7 +307,7 @@ Gesture typing, deletion controls, candidate handling, haptics and text-entry be
 | **Custom Symbols** | 🟢 **ON** | Add a dedicated custom symbols tab and replace the long-press comma entry with a heart shortcut. |
 | **Learn typed words** | 🟢 **ON** | Gboard remembers the words you type (Arabic and English), stores them only on the phone, and suggests them from the first letters once you have typed a word twice. |
 | **Smooth Suggestion Animations** | 🟢 **ON** | Animate updated suggestions with one of six selectable visual styles. |
-| **Expressive Keyboard (Beta)** | 🟢 **ON** | [Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard. |
+| **Expressive Keyboard** | 🟢 **ON** | Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard. |
 | **Favemoji** | 🟢 **ON** | Pin favorite emojis in Gboard's Recent Emojis tab in exact user-defined order. Installs SQLite write-freeze triggers on the emoji_shares table so Gboard cannot overwrite or reorder pinned rows. |
 | **Swipe Selection** | 🟠 **OFF** | Swipe horizontally across the keyboard to move the cursor linearly, or drag starting from Shift / Delete for character selection. Off by default; symbols, editing shortcuts, and non-Latin keyboards are unaffected. |
 | **Selection Caps Cycling** | 🟢 **ON** | Cycle through case options (lowercase, UPPERCASE, Title Case, Sentence case) for selected text via keyboard shortcuts. |
@@ -423,7 +423,7 @@ Package identity, branding, app profiles, settings access, system integration an
 | **Remove Google components** | 🟢 **ON** | Remove Google components feature description from current manifest. |
 | **Key Mapper Watchdog** | 🟢 **ON** | Uses Shizuku to restart Key Mapper's Expert Mode system bridge when it stops. Lets Gboard run shell commands, so only use it if you want this. |
 | **Per-app profiles** | 🟢 **ON** | Applies per-app keyboard profiles, including incognito and no-suggestions rules, toolbar order, theme or keyboard height, and temporary session overrides. |
-| **Hidden Flags Override** | 🟢 **ON** | Applies curated Gboard 18.5.4 hidden/beta flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4. |
+| **Hidden Flags Override** | 🟢 **ON** | Applies curated Gboard 18.5.4 hidden flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4. |
 | **Suggested Settings** | 🟢 **ON** | Seeds Gboard's suggested defaults once: flick keys for symbols, touch & hold keys for numbers, the suggestion strip, grammar check and smart replies on, blocking offensive words and word suggestions off. Each value is written only while it is unset, so changing one in Gboard's own settings sticks. |
 | **Install a Copy** | 🟢 **ON** | Installs this Gboard next to the original one. **Options:** 2 configurable options in Morphe. |
 | **Restart Indicator Counter & Teal Highlight Dots** | 🟠 **OFF** | Track auto-restart on all trackable settings rows and add teal highlight dots for new/changed settings. |
@@ -501,7 +501,7 @@ Brainstormed, non-overlapping Gboard patch concepts grounded in GLYPHCHEMY's exi
 <summary><strong>06. Privacy, architecture &amp; quality-of-life</strong> &nbsp;·&nbsp; 5 ideas</summary>
 
 - **Patch Conflict & Synergy Advisor** — *Planned · Quick win.* In-settings diagnostics listing missing companion patches, overlapping gestures and recommended pairings. **Builds on:** Developer options, SwiftKey Mode, At-Mention & Email Strip Suggestions.
-- **Safe-Mode Boot Trigger** — *Prototyping · Quick win.* If Gboard crashes twice within 10 seconds, relaunch with experimental visual/shader overlays temporarily paused so PIN entry stays accessible. **Builds on:** Expressive Keyboard (Beta), Key Press Visual Effects, Crash reporter (debug).
+- **Safe-Mode Boot Trigger** — *Prototyping · Quick win.* If Gboard crashes twice within 10 seconds, relaunch with experimental visual/shader overlays temporarily paused so PIN entry stays accessible. **Builds on:** Expressive Keyboard, Key Press Visual Effects, Crash reporter (debug).
 - **Scheduled & Focus-Mode Profiles** — *Idea Backlog · Medium.* Tie per-app keyboard profiles to time-of-day or Do Not Disturb schedules. **Builds on:** Per-app profiles, AMOLED dark keyboard, Custom Key Sounds.
 - **Sanitized Shareable Recipe Export** — *Exploring · Quick win.* Export non-sensitive preset bundles (theme, key shape, toolbar layout, sound pack ref, public snippets) without leaking learned words or clipboard data. **Builds on:** Backup & Restore, Suggested Settings.
 - **Force-Incognito by Field Hint & Host** — *Exploring · Medium.* Automatically engage incognito mode on banking/medical browser hosts or fields whose hint mentions sensitive terms (`otp`, `cvv`, `seed`, `recovery`). **Builds on:** Per-app profiles, Field adaptation.
@@ -599,3 +599,4 @@ To enable it under **Settings → Secrets and variables → Actions → New repo
   </p>
   <br />
 </div>
+

@@ -6,24 +6,24 @@ import app.morphe.patcher.patch.Compatibility
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmission
 
 /** The releases this tree has audited targets for beyond the generated 18.6.3 projection. */
-internal const val GBOARD_18_8_TARGET = "18.8.0.1022711984-beta-arm64-v8a"
+internal const val GBOARD_18_8_TARGET = "18.8.0.1022711984-arm64-v8a"
 
 /**
  * The next upload of the same build number. Its `classes2..4.dex` are byte-identical to
  * [GBOARD_18_8_TARGET], `classes.dex` keeps the same size, and the class list is the same 42,458
  * types, so every audited table resolves unchanged and only the advertised target differs.
  */
-internal const val GBOARD_18_8_1_TARGET = "18.8.1.1022711984-beta-arm64-v8a"
+internal const val GBOARD_18_8_1_TARGET = "18.8.1.1022711984-arm64-v8a"
 
 /**
- * The 18.8.3 beta upload. Its `classes2..4.dex` are byte-identical to 18.8.1, `classes.dex` keeps
+ * The 18.8.3 upload. Its `classes2..4.dex` are byte-identical to 18.8.1, `classes.dex` keeps
  * the same size, and the class list is the same 42,458 types, so every audited table resolves
  * unchanged and only the advertised target differs.
  */
-internal const val GBOARD_18_8_3_TARGET = "18.8.3.1022711984-beta-arm64-v8a"
+internal const val GBOARD_18_8_3_TARGET = "18.8.3.1022711984-arm64-v8a"
 
 /**
- * The 18.8.3 release upload (version code 176125038). Nine classes present in the beta are absent
+ * The 18.8.3 release upload (version code 176125038). Nine classes present in the upload are absent
  * from the release (Lakzk;, Lalyi;, Lafvk;, Lafri;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;), so
  * patches that bind to those classes (Advanced Voice Typing, Split Keyboard) are gated out of the
  * release target. All other patches resolve unchanged.
@@ -73,9 +73,9 @@ internal fun gboardCompatibility18_8(): Compatibility = Compatibility(
 )
 
 /**
- * Compatibility for features that resolve on both the 18.8.3 beta and the 18.8.3 release.
+ * Compatibility for features that resolve on both the 18.8.3 upload and the 18.8.3 release.
  *
- * The release (version code 176125038) lacks nine classes present in the beta
+ * The release (version code 176125038) lacks nine classes present in the upload
  * (Lakzk;, Lalyi;, Lafvk;, Lafri;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;), so patches that bind
  * to those classes (Advanced Voice Typing, Split Keyboard) must stay on [gboardCompatibility18_8]
  * instead. All other features resolve unchanged on the release and may use this target set.

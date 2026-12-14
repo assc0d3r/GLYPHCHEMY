@@ -390,7 +390,7 @@ val gboardAdvancedVoiceTypingPatch = gboardPublicResourcePatch(
     default = true,
 ) {
     // Advanced Voice Typing binds to classes absent from the 18.8.3 release APK
-    // (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;), so it stays on the beta-only
+    // (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;), so it stays on the upload-only
     // target set. All other features use COMPATIBILITY_GBOARD which now includes the release.
     compatibleWith(gboardCompatibility18_8())
 
@@ -425,7 +425,7 @@ val gboardSplitKeyboardPatch = gboardPublicResourcePatch(
         default = true,
 ) {
     // Split Keyboard binds to classes absent from the 18.8.3 release APK
-    // (Lafvk;, Lafri;), so it stays on the beta-only target set.
+    // (Lafvk;, Lafri;), so it stays on the upload-only target set.
     compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
@@ -1047,8 +1047,8 @@ val gboardSmoothSuggestionAnimationsPatch = gboardDirectResourcePatch(
 
 @Suppress("unused")
 val gboardExpressiveKeyboardPatch = gboardDirectResourcePatch(
-    name = "Expressive Keyboard (Beta)",
-    description = "[Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
+    name = "Expressive Keyboard",
+    description = "Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

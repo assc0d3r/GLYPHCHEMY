@@ -22,8 +22,8 @@ val gboardThemeStudioPatch = bytecodePatch(
             name = "Gboard",
             packageName = "com.google.android.inputmethod.latin",
             targets = listOf(
-                AppTarget(version = "18.8.1.1022711984-beta-arm64-v8a"),
-                AppTarget(version = "18.8.3.1022711984-beta-arm64-v8a"),
+                AppTarget(version = "18.8.1.1022711984-arm64-v8a"),
+                AppTarget(version = "18.8.3.1022711984-arm64-v8a"),
                 AppTarget(version = "18.8.3.1022711984-release-arm64-v8a"),
                 AppTarget(version = null, isExperimental = true),
             )
@@ -103,3 +103,4 @@ val gboardThemeStudioPatch = bytecodePatch(
         }
     }
 }
+
