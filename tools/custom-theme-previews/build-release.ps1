@@ -65,7 +65,7 @@ $internalManifest = [ordered]@{
     totalUncompressedBytes = $totalBytes
     source = [string]$catalog.source
     sourceCommit = [string]$catalog.commit
-    attribution = 'Rboard PackRepoBeta theme previews, redistributed with permission.'
+    attribution = 'Rboard PackRepo theme previews, redistributed with permission.'
 }
 $internalManifestJson = ($internalManifest | ConvertTo-Json -Depth 4) + "`n"
 
@@ -138,7 +138,7 @@ $releaseManifest = [ordered]@{
     totalUncompressedBytes = $totalBytes
     source = [string]$catalog.source
     sourceCommit = [string]$catalog.commit
-    attribution = 'Rboard PackRepoBeta theme previews, redistributed with permission.'
+    attribution = 'Rboard PackRepo theme previews, redistributed with permission.'
 }
 [System.IO.File]::WriteAllText(
     $releaseManifestPath,
@@ -153,3 +153,4 @@ $releaseManifest = [ordered]@{
     PreviewCount = $previewFiles.Count
     TotalUncompressedBytes = $totalBytes
 }
+

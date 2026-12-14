@@ -50,10 +50,10 @@ internal val GBOARD_18_8_VERSION_CODES = mapOf(
 /**
  * Compatibility for a feature that binds to classes the 18.8.3 release does not ship.
  *
- * Advanced Voice Typing and Split Keyboard resolve on 18.8.1 and the 18.8.3 beta, whose class
- * list holds the nine types (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;, and the two
- * above) the release dropped, so these two features stay off the release target. 18.8.0 shares
- * 18.8.1's class list and audited members but is no longer offered.
+ * Advanced Voice Typing and Split Keyboard resolve on 18.8.1 only, whose class list holds the
+ * nine types (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;, and the two above) the
+ * release dropped, so these two features stay off the release target. 18.8.0 shares 18.8.1's
+ * class list and audited members but is no longer offered.
  */
 internal fun gboardCompatibility18_8(): Compatibility = Compatibility(
     name = "Gboard",
@@ -64,10 +64,6 @@ internal fun gboardCompatibility18_8(): Compatibility = Compatibility(
     targets = listOf(
         AppTarget(
             version = GBOARD_18_8_1_TARGET,
-            isExperimental = false,
-        ),
-        AppTarget(
-            version = GBOARD_18_8_3_TARGET,
             isExperimental = false,
         ),
     ),
@@ -93,10 +89,6 @@ internal fun gboardCompatibility18_8Release(): Compatibility = Compatibility(
             isExperimental = false,
         ),
         AppTarget(
-            version = GBOARD_18_8_3_TARGET,
-            isExperimental = false,
-        ),
-        AppTarget(
             version = GBOARD_18_8_3_RELEASE_TARGET,
             isExperimental = false,
         ),
@@ -106,8 +98,7 @@ internal fun gboardCompatibility18_8Release(): Compatibility = Compatibility(
 /**
  * Compatibility for patches audited only against the 18.8.3 release upload: the grouped flag packs,
  * whose one hook is the flag-store getter audited in tools/bindings/audits (18.8.3 shape
- * `Lomn;->g()`). The suite does not offer the 18.8.3 beta for them, because their tables were only
- * checked against the release.
+ * `Lomn;->g()`). Their tables were only checked against the release.
  */
 internal fun gboardCompatibility18_8_3(): Compatibility = Compatibility(
     name = "Gboard",
@@ -128,8 +119,7 @@ internal fun gboardCompatibility18_8_3(): Compatibility = Compatibility(
  * flag-family hook, the SoftKey composer, and the Hide Long-Press Accents marker.
  *
  * Each one resolves the 18.8.1 shape and the 18.8.3 release one, so the dependency claims the
- * builds its dependants claim. The 18.8.3 beta is not listed: its SoftKeyDef looks actions up
- * through `Lqdz;` and the audited builder types are renamed there.
+ * builds its dependants claim.
  */
 internal fun gboardCompatibility18_8And18_8_3(): Compatibility = Compatibility(
     name = "Gboard",

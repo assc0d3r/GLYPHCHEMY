@@ -150,6 +150,31 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
+    DISABLE_GIFS_STICKERS(
+        1700,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    EDGE_TO_EDGE_KEYBOARD(
+        1710,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    CLUTTER_FLAGS(
+        1720,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    TYPING_LAYOUT_FLAGS(
+        1730,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    VOICE_PROMO_FLAGS(
+        1740,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
     ;
 
     val spec: GboardFlagFamilyFeatureSpec

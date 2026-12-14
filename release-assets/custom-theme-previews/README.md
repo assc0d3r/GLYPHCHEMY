@@ -21,12 +21,12 @@ Checksums:
 
 | File | SHA-256 |
 | --- | --- |
-| `custom-theme-previews-v1.zip` | `368af5064b2e8ed62800417efd6fa015d12c74a94553002823eade85d8213ee9` |
+| `custom-theme-previews-v1.zip` | `d0424040d009fa8ba50783790e140dfb4431868e9a3bff1e34e2e5bb90f7837f` |
 | `custom-theme-previews-v1-manifest.json` | recorded in the file, and the same value as above |
 
 ## Where it comes from
 
-The images are theme previews from [GboardThemes/PackRepoBeta](https://github.com/GboardThemes/PackRepoBeta)
+The images are theme previews from [GboardThemes/PackRepo](https://github.com/GboardThemes/PackRepo)
 at commit `4a8187dbe6b530c012e5996089c6a6246f42c65b`, redistributed with permission. The sibling
 manifest records that source and attribution. `src/main/resources/custom-theme-assets/catalog.json`
 lists every pack, its download URL and the preview path each theme uses.

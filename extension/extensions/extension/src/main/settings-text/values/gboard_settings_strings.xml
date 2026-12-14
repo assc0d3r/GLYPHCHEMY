@@ -113,9 +113,6 @@
     <string name="gboard_patches_learned_words_open_title">Open backup &amp; restore</string>
     <string name="gboard_patches_learned_words_open_summary">Choose where to save the backup, or pick a file to import. Importing never removes words.</string>
     <string name="gboard_patches_quick_insert_title">Quick Insert</string>
-    <string name="gboard_patches_quick_insert_error_title">Quick Insert setting unavailable</string>
-    <string name="gboard_patches_quick_insert_error_summary">The Quick Insert settings screen failed to load. Reopen Gboard settings and try again.</string>
-    <string name="gboard_patches_quick_insert_section_feature">Feature</string>
     <string name="gboard_patches_close_proactive_suggestions_title">Dismiss Suggestions Button</string>
     <string name="gboard_patches_close_proactive_suggestions_error_title">Dismiss suggestions button unavailable</string>
     <string name="gboard_patches_close_proactive_suggestions_error_summary">The dismiss suggestions button settings screen failed to load. Reopen Gboard settings and try again.</string>
@@ -628,9 +625,6 @@
     <string name="gboard_patches_rounded_keyboard_reset_confirm_message">Restore the top and bottom corner radii to 32 dp?</string>
     <string name="gboard_patches_cursor_trackpad_preview_mode">Trackpad mode</string>
     <string name="gboard_patches_cursor_trackpad_preview_setting">Long press spacebar for Trackpad setting</string>
-    <string name="gboard_patches_access_points_preview_legacy">Legacy Access Points menu</string>
-    <string name="gboard_patches_access_points_preview_redesigned">Redesigned Access Points menu</string>
-    <string name="gboard_patches_emoji_size_preview_setting">Emoji size setting</string>
         <string name="gboard_patches_emoji_kitchen_browse_preview_setting">Emoji Kitchen Browse setting</string>
         <string name="gboard_patches_accessibility_preview_keyboard">Accessibility keyboard layout</string>
     <string name="gboard_patches_accessibility_preview_setting">Show accessibility layout setting</string>

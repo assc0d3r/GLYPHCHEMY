@@ -192,6 +192,10 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     FAVEMOJI_RUNTIME_ENSURE_SYNCED_ON_STARTUP("Ldev/jason/gboardpatches/extension/favemoji/FavemojiHelper;->ensureSyncedOnStartup(Landroid/content/Context;)V"),
     CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyUndoMaxChunkFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyEmojiPickerColumnsFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    SPACE_SWIPE_LANGUAGE_RUNTIME_ON_INPUT("Ldev/jason/gboardpatches/extension/spaceswipe/GboardSpaceSwipeLanguageRuntime;->onInput(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
+    SUGGESTION_SLOTS_RUNTIME_COUNT("Ldev/jason/gboardpatches/extension/suggestionslots/GboardSuggestionSlotsRuntime;->getSlotCount(Landroid/content/Context;I)I"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_CREATE_CHIP_DRAWABLE("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->createSecondToolbarChipDrawable(Landroid/content/Context;IZ)Landroid/graphics/drawable/Drawable;"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_SAMPLE_RENDERED_COLOR("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->sampleRenderedColor(Landroid/view/View;)I"),
 }
 
 internal data class RuntimeAbi(

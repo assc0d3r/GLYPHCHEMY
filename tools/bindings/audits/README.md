@@ -1031,15 +1031,39 @@ nothing here is a device claim, only an apply claim.
   stock 18.8.1 APK in the same run as the accessibility layout: `INFO: Applying 2 patches...`,
   `INFO: Applied: Enable accessibility layout`, `INFO: Applied: Web Clipboard`, and a report of
   `applied=2 failed=0`.
-- **Accessibility Features Menu** cannot be ported from what is available. A workspace-wide
-  content search for `FeaturesMenu`, `features_menu`, and `FeaturesMenuAccessibility` returns 0
-  hits; the cached upstream inventories (`tmp/nl-morphe-patches`, `tmp/upstream-dev`,
-  `tmp/gboard-upstream`, `tmp/gsamsung-upstream`) contain no such patch, and Gboard_Pro publishes
-  compiled `.mpp` bundles only (its `patches/` directory holds no Kotlin sources), so there is no
-  selector set to re-resolve against 18.8.1. It is not offered rather than shipped inert or faked.
+- **Accessibility Features Menu** has no upstream patch source to port. A workspace-wide content
+  search for `FeaturesMenu`, `features_menu`, and `FeaturesMenuAccessibility` returns 0 hits; the
+  cached upstream inventories (`tmp/nl-morphe-patches`, `tmp/upstream-dev`, `tmp/gboard-upstream`,
+  `tmp/gsamsung-upstream`) contain no such patch, and Gboard_Pro publishes compiled `.mpp` bundles
+  only (its `patches/` directory holds no Kotlin sources). The class-name search above was
+  checking for a source file, not for the feature itself; see the 18.8.3 survey below, which maps
+  the feature in the shipped APK. It stays unoffered rather than shipped inert or faked.
 - What does exist is `Enable accessibility layout`, which flips Gboard's built-in accessibility
   deck and is now proven to apply (above). That is a different feature from a features-menu focus
   fix, and the README describes it as the flag flip it is.
+
+#### Accessibility Features Menu: shipped-code survey on 18.8.3 release
+
+Mapped statically from `rea-1883-release` (APK `gboard-1883-release.apk`, apktool smali +
+JADX output). Two naming schemes must be kept apart: JADX's `defpackage` names and apktool's
+top-level short names are different for the same class (verified on `aake`, `aakl`, `aakw`).
+
+| Part | Anchor |
+| --- | --- |
+| Menu header entry | `Lkmf;` (JADX `aake`), `AccessPointEntry` for `R.id.key_pos_header_access_points_menu` (`0x7f0b04f8`), layouts `0x7f0e06ea` / `0x7f0e06fb` |
+| Entry labels (83 locales) | `0x7f140855` "Open features menu", `0x7f1401a7` "Close features menu" - swapped by `Lkmf;->b()` |
+| Action ids | `-40005` open / `-40006` close |
+| Customize/confirm entry; also self-tags `accesspoint/AccessPointUtil` | `Lmug;` (JADX `aakl`), action `-40009` |
+| Menu state util | `Laact;` (JADX `aact`) - shares the smali short name, but carries no self-tag |
+| Accessibility facade | `Lmrb;` / `Lmgh;` (JADX `zxb`, `accessibility/AccessibilityUtils`; also referenced from `smali_classes2/lxj.smali`) |
+| Soft key / label publisher | `Lcom/google/android/libraries/inputmethod/widgets/SoftKeyView;` (real name); label composer JADX `zwm` / `zxd` |
+
+Findings so far: every access point carries `contentDescription`,
+`additionalContentDescription` and `a11yClickActionLabel`, and `SoftKeyView` publishes them
+through `zxb`; no TalkBack-specific gate exists on the menu path itself. The actionable gap is
+announcement - `zxb` only posts events while a screen reader is detected, and the menu
+open/close state change (`aake.b()`) emits no announcement. Confirming that on a device needs
+TalkBack, and applying an 18.8.3 patch on this host cannot verify it.
 
 ### At-mention strip and SwiftKey re-casing on 18.8.1
 

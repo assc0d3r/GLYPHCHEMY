@@ -161,7 +161,7 @@ private val gboardSoftKeyFamilyComposerPatch = bytecodePatch(
     // Every soft-key feature patch that depends on this composer advertises 18.8.3, so the
     // dependency advertises the same releases: a dependant on a build its dependency never claims
     // is a declaration that only one half of the chain supports. 18.8.1 and the 18.8.3 release are
-    // the releases the audited tables describe; the 18.8.3 beta is left out because its `SoftKeyDef`
+    // the releases the audited tables describe; the upload is left out because its `SoftKeyDef`
     // looks actions up through `Lqdz;` and none of the audited 18.8.0 builder types (`Lagpt;`,
     // `Lagko;`, `Lagma;`, `Lagmb;`, `Lauaz;`) exist there.
     compatibleWith(gboardCompatibility18_8And18_8_3())

@@ -83,9 +83,6 @@
     <string name="gboard_patches_group_keyboard_empty_title">Tidak ada setelan keyboard yang tersedia</string>
     <string name="gboard_patches_group_keyboard_empty_summary">Build ini tidak menyertakan fitur setelan keyboard apa pun.</string>
     <string name="gboard_patches_quick_insert_title">Sisipkan Cepat</string>
-    <string name="gboard_patches_quick_insert_error_title">Setelan Sisipkan Cepat tidak tersedia</string>
-    <string name="gboard_patches_quick_insert_error_summary">Layar setelan Sisipkan Cepat gagal dimuat. Buka ulang setelan Gboard lalu coba lagi.</string>
-    <string name="gboard_patches_quick_insert_section_feature">Fitur</string>
     <string name="gboard_patches_close_proactive_suggestions_title">Tombol Tutup Saran</string>
     <string name="gboard_patches_close_proactive_suggestions_error_title">Tombol tutup saran tidak tersedia</string>
     <string name="gboard_patches_close_proactive_suggestions_error_summary">Layar setelan tombol tutup saran gagal dimuat. Buka ulang setelan Gboard lalu coba lagi.</string>
@@ -586,9 +583,6 @@
     <string name="gboard_patches_rounded_keyboard_reset_confirm_message">Pulihkan radius sudut atas dan bawah ke 32 dp?</string>
     <string name="gboard_patches_cursor_trackpad_preview_mode">Mode trackpad</string>
     <string name="gboard_patches_cursor_trackpad_preview_setting">Setelan tekan lama spasi untuk Trackpad</string>
-    <string name="gboard_patches_access_points_preview_legacy">Menu Access Points lama</string>
-    <string name="gboard_patches_access_points_preview_redesigned">Menu Access Points desain baru</string>
-    <string name="gboard_patches_emoji_size_preview_setting">Setelan ukuran emoji</string>
     <string name="gboard_patches_accessibility_preview_keyboard">Tata letak keyboard aksesibilitas</string>
     <string name="gboard_patches_accessibility_preview_setting">Setelan tampilkan tata letak aksesibilitas</string>
     <string name="gboard_patches_split_keyboard_preview_layout">Tata letak keyboard terpisah</string>
