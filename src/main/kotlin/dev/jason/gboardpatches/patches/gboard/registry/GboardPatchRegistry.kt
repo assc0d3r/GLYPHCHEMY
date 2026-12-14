@@ -586,7 +586,10 @@ val gboardSecondToolbarRowPatch = gboardDirectResourcePatch(
         "Keep a persistent second row of Gboard toolbar buttons visible even while typing.",
     default = true
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // The lifecycle half consumes GboardEditingAccessPointsTargets, which are still 18.8.1
+    // shapes. They do not resolve on the 18.8.3 release, so offer this patch on the beta set
+    // only, matching patches-list.json.
+    compatibleWith(gboardCompatibility18_8())
 
     dependsOn(
         gboardPatchesSettingsPatch,
