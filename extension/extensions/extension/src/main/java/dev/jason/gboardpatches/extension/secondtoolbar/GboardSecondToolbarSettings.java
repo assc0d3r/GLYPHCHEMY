@@ -54,8 +54,8 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.DEFAULT_VISIBLE_COUNT,
                     GboardSecondToolbarConfig.DEFAULT_ICON_SCALE_PERCENT,
                     GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
-                    effectiveEnabled ? GboardSecondToolbarConfig.defaultTokens() : Collections.emptyList(),
-                    Collections.emptyList());
+                                        effectiveEnabled ? GboardSecondToolbarConfig.defaultTokens() : Collections.<String>emptyList(),
+                                        Collections.<CatalogEntry>emptyList());
         }
         try {
             boolean enabled = enabledOverride != null
@@ -78,8 +78,8 @@ public final class GboardSecondToolbarSettings {
                         GboardSecondToolbarConfig.DEFAULT_VISIBLE_COUNT,
                         GboardSecondToolbarConfig.DEFAULT_ICON_SCALE_PERCENT,
                         GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
-                        Collections.emptyList(),
-                        Collections.emptyList());
+                                            Collections.<String>emptyList(),
+                                            Collections.<CatalogEntry>emptyList());
             }
             String position = GboardSecondToolbarConfig.sanitizePosition(readStringDirect(
                     preferences,
@@ -130,8 +130,8 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.DEFAULT_VISIBLE_COUNT,
                     GboardSecondToolbarConfig.DEFAULT_ICON_SCALE_PERCENT,
                     GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
-                    Collections.emptyList(),
-                    Collections.emptyList());
+                                        Collections.<String>emptyList(),
+                                        Collections.<CatalogEntry>emptyList());
         }
     }
 
@@ -147,7 +147,7 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.DEFAULT_ICON_SCALE_PERCENT,
                     GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
                     GboardSecondToolbarConfig.defaultTokens(),
-                    Collections.emptyList());
+                                        Collections.<CatalogEntry>emptyList());
         }
         try {
             Map<String, ?> values = preferences.getAll();
@@ -223,7 +223,7 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.DEFAULT_ICON_SCALE_PERCENT,
                     GboardSecondToolbarConfig.DEFAULT_ROW_HEIGHT_PERCENT,
                     GboardSecondToolbarConfig.defaultTokens(),
-                    Collections.emptyList());
+                            Collections.<CatalogEntry>emptyList());
         }
     }
 
@@ -708,6 +708,30 @@ public final class GboardSecondToolbarSettings {
                     catalog);
         }
 
+                public Snapshot(
+                        boolean enabled,
+                        boolean toolbarToggleEnabled,
+                        boolean autoCloseAfterTap,
+                        String position,
+                        String alignment,
+                        int visibleCount,
+                        int iconScalePercent,
+                        int rowHeightPercent,
+                        List<String> selectedTokens,
+                        List<CatalogEntry> catalog) {
+                    this(
+                            enabled,
+                            toolbarToggleEnabled,
+                            position,
+                            alignment,
+                            visibleCount,
+                            iconScalePercent,
+                            rowHeightPercent,
+                            selectedTokens,
+                            catalog);
+                    this.autoCloseAfterTap = autoCloseAfterTap;
+                }
+
         public Snapshot(
                 boolean enabled,
                 boolean toolbarToggleEnabled,
@@ -731,10 +755,10 @@ public final class GboardSecondToolbarSettings {
                     GboardSecondToolbarConfig.sanitizeRowHeightPercent(rowHeightPercent);
             this.selectedTokens = selectedTokens != null
                     ? Collections.unmodifiableList(selectedTokens)
-                    : Collections.emptyList();
+                                : Collections.<String>emptyList();
             this.catalog = catalog != null
                     ? Collections.unmodifiableList(catalog)
-                    : Collections.emptyList();
+                                : Collections.<CatalogEntry>emptyList();
         }
     }
 }

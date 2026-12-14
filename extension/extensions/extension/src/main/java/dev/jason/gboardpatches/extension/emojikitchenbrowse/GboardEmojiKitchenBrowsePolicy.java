@@ -24,8 +24,10 @@ public final class GboardEmojiKitchenBrowsePolicy {
             "enable_play_emoji_kitchen_mix_animation";
     public static final String SEARCH_IN_BROWSE_LANGUAGES_FLAG =
             "supported_languages_for_emoji_kitchen_search_in_browse";
+        /** Master flag that enables the entire Emoji Kitchen Browse feature. */
+        public static final String EMOJI_KITCHEN_BROWSE_FLAG = "enable_emoji_kitchen_browse";
 
-    private static final String ALL_ALLOWED = "*";
+        private static final String ALL_ALLOWED = "*";
 
     // Reviewed public MDD descriptor (emoji_kitchen_data v2026082116, 852 bytes,
     // SHA-256 e9725ecdd8c834051fb337f4ef9882fff385732c129c93690efb8159b151c520).
@@ -108,7 +110,18 @@ public final class GboardEmojiKitchenBrowsePolicy {
         }
     }
 
-    static byte[] decodeHex(String hex) {
+        /**
+         * Applies the Emoji Kitchen Browse policy if the feature is enabled.
+         * This is called from {@link GboardEmojiKitchenBrowseRuntime} when the master flag is checked.
+         */
+        public static Object maybeForceFlag(String flagName, Object stockResult, boolean enabled) {
+            if (!enabled) {
+                return stockResult;
+            }
+            return apply(flagName, stockResult);
+        }
+
+        static byte[] decodeHex(String hex) {
         if (hex == null || (hex.length() & 1) != 0) {
             throw new IllegalArgumentException("Hex payload must be non-null with even length");
         }
