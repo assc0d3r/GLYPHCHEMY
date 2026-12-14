@@ -130,6 +130,8 @@ import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbol
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.swipedismiss.gboardSwipeDismissFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.shiftdelete.gboardShiftDeleteFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.swipeleftdelete.gboardSwipeLeftDeletePatch
 import dev.jason.gboardpatches.patches.gboard.features.swiperightundo.gboardSwipeRightUndoPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
@@ -144,6 +146,7 @@ import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWrit
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8
 import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8_3Release
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.accesspoint.gboardAccessPointContributions1803Patch
@@ -339,6 +342,23 @@ val gboardSwipeDismissPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardSwipeDismissFeatureMarkerPatch,
         gboardSwipeDismissBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardShiftDeletePatch = gboardDirectResourcePatch(
+    name = "Shift + Backspace Forward Delete",
+    description = "按住 Shift 再按退格鍵，會刪除游標右邊的字，作用等同電腦鍵盤的 Delete 鍵。\n" +
+        "Hold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard.",
+    default = true,
+) {
+    // Lpki;->dQ(Lojj;)V exists only on the 18.8.3 release upload, so this patch is gated to it.
+    compatibleWith(gboardCompatibility18_8_3Release())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardShiftDeleteFeatureMarkerPatch,
+        gboardShiftDeleteBytecodePatch,
     )
 }
 
@@ -1255,6 +1275,7 @@ object GboardPublishedPatchCatalog {
         gboardLongPressQuickActionsPatch,
         gboardFloatingWebSearchPatch,
         gboardSwipeDismissPatch,
+        gboardShiftDeletePatch,
         gboardSwipeLeftDeletePatch,
         gboardSwipeRightUndoPatch,
         gboardSamsungSpacebarGesturesPatch,
