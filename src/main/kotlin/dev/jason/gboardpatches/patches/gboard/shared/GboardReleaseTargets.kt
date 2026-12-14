@@ -48,11 +48,12 @@ internal val GBOARD_18_8_VERSION_CODES = mapOf(
 )
 
 /**
- * Compatibility for one feature that carries an audited 18.8 target set.
+ * Compatibility for a feature that binds to classes the 18.8.3 release does not ship.
  *
- * 18.8.1 is the only advertised build: the suite dropped the 18.5/18.6 releases, so a patch states
- * exactly the release its audited table was checked against. 18.8.0 shares 18.8.1's class list and
- * audited members but is no longer offered, since the published release targets the newer upload.
+ * Advanced Voice Typing and Split Keyboard resolve on 18.8.1 and the 18.8.3 beta, whose class
+ * list holds the nine types (Lakzk;, Lalyi;, Latta;, Lalzk;, Lbffa;, Lakzj;, Lalhf;, and the two
+ * above) the release dropped, so these two features stay off the release target. 18.8.0 shares
+ * 18.8.1's class list and audited members but is no longer offered.
  */
 internal fun gboardCompatibility18_8(): Compatibility = Compatibility(
     name = "Gboard",
@@ -97,6 +98,73 @@ internal fun gboardCompatibility18_8Release(): Compatibility = Compatibility(
         ),
         AppTarget(
             version = GBOARD_18_8_3_RELEASE_TARGET,
+            isExperimental = false,
+        ),
+    ),
+)
+
+/**
+ * Compatibility for patches audited only against the 18.8.3 release upload: the grouped flag packs,
+ * whose one hook is the flag-store getter audited in tools/bindings/audits (18.8.3 shape
+ * `Lomn;->g()`). The suite does not offer the 18.8.3 beta for them, because their tables were only
+ * checked against the release.
+ */
+internal fun gboardCompatibility18_8_3(): Compatibility = Compatibility(
+    name = "Gboard",
+    packageName = GboardTargetAdmission.packageName,
+    apkFileType = GboardTargetAdmission.apkFileType,
+    appIconColor = 0x1A73E8,
+    signatures = GboardTargetAdmission.signatures,
+    targets = listOf(
+        AppTarget(
+            version = GBOARD_18_8_3_RELEASE_TARGET,
+            isExperimental = false,
+        ),
+    ),
+)
+
+/**
+ * Compatibility for a dependency that its dependants advertise on 18.8.3 as well: the shared
+ * flag-family hook, the SoftKey composer, and the Hide Long-Press Accents marker.
+ *
+ * Each one resolves the 18.8.1 shape and the 18.8.3 release one, so the dependency claims the
+ * builds its dependants claim. The 18.8.3 beta is not listed: its SoftKeyDef looks actions up
+ * through `Lqdz;` and the audited builder types are renamed there.
+ */
+internal fun gboardCompatibility18_8And18_8_3(): Compatibility = Compatibility(
+    name = "Gboard",
+    packageName = GboardTargetAdmission.packageName,
+    apkFileType = GboardTargetAdmission.apkFileType,
+    appIconColor = 0x1A73E8,
+    signatures = GboardTargetAdmission.signatures,
+    targets = listOf(
+        AppTarget(
+            version = GBOARD_18_8_1_TARGET,
+            isExperimental = false,
+        ),
+        AppTarget(
+            version = GBOARD_18_8_3_RELEASE_TARGET,
+            isExperimental = false,
+        ),
+    ),
+)
+
+/**
+ * Compatibility for a patch the 18.8.3 apply check (tools/check-18-8-3-targets.sh) shows failing on
+ * the 18.8.3 release upload, either on its own targets or through a dependency that does not
+ * resolve there. The patch keeps its audited 18.8.1 target and stops claiming 18.8.3 until it is
+ * re-audited: offering a feature on a build where its chain cannot apply is what the gate exists
+ * to stop.
+ */
+internal fun gboardCompatibility18_8_1(): Compatibility = Compatibility(
+    name = "Gboard",
+    packageName = GboardTargetAdmission.packageName,
+    apkFileType = GboardTargetAdmission.apkFileType,
+    appIconColor = 0x1A73E8,
+    signatures = GboardTargetAdmission.signatures,
+    targets = listOf(
+        AppTarget(
+            version = GBOARD_18_8_1_TARGET,
             isExperimental = false,
         ),
     ),

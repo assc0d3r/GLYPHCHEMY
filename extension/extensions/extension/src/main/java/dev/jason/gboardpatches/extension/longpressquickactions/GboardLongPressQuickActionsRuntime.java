@@ -3,11 +3,10 @@ package dev.jason.gboardpatches.extension.longpressquickactions;
 import android.content.Context;
 import android.inputmethodservice.InputMethodService;
 import android.util.Log;
-import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.InputConnection;
 import dev.jason.gboardpatches.extension.core.input.GboardEditorActions;
-import dev.jason.gboardpatches.extension.customsettings.CustomSettingsHelper;
+import dev.jason.gboardpatches.extension.toprowswipe.GboardScriptUndoStack;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
@@ -61,8 +60,16 @@ public final class GboardLongPressQuickActionsRuntime {
     }
 
     public static Object maybePatchMetadata(Object metadata, View softKeyView) {
-        metadata = GboardGlobeDragRuntime.maybePatchMetadata(metadata, softKeyView);
-        return maybePatchMetadataWithPatcher(metadata, (candidate, shortcutFirst) -> {
+        Object candidateMetadata = metadata;
+        try {
+            Object globePatched = GboardGlobeDragRuntime.maybePatchMetadata(metadata, softKeyView);
+            if (globePatched != null) {
+                candidateMetadata = globePatched;
+            }
+        } catch (Throwable throwable) {
+            logError("globe drag metadata patch failed", throwable);
+        }
+        return maybePatchMetadataWithPatcher(candidateMetadata, (candidate, shortcutFirst) -> {
             ClassLoader classLoader = candidate.getClass().getClassLoader();
             GboardLongPressQuickActionsReflectionHandles handles =
                     reflectionHandles(classLoader);
@@ -82,7 +89,7 @@ public final class GboardLongPressQuickActionsRuntime {
                         "inserted " + (shortcutFirst ? "first" : "last")
                                 + " keycode=" + action.actionCode
                                 + ", name=" + action.debugName
-                                + ", icon=" + action.iconResName);
+                                + ", icon=0x" + Integer.toHexString(action.iconResId));
             }
             return patched;
         });
@@ -129,10 +136,13 @@ public final class GboardLongPressQuickActionsRuntime {
         if (service == null || event == null) {
             return false;
         }
-        if (GboardGlobeDragRuntime.maybeHandleInputEvent(service, event)) {
-            return true;
-        }
         try {
+            if (GboardGlobeDragRuntime.isDispatchingNativeAction()) {
+                return false;
+            }
+            if (GboardGlobeDragRuntime.maybeHandleInputEvent(service, event)) {
+                return true;
+            }
             GboardLongPressQuickActionsReflectionHandles handles =
                     reflectionHandles(service.getClass().getClassLoader());
             Object metadata = handles.extractEventMetadata(event);
@@ -147,22 +157,61 @@ public final class GboardLongPressQuickActionsRuntime {
                 logInfo(ACTION_LOG_COUNT, 30, "suppressed disabled injected action");
                 return true;
             }
+            if (!quickActionEvent && isNativeUndoRedoActionType(actionTypeName)) {
+                GboardEditingShortcutPolicy.Shortcut nativeShortcut =
+                        GboardLongPressQuickActionsPolicy.nativeUndoRedoShortcut(selectedCode);
+                if (nativeShortcut != null) {
+                    return maybeHandleScriptUndoRedo(service, nativeShortcut);
+                }
+            }
             if (!enabled) {
                 return false;
             }
-            Integer routeCode =
-                    GboardLongPressQuickActionsPolicy.routeCodeFor(
+            Integer contextMenuAction =
+                    GboardLongPressQuickActionsPolicy.contextMenuActionFor(
                             keyId, pressText, actionTypeName, selectedCode);
-            if (routeCode == null) {
+            if (contextMenuAction == null) {
+                if (quickActionEvent) {
+                    GboardEditingShortcutPolicy.Shortcut shortcut =
+                            GboardLongPressQuickActionsPolicy.shortcutForLongPress(
+                                    keyId, pressText, selectedCode);
+                    if (shortcut != null) {
+                        return maybeHandleScriptUndoRedo(service, shortcut);
+                    }
+                }
                 return false;
             }
-            return dispatchRouteCode(
-                    service, routeCode.intValue(),
-                    GboardLongPressQuickActionsRuntimeSettings.isSelectAllWhenUnselectedEnabled());
+            return consumeRecognizedContextMenuAction(
+                    service::getCurrentInputConnection, contextMenuAction.intValue(),
+                    GboardLongPressQuickActionsRuntimeSettings.isSelectAllWhenUnselectedEnabled(), service);
         } catch (Throwable throwable) {
             logError("input event handling failed", throwable);
             return false;
         }
+    }
+
+    private static boolean isNativeUndoRedoActionType(String actionTypeName) {
+        return actionTypeName == null || "PRESS".equals(actionTypeName);
+    }
+
+    static boolean maybeHandleScriptUndoRedo(
+            InputMethodService service,
+            GboardEditingShortcutPolicy.Shortcut shortcut) {
+        try {
+            if (shortcut == GboardEditingShortcutPolicy.Shortcut.UNDO
+                    && GboardScriptUndoStack.tryUndo(service)) {
+                logInfo(ACTION_LOG_COUNT, 30, "applied script undo");
+                return true;
+            }
+            if (shortcut == GboardEditingShortcutPolicy.Shortcut.REDO
+                    && GboardScriptUndoStack.tryRedo(service)) {
+                logInfo(ACTION_LOG_COUNT, 30, "applied script redo");
+                return true;
+            }
+        } catch (Throwable throwable) {
+            logError("script undo/redo failed", throwable);
+        }
+        return false;
     }
 
     public static void maybeEnsureLongPressScheduled(
@@ -232,80 +281,6 @@ public final class GboardLongPressQuickActionsRuntime {
             logError("editor connection or action failed", throwable);
         }
         return true;
-    }
-
-    /**
-     * Dispatches a resolved routeCode: raw KeyEvent (0x40000000\|keyCode), KeyShortcutHelper
-     * special action (0x20000000\|ordinal), snippet slot (0x20000000\|0x100\|digit), or
-     * context-menu action (any other value).
-     */
-    static boolean dispatchRouteCode(InputMethodService service, int routeCode,
-            boolean selectAllWhenUnselected) {
-        try {
-            if (GboardLongPressQuickActionsPolicy.isRawKeyEventDispatch(routeCode)) {
-                int keyCode = GboardLongPressQuickActionsPolicy.keyCodeFromRawRoute(routeCode);
-                if (keyCode <= 0) {
-                    return false;
-                }
-                return GboardEditorActions.sendKey(service, keyCode, () -> true);
-            }
-            if (GboardLongPressQuickActionsPolicy.isShortcutHelperAction(routeCode)) {
-                int ordinal = GboardLongPressQuickActionsPolicy.ordinalFromHelperRoute(routeCode);
-                return dispatchShortcutHelperAction(service, ordinal, selectAllWhenUnselected);
-            }
-            if (GboardLongPressQuickActionsPolicy.isSnippetSlot(routeCode)) {
-                int digit = GboardLongPressQuickActionsPolicy.digitFromSnippetRoute(routeCode);
-                return dispatchSnippetSlot(service, digit);
-            }
-            return consumeRecognizedContextMenuAction(
-                    service::getCurrentInputConnection, routeCode, selectAllWhenUnselected, service);
-        } catch (Throwable throwable) {
-            logError("route dispatch failed", throwable);
-            return false;
-        }
-    }
-
-    private static boolean dispatchShortcutHelperAction(InputMethodService service, int ordinal,
-            boolean selectAllWhenUnselected) {
-        try {
-            InputConnection connection = service.getCurrentInputConnection();
-            if (connection == null) {
-                return false;
-            }
-            // The route carries a GboardEditingShortcutPolicy ordinal; the helper needs its own
-            // action id. Passing the ordinal to performContextMenuAction() reached no menu id.
-            int special = KeyShortcutHelper.specialForOrdinal(ordinal);
-            if (special == 0) {
-                logInfo(ACTION_LOG_COUNT, 30, "shortcut helper has no action for ordinal " + ordinal);
-                return false;
-            }
-            boolean performed = KeyShortcutHelper.perform(
-                    service, connection, special, selectAllWhenUnselected);
-            logInfo(ACTION_LOG_COUNT, 30,
-                    (performed ? "performed" : "skipped") + " helperAction=0x"
-                            + Integer.toHexString(special));
-            return performed;
-        } catch (Throwable throwable) {
-            logError("shortcut helper action failed", throwable);
-            return false;
-        }
-    }
-
-    private static boolean dispatchSnippetSlot(InputMethodService service, int digit) {
-        try {
-            InputConnection connection = service.getCurrentInputConnection();
-            if (connection == null) {
-                return false;
-            }
-            if (!CustomSettingsHelper.hasDigitSnippet(digit)) {
-                return false;
-            }
-            return KeyShortcutHelper.perform(
-                    service, connection, KeyShortcutHelper.SPECIAL_DIGIT_SNIPPET_BASE + digit, false);
-        } catch (Throwable throwable) {
-            logError("snippet slot dispatch failed", throwable);
-            return false;
-        }
     }
 
     interface InputConnectionSupplier {
