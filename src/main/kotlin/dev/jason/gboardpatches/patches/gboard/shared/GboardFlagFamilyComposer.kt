@@ -2,15 +2,16 @@ package dev.jason.gboardpatches.patches.gboard.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReference
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardVersionBindings
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeAbi
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeAbiCatalog
@@ -59,11 +60,6 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
-    ACCESS_POINTS_MENU_STYLE(
-        100,
-        RuntimeCallId.ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
-    ),
     ADVANCED_VOICE_TYPING(
         200,
         RuntimeCallId.ADVANCED_VOICE_RUNTIME_AFTER_FLAG_VALUE,
@@ -73,11 +69,6 @@ internal enum class GboardFlagFamilyFeature(
         300,
         RuntimeCallId.AI_WRITING_TOOLS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.RECEIVER_AND_RESULT,
-    ),
-    CHANGE_EMOJI_SIZE(
-        400,
-        RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     CLIPBOARD_CUSTOM_CHARACTER_LIMIT(
         500,
@@ -89,7 +80,12 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
-    ENABLE_CURSOR_TRACKPAD_MODE(
+        EMOJI_KITCHEN_BROWSE(
+            650,
+            RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+            GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+        ),
+        ENABLE_CURSOR_TRACKPAD_MODE(
         700,
         RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
@@ -107,11 +103,6 @@ internal enum class GboardFlagFamilyFeature(
     CLOSE_PROACTIVE_SUGGESTIONS(
         1000,
         RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
-    ),
-    QUICK_INSERT(
-        1200,
-        RuntimeCallId.QUICK_INSERT_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ACCESS_POINT_COUNT(
@@ -149,24 +140,14 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
-    TYPING_LAYOUT_FLAGS(
+    CUSTOMSETTINGS_UNDO_MAX_CHUNK(
         1600,
-        RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
-    CLUTTER_FLAGS(
-        1610,
-        RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
-    ),
-    VOICE_PROMO_FLAGS(
+    CUSTOMSETTINGS_EMOJI_PICKER_COLUMNS(
         1620,
-        RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
-        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
-    ),
-    EMOJI_KITCHEN_BROWSE(
-        1630,
-        RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ;
@@ -196,25 +177,13 @@ internal data class GboardFlagStoreTargets(
  * Resolves the flag store by what the APK declares. The generated projection only describes
  * 18.6.3, so an 18.8 build falls through to the audited table instead of looking for `Lodo;`.
  */
-internal fun gboardFlagStoreTargets(context: BytecodePatchContext): GboardFlagStoreTargets {
-    val projected = projectedFlagStoreTargets()
-    if (projected.flagBoolGetter.resolveOrNull(context) != null) {
-        return projected
-    }
-    // The getter `Lomn;->g()` and the 18.8.1 name field `Ladfs;->a` both exist on the 18.8.3 release
-    // (an unrelated class keeps that name), so neither can tell the tables apart. The cached holder
-    // type does: the release's getter loads `Lomn;->f:Lomw;`, 18.8.1's loads `Lomn;->f:Ladgf;`.
-    if (FLAG_HOLDER_18_8_3.resolveOrNull(context) != null) {
-        return GBOARD_FLAG_STORE_18_8_3
-    }
-    return GBOARD_FLAG_STORE_18_8
-}
-
-private val FLAG_HOLDER_18_8_3 = GboardFieldTarget(
-    classType = "Lomn;",
-    name = "f",
-    type = "Lomw;",
-)
+internal fun gboardFlagStoreTargets(context: BytecodePatchContext): GboardFlagStoreTargets =
+    selectReleaseTargets(
+        context = context,
+        projection = ::projectedFlagStoreTargets,
+        probe = GboardFlagStoreTargets::flagBoolGetter,
+        audited = GBOARD_FLAG_STORE_18_8,
+    )
 
 private fun projectedFlagStoreTargets() = GboardFlagStoreTargets(
     contractVersion = GboardVersionBindings.targetVersion,
@@ -223,38 +192,17 @@ private fun projectedFlagStoreTargets() = GboardFlagStoreTargets(
 )
 
 /**
- * 18.8.3 flag-store shape: `Ladfs;->a:Ladej;` (static) holds the flag name, and `Lomn;->g()`
- * loads `Lomn;->f:Lomw;` then `Lomw;->a:Ljava/lang/Object;`. Audited against
- * rea-1883-release/apktool/smali/omn.smali and smali_classes2/adfs.smali.
+ * 18.8.3 flag-store shape: `Lomn;->g()` loads `Lomn;->f:Lomw;` then `Lomw;->a:Ljava/lang/Object;`,
+ * and the flag name is `Lomn;->a:Ljava/lang/String;` on the getter's own class, as it was on
+ * `Ladfs;` in 18.8.0. `Ladfs;->a:Ladej;` is a different static field (not a String) and cannot be
+ * passed to a runtime that expects the flag name.
  */
-/**
- * The 18.8.3 flag definition: `Lomn;->a:Ljava/lang/String;` names the flag, `Lomn;->f:Lomw;`
- * caches the holder and `Lomn;->g()Ljava/lang/Object;` returns `Lomw;->a`. Audited against
- * gboard-18.8.3.1022711984-release-arm64-v8a (rea-1883-release): the getter is `.locals 2` with
- * the receiver in p2 and a single `return-object p0`, which is the layout the family hook requires.
- */
-private val GBOARD_FLAG_STORE_18_8_3 = GboardFlagStoreTargets(
+private val GBOARD_FLAG_STORE_18_8 = GboardFlagStoreTargets(
     contractVersion = "18.8.3",
     flagNameField = GboardFieldTarget(
         classType = "Lomn;",
         name = "a",
         type = "Ljava/lang/String;",
-    ),
-    flagBoolGetter = GboardMethodTarget(
-        classType = "Lomn;",
-        name = "g",
-        parameterTypes = emptyList(),
-        returnType = "Ljava/lang/Object;",
-    ),
-)
-
-private val GBOARD_FLAG_STORE_18_8 = GboardFlagStoreTargets(
-    contractVersion = "18.8.3",
-    flagNameField = GboardFieldTarget(
-        classType = "Ladfs;",
-        name = "a",
-        type = "Ladej;",
-        isStatic = true,
     ),
     flagBoolGetter = GboardMethodTarget(
         classType = "Lomn;",
@@ -297,7 +245,7 @@ internal val gboardFlagFamilyTransformation = GboardFlagFamilyTransformation { m
 private val gboardFlagFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard flag getter policies in one verified transformation.",
 ) {
-    compatibleWith(gboardCompatibility18_8And18_8_3())
+    compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
@@ -319,9 +267,8 @@ private val gboardFlagFamilyComposerPatch = bytecodePatch(
 internal fun gboardFlagFamilyFeaturePatch(
     description: String,
     feature: GboardFlagFamilyFeature,
-    compatibility: Compatibility = COMPATIBILITY_GBOARD,
 ) = bytecodePatch(description = description) {
-    compatibleWith(compatibility)
+    compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardFlagFamilyComposerPatch)
 
     execute {
@@ -497,8 +444,6 @@ private data class GboardFlagFamilyTransformationPlan(
                     ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationState.PATCHED
                 else -> error(
                     "Malformed or extraneous flag-family transformation before mutation: " +
-                        "${method.definingClass}->${method.name} registers=" +
-                        "${method.implementation?.registerCount}: " +
                         "receiverMoves=$receiverMoves, familyCalls=$familyCallIndices, " +
                         "returns=$returnIndices",
                 )
@@ -520,14 +465,14 @@ private data class GboardFlagFamilyReturnPlan(
 
 /** Ignore an extension linkage/initialization failure without clobbering the three live registers. */
 internal fun MutableMethod.protectGuardedFlagCalls() {
-    val code = checkNotNull(implementation)
+    val code = checkNotNull(getMutableImplementation())
     val calls = code.instructions.indices.filter { index ->
         code.instructions[index].runtimeCallId() in GUARDED_FLAG_FAMILY_CALLS
     }
     calls.forEach { index ->
         check(code.instructions[index + 1].opcode.name.normalized() == "MOVE_RESULT_OBJECT")
-        val resume = code.newLabelForIndex(index + 2)
-        code.addCatch("Ljava/lang/Throwable;", code.newLabelForIndex(index), resume, resume)
+        val resume = code.instructions[index + 2].location.addNewLabel()
+        code.addCatch(ImmutableTypeReference("Ljava/lang/Throwable;"), code.instructions[index].location.addNewLabel(), resume, resume)
     }
 }
 
@@ -698,7 +643,6 @@ private val GBOARD_FLAG_STOCK_CONTRACTS = listOf(
     "18.8.0" to GboardFlagStockContract(snapshotField = "f", holderField = "a", holderType = "Ladgf;"),
     // 18.8.3 keeps the same getter shape as 18.8.0 but the holder class is Lomw; and the
     // flag definition class is Lomn;; audited in rea-1883-release/apktool/smali_classes2/.
-    // The value field on that holder is still `a`.
     "18.8.3" to GboardFlagStockContract(snapshotField = "f", holderField = "a", holderType = "Lomw;"),
 )
 
@@ -797,16 +741,10 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
         RuntimeCallId.ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
-    RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE ->
-        RuntimeCallEmitter.invoke(
-            RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-            registers,
-        )
-    RuntimeCallId.ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE ->
-        RuntimeCallEmitter.invoke(
-            RuntimeCallId.ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-            registers,
-        )
+    RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        registers,
+    )
     RuntimeCallId.ADVANCED_VOICE_RUNTIME_AFTER_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.ADVANCED_VOICE_RUNTIME_AFTER_FLAG_VALUE,
         registers,
@@ -844,10 +782,6 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
         RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
-    RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-        registers,
-    )
     RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         registers,
@@ -868,8 +802,12 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
         RuntimeCallId.OCR_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
-    RuntimeCallId.QUICK_INSERT_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.QUICK_INSERT_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK,
+        registers,
+    )
+    RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS -> RuntimeCallEmitter.invoke(
+        RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
         registers,
     )
     RuntimeCallId.RAMBLER_CLOUD_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
@@ -890,22 +828,6 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
     )
     RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
         RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
-        registers,
-    )
-    RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
-        registers,
-    )
-    RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
-        registers,
-    )
-    RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
-        registers,
-    )
-    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE -> RuntimeCallEmitter.invoke(
-        RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
         registers,
     )
     else -> error("Runtime call $call does not belong to the flag family")
@@ -929,9 +851,6 @@ private val GUARDED_FLAG_FAMILY_CALLS = setOf(
     // built before GboardDataBackupFlagRuntime exists must keep the stock flag result rather than
     // fail extension linkage.
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
-    // Emoji Kitchen Browse ships after the patch side does, so an APK built before its policy
-    // class exists must keep the stock descriptor rather than fail extension linkage.
-    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
 )
 
 private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
@@ -939,7 +858,6 @@ private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
     RuntimeCallId.LANGUAGE_MODELS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
-    RuntimeCallId.ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.ADVANCED_VOICE_RUNTIME_AFTER_FLAG_VALUE,
     RuntimeCallId.AI_WRITING_TOOLS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.BLUETOOTH_MICROPHONE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
@@ -948,20 +866,16 @@ private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
     RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.GRAMMAR_CHECKER_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.INLINE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.KEY_SHAPE_SELECTION_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.OCR_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.QUICK_INSERT_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK,
+    RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
     RuntimeCallId.RAMBLER_CLOUD_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_DICTIONARY_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_CUSTOM_INSTRUCTIONS_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_CURSOR_EDITING_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.TYPING_LAYOUT_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.CLUTTER_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.VOICE_PROMO_RUNTIME_APPLY_FLAG_VALUE,
-    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_FLAG_VALUE,
 )
