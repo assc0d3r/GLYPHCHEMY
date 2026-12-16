@@ -196,6 +196,9 @@ import dev.jason.gboardpatches.patches.gboard.features.favemoji.gboardFavemojiLi
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsEmojiColumnsFlagPatch
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsUndoFlagPatch
+import dev.custom.gboardpatches.patches.extras.multilingualSuggestionPatch
+import dev.custom.gboardpatches.patches.keyboard.spacebarDoubleTapUndoRedoPatch
+import dev.custom.gboardpatches.patches.punctuation.punctuationSpacingPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1294,6 +1297,9 @@ object GboardPublishedPatchCatalog {
         gboardCloseProactiveSuggestionsPatch,
         gboardZhuyinQuickTraditionalSimplifiedTogglePatch,
         gboardCustomSymbolsPatch,
+        multilingualSuggestionPatch,
+        spacebarDoubleTapUndoRedoPatch,
+        punctuationSpacingPatch,
         gboardRoundedKeyboardPatch,
         gboardRoundedKeyboardPanelPatch,
         gboardCustomTopRowSwipePatch,
