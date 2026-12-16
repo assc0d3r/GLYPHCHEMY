@@ -1216,7 +1216,7 @@ val gboardSwipeSelectionPatch = gboardDirectResourcePatch(
     description = "Swipe horizontally across the keyboard to move the cursor linearly, or drag " +
         "starting from Shift / Delete for character selection. Off by default; symbols, editing " +
         "shortcuts, and non-Latin keyboards are unaffected.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(gboardCompatibility18_8Release())
 

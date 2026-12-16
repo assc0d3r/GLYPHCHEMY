@@ -43,7 +43,7 @@ val perAppKeyboardLanguagePatch = patch(
         "pick, for each installed app, which of your Gboard languages the keyboard switches to " +
         "when it opens there (or Default to leave it). Apps set to Default get the previous " +
         "language back.",
-    default = false
+    default = true
 ) {
     compatibleWith(gboardCompatibility18_8And18_8_3())
     dependsOn(gboardLearnTypedWordsBytecodePatch)
