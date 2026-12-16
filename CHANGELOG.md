@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.6](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.5...v1.5.6) (2026-12-16)
+
+### Bug Fixes
+
+* retarget Custom Symbols corpus patch to Lgzo;/Lwyx; for Gboard 18.8.3 ([c1447bb](https://github.com/assc0d3r/GLYPHCHEMY/commit/c1447bb9c22984c34ccf180224d13c32724c1d49))
+
 ## [1.5.4](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.3...v1.5.4) (2026-12-16)
 
 ### Bug Fixes
