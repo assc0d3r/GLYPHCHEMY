@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.4](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.3...v1.5.4) (2026-12-16)
+
+### Bug Fixes
+
+* make theme preview ZIP deterministic across platforms with stored compression ([75dc3ce](https://github.com/assc0d3r/GLYPHCHEMY/commit/75dc3cef322a102269a3b8726816095d76ef0b21))
+
 ## [1.5.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 ### Features
