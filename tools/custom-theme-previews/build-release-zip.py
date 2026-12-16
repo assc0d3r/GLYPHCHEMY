@@ -97,7 +97,7 @@ def main():
         manifest_info.create_system = 0
         manifest_info.external_attr = 0o600 << 16
         manifest_info.flag_bits = 0x0000  # no UTF-8 flag needed for ASCII manifest name
-        zf.writestr(manifest_info, internal_manifest_json.encode("utf-8"))
+        zf.writestr(manifest_info, internal_manifest_json.encode("utf-8"), compresslevel=6)
 
         for p in preview_files:
             rel = "previews/" + p.relative_to(preview_root).as_posix()
@@ -107,7 +107,7 @@ def main():
             info.external_attr = 0o600 << 16
             info.flag_bits = 0x0800  # UTF-8 filename flag
             with p.open("rb") as f:
-                zf.writestr(info, f.read())
+                zf.writestr(info, f.read(), compresslevel=6)
 
     archive_sha256 = __import__("hashlib").sha256(archive_path.read_bytes()).hexdigest()
     compressed_bytes = archive_path.stat().st_size
