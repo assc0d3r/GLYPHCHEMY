@@ -1952,6 +1952,32 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Per-app keyboard language",
+      "description": "Adds an \"App keyboard language\" screen (under \"LW patch\" in Gboard settings): pick, for each installed app, which of your Gboard languages the keyboard switches to when it opens there (or Default to leave it). Apps set to Default get the previous language back.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Learned words backup",
+      "description": "Adds the Learned words backup settings screen.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

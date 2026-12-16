@@ -97,6 +97,9 @@ import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboa
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.vietnamesetone.gboardVietnameseToneFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.learntypedwords.gboardLearnTypedWordsBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.learntypedwords.gboardLearnedWordsBackupPatch
+import dev.jason.gboardpatches.patches.gboard.features.learntypedwords.gboardLwHubPatch
+import dev.jason.gboardpatches.patches.gboard.features.learntypedwords.perAppKeyboardLanguagePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardDeviceIntelligenceFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.featureflags.gboardGrammarCheckerFeatureMarkerPatch
@@ -1275,6 +1278,8 @@ object GboardPublishedPatchCatalog {
         gboardHideLongPressAccentsPatch,
         gboardVietnameseToneStylePatch,
         gboardLearnTypedWordsPatch,
+        gboardLearnedWordsBackupPatch,
+        perAppKeyboardLanguagePatch,
         gboardLongPressQuickActionsPatch,
         gboardFloatingWebSearchPatch,
         gboardSwipeDismissPatch,
