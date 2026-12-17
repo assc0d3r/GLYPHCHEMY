@@ -198,6 +198,12 @@ import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCust
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsUndoFlagPatch
 import dev.custom.gboardpatches.patches.extras.multilingualSuggestionPatch
 import dev.custom.gboardpatches.patches.keyboard.spacebarDoubleTapUndoRedoPatch
+import dev.custom.gboardpatches.patches.enterkey.disableOneHandedEnterPatch
+import dev.custom.gboardpatches.patches.enterkey.disableOneHandedEnterSettingsPatch
+import dev.custom.gboardpatches.patches.haptics.modernKeypressHapticsPatch
+import dev.custom.gboardpatches.patches.haptics.modernKeypressHapticsSettingsPatch
+import dev.custom.gboardpatches.patches.shared.encarnianSettingsHubPatch
+import dev.custom.gboardpatches.patches.shared.gboardSettingsUiBridgePatch
 import dev.custom.gboardpatches.patches.punctuation.punctuationSpacingPatch
 
 @Suppress("unused")
@@ -1392,6 +1398,12 @@ object GboardPublishedPatchCatalog {
         gboardSpacebarLogoPatch,
         gboardToolbarRoundChipsPatch,
         gboardKeyShapeSelectionPatch,
+        disableOneHandedEnterSettingsPatch,
+        disableOneHandedEnterPatch,
+        modernKeypressHapticsSettingsPatch,
+        modernKeypressHapticsPatch,
+        encarnianSettingsHubPatch,
+        gboardSettingsUiBridgePatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {
