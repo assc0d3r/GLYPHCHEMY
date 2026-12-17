@@ -134,8 +134,8 @@ internal val GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3 =
             "ec1c805ab4a8613109f130319f42e16ce56369c191dc6865918cca5baed06003",
         ),
         customOnly = setOf(
-            // 18.8.3 body after the Custom Symbols corpus delegate is applied to the first collect.
-            "1eef081431c61586daa9f20fcb01d398c20bf6f430764a409f2507214c90aa1b",
+            // 18.8.3 body after the Custom Symbols corpus delegate is applied to the final collect.
+            "e11b1c1032729290f94d41d4e5bd5b4da8951e0460583272d391293d6f97b40c",
         ),
         tabOnly = emptySet(),
         composed = emptySet(),
