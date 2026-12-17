@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.patches.gboard.features.symbolfooter
 
 import app.morphe.patcher.patch.BytecodePatchContext
+import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_18_6_3
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_18_8
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_6_3
@@ -8,7 +9,6 @@ import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_FI
 import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.GboardExpressionCorpusFingerprints
 import dev.jason.gboardpatches.patches.gboard.shared.GboardMethodTarget
-import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardVersionBindings
 import dev.jason.gboardpatches.patches.gboard.shared.selectReleaseTargets
 
 /**
@@ -26,20 +26,25 @@ internal data class SymbolFooterOrderTargets(
 )
 
 /**
- * Chooses by what the APK actually declares. The generated projection describes 18.6.3 only, so a
- * build whose corpus method does not resolve there falls through to the audited table instead of
- * failing on names that are not present.
+ * Chooses by what the APK actually declares. The projection describes 18.6.3 only, so a build
+ * whose corpus method does not resolve there falls through to the audited 18.8.0 and then 18.8.3
+ * tables instead of failing on names that are not present.
  */
 internal fun symbolFooterOrderTargets(context: BytecodePatchContext): SymbolFooterOrderTargets =
     selectReleaseTargets(
         context = context,
         projection = ::symbolFooterOrderProjection,
         probe = SymbolFooterOrderTargets::corpusList,
-        audited = SYMBOL_FOOTER_ORDER_18_8_3,
+        audited = selectReleaseTargets(
+            context = context,
+            projection = { SYMBOL_FOOTER_ORDER_18_8 },
+            probe = SymbolFooterOrderTargets::corpusList,
+            audited = SYMBOL_FOOTER_ORDER_18_8_3,
+        ),
     )
 
 private fun symbolFooterOrderProjection() = SymbolFooterOrderTargets(
-    corpusList = GboardVersionBindings.symbolFooterCorpus,
+    corpusList = GBOARD_EXPRESSION_CORPUS_18_6_3,
     receiverConstructor =
         "Lguy;-><init>(Lgva;Landroid/view/inputmethod/EditorInfo;Z)V",
     fingerprints = GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_6_3,

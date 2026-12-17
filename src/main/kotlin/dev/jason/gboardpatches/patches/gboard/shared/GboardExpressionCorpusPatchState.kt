@@ -137,8 +137,14 @@ internal val GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3 =
             // 18.8.3 body after the Custom Symbols corpus delegate is applied to the final collect.
             "e11b1c1032729290f94d41d4e5bd5b4da8951e0460583272d391293d6f97b40c",
         ),
-        tabOnly = emptySet(),
-        composed = emptySet(),
+        tabOnly = setOf(
+            // 18.8.3 body with the tab-order delegate applied on stock.
+            "7cda0bf812864a2370f5480d8496974f9566658eb6dc1c7505a7317bfb327663",
+        ),
+        composed = setOf(
+            // 18.8.3 body with both the Custom Symbols and the tab-order delegates applied.
+            "035f04de4042e63dc80cc21f9492f041c7d35f52998f350e4da52000b9925574",
+        ),
     )
 
 private val EXPECTED_ACCESS_FLAGS = AccessFlags.PUBLIC.value or AccessFlags.FINAL.value
