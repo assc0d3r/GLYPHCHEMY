@@ -768,8 +768,7 @@ val gboardSettingsHomepagePatch = gboardPublicResourcePatch(
 @Suppress("unused")
 val gboardLatinGlobeKeyIgnoreIntervalPatch = gboardPublicResourcePatch(
     featureId = "latin_globe_key_ignore_interval",
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Latin Globe Key Ignore Interval",
     description = "新增英文鍵盤地球鍵忽略時間覆寫，可獨立控制輸入後切語言延遲\nAdd an independent English globe key ignore interval override for post-typing language-switch delay.",
     // Not verified on Gboard 18.6.3: its fingerprints still resolve to the older
     // (mitigated) binding set and the patch refuses to apply. Kept disabled by default.
@@ -834,8 +833,7 @@ private fun gboardDirectResourcePatch(
 
 @Suppress("unused")
 val gboardClipboardEnhancementsPublicPatch = gboardDirectResourcePatch(
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Clipboard Enhancements",
     description = "Enhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count.",
     default = true,
 ) {
@@ -888,8 +886,7 @@ val gboardEditingAccessPointsPatch = gboardDirectResourcePatch(
 
 @Suppress("unused")
 val gboardCursorTrackpadPatch = gboardDirectResourcePatch(
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Enable cursor trackpad mode",
     description = "Long-press the space bar to use cursor trackpad and lock modes.",
     default = true,
 ) {
@@ -905,8 +902,7 @@ val gboardCursorTrackpadPatch = gboardDirectResourcePatch(
 
 @Suppress("unused")
 val gboardManualIncognitoModePatch = gboardDirectResourcePatch(
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Incognito Mode Toggle",
     description = "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
     default = true,
 ) {
@@ -1268,6 +1264,19 @@ val gboardCustomSettingsPatch = gboardDirectResourcePatch(
     )
 }
 
+// Wrapper that exposes the Gboard signature bypass bytecode patch as a named,
+// published patch so it appears in the patch inventory and can be toggled.
+@Suppress("unused")
+val gboardSignatureBypassPatch = gboardDirectResourcePatch(
+    name = "Add Gboard Signature Bypass",
+    description = "Force Gboard's own signature whitelist checks to pass.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(gboardSignatureBypassBytecodePatch)
+}
+
 object GboardPublishedPatchCatalog {
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
@@ -1291,6 +1300,7 @@ object GboardPublishedPatchCatalog {
         gboardSamsungSpacebarGesturesPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
+        gboardSignatureBypassPatch,
         gboardSplitKeyboardPatch,
         gboardAccessibilityLayoutPatch,
         gboardAccessPointCountPatch,
@@ -1348,6 +1358,7 @@ object GboardPublishedPatchCatalog {
         gboardAtMentionSuggestionsPatch,
         gboardSwiftKeyModePatch,
         gboardRemoveGoogleComponentsPublicPatch,
+        gboardClipboardEnhancementsPublicPatch,
         gboardClipboardHistoryPublicPatch,
         gboardClipboardLinkCleanerPublicPatch,
         ramblerSilenceStop,
@@ -1362,6 +1373,7 @@ object GboardPublishedPatchCatalog {
         gboardHiddenFlagsOverridePatch,
         gboardSpaceBarRowHeightPublicPatch,
         gboardCrashReporterPatch,
+        gboardCursorTrackpadPatch,
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
@@ -1375,6 +1387,7 @@ object GboardPublishedPatchCatalog {
         gboardOcrScanTextPatch,
         gboardAiWritingToolsPatch,
         gboardSmartPairPatch,
+        gboardManualIncognitoModePatch,
         gboardMicUnblockPatch,
         gboardSpacebarLogoPatch,
         gboardToolbarRoundChipsPatch,
