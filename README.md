@@ -98,8 +98,10 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
 | `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **8 / 143 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **143 / 143 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **142 / 143 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **1 / 143 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **81 / 143 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **1 / 143 patches** |
 | `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **143 / 143 patches** |
 <!-- PATCH-COMPAT:END -->
 
