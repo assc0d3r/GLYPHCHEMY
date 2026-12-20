@@ -93,6 +93,7 @@ public final class SwipeSelectionHelper {
     private static final int KEY_EMOJI_HEADER = 7;
 
     private static final int[] TEMP_LOC = new int[2];
+    private static final float[] TEMP_ROOT_LOC = new float[2];
 
     private static WeakReference<InputMethodService> activeServiceRef = new WeakReference<>(null);
 
@@ -926,8 +927,10 @@ public final class SwipeSelectionHelper {
      **************************************************************************/
 
     private static int classifyTouchedKey(ViewGroup keyboardView, MotionEvent event) {
-        float rawX = event.getRawX();
-        float rawY = event.getRawY();
+        float[] rootLoc = new float[2];
+        originInRoot(keyboardView, rootLoc);
+        float rawX = event.getX() + rootLoc[0];
+        float rawY = event.getY() + rootLoc[1];
 
         View touchedKey = findTouchedSoftKey(keyboardView, rawX, rawY);
         if (touchedKey == null) {
@@ -1261,17 +1264,51 @@ public final class SwipeSelectionHelper {
         return null;
     }
 
+    private static void originInRoot(View view, float[] out) {
+        float left = 0f;
+        float top = 0f;
+        View current = view;
+        for (int depth = 0; current != null && depth < 64; depth++) {
+            left += current.getLeft();
+            top += current.getTop();
+            if (current.getParent() instanceof View) {
+                View parent = (View) current.getParent();
+                left -= parent.getScrollX();
+                top -= parent.getScrollY();
+                current = parent;
+            } else {
+                break;
+            }
+        }
+        out[0] = left;
+        out[1] = top;
+    }
+
     private static boolean isPointInsideView(View view, float rawX, float rawY) {
-        view.getLocationOnScreen(TEMP_LOC);
-        float left = TEMP_LOC[0];
-        float top = TEMP_LOC[1];
+        originInRoot(view, TEMP_ROOT_LOC);
+        float left = TEMP_ROOT_LOC[0];
+        float top = TEMP_ROOT_LOC[1];
         float right = left + view.getWidth();
         float bottom = top + view.getHeight();
         return rawX >= left && rawX <= right && rawY >= top && rawY <= bottom;
     }
 
     private static View findTouchedSoftKey(ViewGroup parent, float rawX, float rawY) {
+        return findTouchedSoftKey(
+                parent, rawX, rawY,
+                new int[] { 2000 },
+                new long[] { SystemClock.uptimeMillis() + 100L });
+    }
+
+    private static View findTouchedSoftKey(
+            ViewGroup parent, float rawX, float rawY, int[] budget, long[] deadline) {
+        if (budget[0] <= 0 || SystemClock.uptimeMillis() > deadline[0]) {
+            return null;
+        }
         for (int i = parent.getChildCount() - 1; i >= 0; i--) {
+            if (--budget[0] <= 0 || SystemClock.uptimeMillis() > deadline[0]) {
+                return null;
+            }
             View child = parent.getChildAt(i);
             if (child == null || child.getVisibility() != View.VISIBLE) {
                 continue;
@@ -1290,7 +1327,7 @@ public final class SwipeSelectionHelper {
                 return child;
             }
             if (child instanceof ViewGroup) {
-                View nested = findTouchedSoftKey((ViewGroup) child, rawX, rawY);
+                View nested = findTouchedSoftKey((ViewGroup) child, rawX, rawY, budget, deadline);
                 if (nested != null) {
                     return nested;
                 }
