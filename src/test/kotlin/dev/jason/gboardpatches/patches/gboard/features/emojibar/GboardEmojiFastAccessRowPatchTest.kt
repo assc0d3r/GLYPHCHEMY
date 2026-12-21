@@ -80,13 +80,15 @@ class GboardEmojiFastAccessRowPatchTest {
         assertEquals(3, checkNotNull(method.implementation).registerCount)
         // The stock controller reset and the trailing teardown are preserved after the guard.
         val postReset = delegateIndex + 2
-        assertTrue(
-            instructions[postReset].let { instruction ->
-                val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference
-                instruction.opcodeName() == "IPUT_OBJECT" &&
-                    field?.toString() == "$peerType->i:$releaseControllerType"
-            },
+        val postResetInstruction = instructions[postReset]
+        val postResetField =
+            (postResetInstruction as? ReferenceInstruction)?.reference as? FieldReference
+        assertEquals(
+            "postReset=${instructions.subList(delegateIndex - 2, delegateIndex + 4)}",
+            "IPUT_OBJECT",
+            postResetInstruction.opcodeName(),
         )
+        assertEquals("$peerType->i:$releaseControllerType", postResetField.toString())
         assertEquals(instructions.size, method.implementation!!.instructions.size)
     }
 
