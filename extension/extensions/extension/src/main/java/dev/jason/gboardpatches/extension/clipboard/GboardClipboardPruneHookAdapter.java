@@ -43,10 +43,6 @@ final class GboardClipboardPruneHookAdapter {
         if (context == null || dataHandler == null) {
             throw new IllegalStateException("Clipboard prune context is unavailable");
         }
-        if (handles.dataHandlerDisabledField.getBoolean(dataHandler)) {
-            return;
-        }
-
         GboardClipboardRuntimeSupport.RuntimeSettings settings = support.runtimeSettings();
         Uri clipboardUri = support.createClipboardUri(handles, context);
         if (clipboardUri == null) {

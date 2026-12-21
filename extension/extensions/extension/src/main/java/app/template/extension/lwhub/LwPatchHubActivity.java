@@ -28,6 +28,7 @@ public class LwPatchHubActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar);
         GboardUi ui = GboardUi.begin(this);
         super.onCreate(savedInstanceState);
         setTitle("LW patch");
@@ -64,6 +65,7 @@ public class LwPatchHubActivity extends Activity {
         }
 
         ui.addScrolling(root, column);
+        ui.applySystemBarInsets(root, false);
         setContentView(root);
     }
 

@@ -80,6 +80,7 @@ public class AppLanguageActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar);
         ui = GboardUi.begin(this);
         super.onCreate(savedInstanceState);
         setTitle("App keyboard language");
@@ -141,6 +142,7 @@ public class AppLanguageActivity extends Activity {
         });
         root.addView(list, ui.fillParams());
 
+        ui.applySystemBarInsets(root, true);
         setContentView(root);
         loadApps();
     }
