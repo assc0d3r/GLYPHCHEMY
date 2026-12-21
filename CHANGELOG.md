@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.12](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.11...v1.5.12) (2026-12-21)
+
+### Bug Fixes
+
+* restore Gboard 18.8.3 swipe typing, touch stability, and popup labels ([791dd17](https://github.com/assc0d3r/GLYPHCHEMY/commit/791dd173a6aa7bc5cee282ecc0db1cf19625e922))
+
 ## [1.5.11](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.10...v1.5.11) (2026-12-20)
 
 ### Bug Fixes
