@@ -83,11 +83,7 @@ class GboardEmojiFastAccessRowPatchTest {
         val postResetInstruction = instructions[postReset]
         val postResetField =
             (postResetInstruction as? ReferenceInstruction)?.reference as? FieldReference
-        assertEquals(
-            "postReset=${instructions.subList(delegateIndex - 2, delegateIndex + 4)}",
-            "IPUT_OBJECT",
-            postResetInstruction.opcodeName(),
-        )
+        assertEquals("IPUT_OBJECT", postResetInstruction.opcodeName())
         assertEquals("$peerType->i:$releaseControllerType", postResetField.toString())
         assertEquals(instructions.size, method.implementation!!.instructions.size)
     }

@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.patches.gboard.features.emojibar
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -250,7 +251,8 @@ private fun MutableMethod.replaceRowCloseWithRuntimeGuard(): MutableMethod {
         ).append('\n')
         append("const/4 v${site.nullRegister}, 0x0")
     }
-    replaceInstructions(site.closeIndex, replacement)
+    removeInstructions(site.closeIndex, 1)
+    addInstructions(site.closeIndex, replacement)
     return this
 }
 
