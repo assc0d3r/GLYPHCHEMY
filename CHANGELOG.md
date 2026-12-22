@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.14](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.13...v1.5.14) (2026-12-22)
+
+### Bug Fixes
+
+* **extensions:** track runtime sources hidden by the extensions ignore rule ([1e02630](https://github.com/assc0d3r/GLYPHCHEMY/commit/1e026302d5f0196671b8ba68b7c1b9e29dccdc98))
+* **gboard-18.8.3:** finalize stable emoji fast-access row patch ([1810a7b](https://github.com/assc0d3r/GLYPHCHEMY/commit/1810a7b03d82a5b9fa0438730404313e330cfded))
+* **rambler:** rebuild extension dex and drop obsolete guard entries ([d9757e9](https://github.com/assc0d3r/GLYPHCHEMY/commit/d9757e9f6a9a1da095620c93ca9a6d3901816fa1))
+
 ## [1.5.12](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.11...v1.5.12) (2026-12-21)
 
 ### Bug Fixes
