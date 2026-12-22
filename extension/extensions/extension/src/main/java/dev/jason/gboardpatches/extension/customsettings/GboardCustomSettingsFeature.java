@@ -9,6 +9,7 @@ import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesIcons;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
+import dev.jason.gboardpatches.extension.favemoji.FavemojiHelper;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
@@ -36,8 +37,8 @@ public final class GboardCustomSettingsFeature implements GboardPatchesSettingsC
     private final String flagSummary;
 
     public GboardCustomSettingsFeature(Context context) {
-        this.entryTitle = text(context, R.string.gboard_patches_custom_swipe_selection_title);
-        this.entrySummary = text(context, R.string.gboard_patches_custom_swipe_selection_summary);
+        this.entryTitle = text(context, R.string.gboard_patches_custom_settings_title);
+        this.entrySummary = text(context, R.string.gboard_patches_custom_settings_summary);
         this.headerBadge = text(context, R.string.gboard_patches_header_badge);
         this.sectionTitle = text(context, R.string.gboard_patches_custom_section);
         this.swipeTitle = text(context, R.string.gboard_patches_custom_swipe_selection_title);
@@ -219,11 +220,27 @@ public final class GboardCustomSettingsFeature implements GboardPatchesSettingsC
                             GboardPatchesSettingsContract.refresh(host);
                         });
 
-                // Use DetailRow for read-only display of the list (TextRow doesn't exist)
-                GboardPatchesSettingsContract.DetailRow listRow = new GboardPatchesSettingsContract.DetailRow(
+                // Tappable row: opens a dialog to edit the pinned emoji list
+                GboardPatchesSettingsContract.CommandRow listRow = new GboardPatchesSettingsContract.CommandRow(
                         text(ctx, R.string.gboard_patches_custom_favemoji_list_title),
                         list.isEmpty() ? text(ctx, R.string.gboard_patches_custom_favemoji_list_summary) : list,
-                        true);
+                        true,
+                        () -> GboardPatchesSettingsContract.showTextInputDialog(
+                                host,
+                                text(ctx, R.string.gboard_patches_custom_favemoji_list_title),
+                                text(ctx, R.string.gboard_patches_custom_favemoji_list_summary),
+                                list,
+                                value -> {
+                                    String normalized = value == null ? "" : value;
+                                    CustomSettingsHelper.setFavemojiList(normalized);
+                                    boolean favemojiEnabled = prefs.getBoolean(CustomSettingsHelper.KEY_FAVEMOJI_ENABLED, false);
+                                    try {
+                                        FavemojiHelper.syncFavoritesToDatabase(ctx, favemojiEnabled, normalized);
+                                    } catch (Throwable throwable) {
+                                        android.util.Log.w("GboardPatches", "Failed to sync the favorite emoji list", throwable);
+                                    }
+                                    GboardPatchesSettingsContract.refresh(host);
+                                }));
 
                 GboardPatchesSettingsContract.ToggleRow collapseRow = new GboardPatchesSettingsContract.ToggleRow(
                         text(ctx, R.string.gboard_patches_custom_collapse_emoji_kitchen_title),
@@ -275,11 +292,20 @@ public final class GboardCustomSettingsFeature implements GboardPatchesSettingsC
                 for (int i = 0; i < 10; i++) {
                     final int digit = i;
                     String value = prefs.getString(CustomSettingsHelper.KEY_SNIPPET_PREFIX + digit, "");
-                    // Use DetailRow for read-only display (TextRow doesn't exist)
-                    rows.add(new GboardPatchesSettingsContract.DetailRow(
+                    final String currentValue = value;
+                    rows.add(new GboardPatchesSettingsContract.CommandRow(
                             text(ctx, R.string.gboard_patches_custom_snippet_title, String.valueOf(digit)),
                             value.isEmpty() ? text(ctx, R.string.gboard_patches_custom_snippet_summary) : value,
-                            true));
+                            true,
+                            () -> GboardPatchesSettingsContract.showTextInputDialog(
+                                    host,
+                                    text(ctx, R.string.gboard_patches_custom_snippet_title, String.valueOf(digit)),
+                                    text(ctx, R.string.gboard_patches_custom_snippet_summary),
+                                    currentValue,
+                                    newValue -> {
+                                        CustomSettingsHelper.setSnippet(digit, newValue == null ? "" : newValue);
+                                        GboardPatchesSettingsContract.refresh(host);
+                                    })));
                 }
 
                 return new GboardPatchesSettingsContract.Screen(

@@ -106,7 +106,6 @@ private data class StockRowCloseSite(
     val closeIndex: Int,
     val controllerRegister: Int,
     val nullRegister: Int,
-    val controllerType: String,
 )
 
 private fun MutableMethod.classifyStableRowClose(): VerifiedTransformationState {
@@ -339,26 +338,36 @@ private fun MutableMethod.stockRowCloseSite(
         "$TARGET_DESCRIPTOR row controller guard does not skip the collapse and reset"
     }
 
-    val preceding = instructions.subList(0, closeIndex)
-    check(preceding.any { instruction ->
-        instruction.isOpcode("CONST_4") &&
-            (instruction as? OneRegisterInstruction)?.registerA == nullRegister &&
-            (instruction as? NarrowLiteralInstruction)?.narrowLiteral == 0
-    }) {
-        "$TARGET_DESCRIPTOR is missing const/4 v$nullRegister, 0x0 for the row controller reset"
+    // The stock sequence is const/4 vN, iget-object vC, if-eqz vC, close, iput-object vN
+    // in the stated order, and iget-object vC, const/4 vN, if-eqz vC, close, iput-object vN in
+    // the 18.8.3 release DEX. Both put the controller read and null literal immediately before
+    // the guard, so reject any extra instruction or reordering outside those two shapes.
+    check(branchIndex >= 2) {
+        "$TARGET_DESCRIPTOR row controller guard is missing its preceding read and const"
     }
-    check(preceding.any { instruction ->
-        val registers = instruction as? TwoRegisterInstruction ?: return@any false
-        val reference = (instruction as? ReferenceInstruction)?.reference as? FieldReference
-            ?: return@any false
-        instruction.opcodeName() == "IGET_OBJECT" &&
+    val firstBeforeGuard = instructions[branchIndex - 2]
+    val secondBeforeGuard = instructions[branchIndex - 1]
+    fun Instruction.isControllerRead(): Boolean {
+        val registers = this as? TwoRegisterInstruction ?: return false
+        val reference = (this as? ReferenceInstruction)?.reference as? FieldReference
+            ?: return false
+        return opcodeName() == "IGET_OBJECT" &&
             registers.registerA == controllerRegister &&
             registers.registerB == p0 &&
             reference.definingClass == FAST_ACCESS_ROW_PEER_CLASS &&
             reference.name == FAST_ACCESS_ROW_CONTROLLER_FIELD &&
             reference.type == controllerType
-    }) {
-        "$TARGET_DESCRIPTOR is missing iget-object v$controllerRegister for the row controller"
+    }
+    fun Instruction.isNullConst(): Boolean =
+        isOpcode("CONST_4") &&
+            (this as? OneRegisterInstruction)?.registerA == nullRegister &&
+            (this as? NarrowLiteralInstruction)?.narrowLiteral == 0
+    check(
+        (firstBeforeGuard.isControllerRead() && secondBeforeGuard.isNullConst()) ||
+            (firstBeforeGuard.isNullConst() && secondBeforeGuard.isControllerRead()),
+    ) {
+        "$TARGET_DESCRIPTOR is missing its adjacent iget-object v$controllerRegister and " +
+            "const/4 v$nullRegister, 0x0 before the row controller guard"
     }
 
     // Make sure the original implementation is still the one inspected above; this also keeps
@@ -370,7 +379,6 @@ private fun MutableMethod.stockRowCloseSite(
         closeIndex = closeIndex,
         controllerRegister = controllerRegister,
         nullRegister = nullRegister,
-        controllerType = controllerType,
     )
 }
 

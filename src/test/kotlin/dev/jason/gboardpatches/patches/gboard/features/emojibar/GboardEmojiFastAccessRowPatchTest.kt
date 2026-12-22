@@ -199,6 +199,14 @@ class GboardEmojiFastAccessRowPatchTest {
     }
 
     @Test
+    fun `unexpected instruction inside the stock close sequence is refused`() {
+        val method = buildSyntheticStockMethod()
+        method.addInstructions(2, "nop")
+
+        assertThrows(IllegalStateException::class.java) { method.applyStableRowClose() }
+    }
+
+    @Test
     fun `try blocks are refused`() {
         val method = buildReleaseStockMethod()
         val implementation = checkNotNull(method.implementation)
