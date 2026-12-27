@@ -6,6 +6,12 @@
 
 * port Gboard voice input and 18.8.3 parity updates ([584c540](https://github.com/assc0d3r/GLYPHCHEMY/commit/584c540b710d9403f22dc1c0037ed26cc778487b))
 
+## [1.6.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.16...v1.6.0) (2026-12-27)
+
+### Features
+
+* port Gboard voice input and 18.8.3 parity updates ([584c540](https://github.com/assc0d3r/GLYPHCHEMY/commit/584c540b710d9403f22dc1c0037ed26cc778487b))
+
 ## [1.5.15](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.14...v1.5.15) (2026-12-24)
 
 ### Bug Fixes
