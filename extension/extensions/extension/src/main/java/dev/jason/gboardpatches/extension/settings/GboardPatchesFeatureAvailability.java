@@ -95,6 +95,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.second_toolbar";
     public static final String FEATURE_HIDE_LONG_PRESS_ACCENTS =
             "dev.jason.gboardpatches.feature.hide_long_press_accents";
+    public static final String FEATURE_SHOW_ALL_EMOJI =
+            "dev.jason.gboardpatches.feature.show_all_emoji";
     public static final String FEATURE_KEY_PRESS_EFFECTS =
             "dev.jason.gboardpatches.feature.key_press_effects";
     public static final String FEATURE_CUSTOM_KEY_SOUNDS =

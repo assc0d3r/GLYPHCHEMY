@@ -214,6 +214,12 @@ else
     "${PYTHON_BIN}" "${SCRIPT_DIR}/tools/check-suggested-settings-keys.py"
 fi
 
+# 4e. Verify every settings preview asset exists before packaging. GboardPatchesPreviewAssetsPatch
+# copies each line of settings-previews/index.txt into the target APK and only then stops with
+# "Preview asset resource ... not found", after the bundle is built and the APK is being patched.
+echo "Checking settings preview assets..."
+bash "${SCRIPT_DIR}/tools/check-settings-preview-assets.sh"
+
 # 5a. Verify the Smart bar case swipe hook before anything is packaged: the invoke it injects
 # must pass the commit funnel's CharSequence parameter, never the flags int. Shipping the wrong
 # register builds and patches fine, then crashes the keyboard on every input field (VerifyError).
@@ -265,6 +271,20 @@ fi
 
 JAVAC_BIN="${JAVA//java/javac}"
 
+# Compile stub classes needed by custom runtime sources (e.g., Gboard's
+# CommonPreferenceFragment) that cannot be resolved from android.jar alone.
+STUB_JAVA_DIR="src/main/java/com/google"
+STUB_BUILD_DIR="${BUILD_DIR}/stub_output"
+mkdir -p "${STUB_BUILD_DIR}"
+mapfile -t STUB_JAVA_SOURCES < <(find "${STUB_JAVA_DIR}" -name "*.java" 2>/dev/null | sort)
+if [ ${#STUB_JAVA_SOURCES[@]} -gt 0 ]; then
+    echo "Compiling stub classes (${#STUB_JAVA_SOURCES[@]} files)..."
+    "${JAVAC_BIN}" -cp "${ANDROID_JAR}" -d "${STUB_BUILD_DIR}" "${STUB_JAVA_SOURCES[@]}" 2>/dev/null || {
+        echo "warning: stub classes could not be compiled."
+        rm -rf "${STUB_BUILD_DIR}"
+    }
+fi
+
 # Compile only the custom runtime sources (dev/custom/) that don't need the
 # gboard-patches.rve settings package. These produce the colorwheel.dex extension
 # needed by colorwheel-dependent patches (theme builder, glide trail, etc.).
@@ -274,7 +294,9 @@ mkdir -p "${JAVA_BUILD_DIR}"
 mapfile -t CUSTOM_JAVA_SOURCES < <(find "${CUSTOM_JAVA_DIR}" -name "*.java" 2>/dev/null | sort)
 if [ ${#CUSTOM_JAVA_SOURCES[@]} -gt 0 ]; then
     echo "Compiling custom Java runtime sources (${#CUSTOM_JAVA_SOURCES[@]} files)..."
-    "${JAVAC_BIN}" -cp "${ANDROID_JAR}" -d "${JAVA_BUILD_DIR}" "${CUSTOM_JAVA_SOURCES[@]}" 2>/dev/null || {
+    STUB_CP="${ANDROID_JAR}"
+    [ -d "${STUB_BUILD_DIR}" ] && STUB_CP="${STUB_BUILD_DIR}:${ANDROID_JAR}"
+    "${JAVAC_BIN}" -cp "${STUB_CP}" -d "${JAVA_BUILD_DIR}" "${CUSTOM_JAVA_SOURCES[@]}" 2>/dev/null || {
         echo "warning: custom Java sources could not be compiled standalone."
         rm -rf "${JAVA_BUILD_DIR}"
     }

@@ -1,6 +1,6 @@
 package dev.custom.gboardpatches.patches.keyboard
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -64,7 +64,9 @@ val spacebarDoubleTapUndoRedoPatch = bytecodePatch(
         // The hook carries its own call inside the installed code, so a second run is a no-op
         // rather than a second override on the same method.
         if (!dispatch.callsSpacebarRuntime("maybeHandleTouch")) {
-            dispatch.addInstructions(
+            // Keep the branch target inside the inserted block so a later patch that prepends
+            // its own prolog cannot shift the target onto the wrong instruction.
+            dispatch.addInstructionsWithLabels(
                 0,
                 """
                     invoke-static {p0, p1}, $HELPER_CLASS->maybeHandleTouch(Landroid/view/ViewGroup;$MOTION_EVENT)Z
@@ -73,6 +75,7 @@ val spacebarDoubleTapUndoRedoPatch = bytecodePatch(
                     const/4 v0, 0x1
                     return v0
                     :jasondev_spacebar_forward
+                    const/4 v0, 0x0
                 """.trimIndent(),
             )
         }

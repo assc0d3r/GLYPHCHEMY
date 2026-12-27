@@ -49,6 +49,7 @@ internal object GboardTargetAdmission {
         "rounded_keyboard_panel" to setOf("rounded_keyboard_panel.admission", "rounded_keyboard_panel.style"),
         "samsung_spacebar_gestures" to setOf("samsung_spacebar_gestures.bytecode", "samsung_spacebar_gestures.soft_key"),
         "settings_homepage_override" to setOf("settings_homepage_override.bytecode"),
+        "show_all_emoji" to setOf("show_all_emoji.renderable_check"),
         "simple_calculator" to setOf("simple_calculator.lifecycle"),
         "swipe_down_to_dismiss_keyboard" to setOf("swipe_down_to_dismiss_keyboard.dispatch"),
         "swipeable_custom_top_row" to setOf("swipeable_custom_top_row.panel"),

@@ -178,7 +178,11 @@ import dev.jason.gboardpatches.patches.gboard.features.swipeselection.gboardSwip
 import dev.jason.gboardpatches.patches.gboard.features.favemoji.gboardFavemojiLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsEmojiColumnsFlagPatch
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.customsettings.gboardCustomSettingsUndoFlagPatch
+import dev.electroundead.gboardvoice.patches.gboardVoiceInputPatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiFeatureMarkerPatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -284,7 +288,7 @@ val gboardLongPressQuickActionsPatch = gboardPublicResourcePatch(
         "to English QWERTY and Zhuyin.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_3Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1206,6 +1210,22 @@ val gboardLearnTypedWordsPatch = gboardPublicResourcePatch(
     )
 }
 
+@Suppress("unused")
+val gboardShowAllEmojiPatch = gboardPublicResourcePatch(
+    featureId = "show_all_emoji",
+    name = "Show All Emoji",
+    description = "Keep emoji that the system font can't draw in the emoji panel. They usually appear as empty boxes.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3Release())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardShowAllEmojiFeatureMarkerPatch,
+        gboardShowAllEmojiBytecodePatch,
+    )
+}
+
 // Ported from leverageinventions/GboardTweaks (v1.0.47, GPL-3.0).
 // Horizontal swipe across the keyboard to move the cursor, or drag from Shift/Delete for
 // character selection. Hooks Lpki;->onStartInputView, Lpki;->onWindowHidden, and
@@ -1218,7 +1238,7 @@ val gboardSwipeSelectionPatch = gboardDirectResourcePatch(
         "shortcuts, and non-Latin keyboards are unaffected.",
     default = false,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_3Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1238,7 +1258,7 @@ val gboardFavemojiPatch = gboardDirectResourcePatch(
         "overwrite or reorder pinned rows.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_3Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -1258,11 +1278,12 @@ val gboardCustomSettingsPatch = gboardDirectResourcePatch(
         "Applies the undo_max_chunk and emoji_picker_columns flag overrides.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    compatibleWith(gboardCompatibility18_8_3Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardCustomSettingsFeatureMarkerPatch,
+        gboardCustomSettingsLifecyclePatch,
         gboardCustomSettingsUndoFlagPatch,
         gboardCustomSettingsEmojiColumnsFlagPatch,
     )
@@ -1358,6 +1379,8 @@ object GboardPublishedPatchCatalog {
         gboardSwipeSelectionPatch,
         gboardFavemojiPatch,
         gboardCustomSettingsPatch,
+        gboardVoiceInputPatch,
+        gboardShowAllEmojiPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 
     fun publishedInventory(version: String): String {

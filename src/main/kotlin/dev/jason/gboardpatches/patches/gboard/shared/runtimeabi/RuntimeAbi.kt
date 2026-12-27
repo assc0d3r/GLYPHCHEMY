@@ -33,6 +33,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     KEY_SOUNDS_RUNTIME_IS_CUSTOM_SOUND_ENABLED("Ldev/jason/gboardpatches/extension/keyeffects/GboardKeyEffectsSettings;->isCustomSoundEnabled(Landroid/content/Context;)Z"),
     KEY_SOUNDS_RUNTIME_PLAY("Ldev/jason/gboardpatches/extension/keyeffects/GboardKeySoundsEngine;->play(Landroid/content/Context;I)V"),
 
+    SHOW_ALL_EMOJI_RUNTIME_ON_RENDERABLE_CHECKED("Ldev/jason/gboardpatches/extension/showallemoji/GboardShowAllEmojiRuntime;->onRenderableChecked(Ljava/lang/String;Z)Z"),
     SHIFT_DELETE_RUNTIME_REMAP_INPUT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->remapInput(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
     SHIFT_DELETE_RUNTIME_ON_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->onTouchEvent(Landroid/view/MotionEvent;)V"),
     VIETNAMESE_TONE_RUNTIME_WRAP("Ldev/jason/gboardpatches/extension/vietnamesetone/GboardVietnameseToneRuntime;->wrap(Landroid/view/inputmethod/InputConnection;)Landroid/view/inputmethod/InputConnection;"),
@@ -190,6 +191,8 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SWIPE_SELECTION_RUNTIME_RESET_STATE("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->resetState()V"),
     SWIPE_SELECTION_RUNTIME_ON_DISPATCH_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/swipeselection/SwipeSelectionHelper;->onDispatchTouchEvent(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"),
     FAVEMOJI_RUNTIME_ENSURE_SYNCED_ON_STARTUP("Ldev/jason/gboardpatches/extension/favemoji/FavemojiHelper;->ensureSyncedOnStartup(Landroid/content/Context;)V"),
+    FAVEMOJI_RUNTIME_ON_APP_BAR_ATTACHED("Ldev/jason/gboardpatches/extension/favemoji/FavemojiHelper;->onAppBarAttached(Landroid/view/ViewGroup;)V"),
+    CUSTOMSETTINGS_RUNTIME_ENSURE_INITIALIZED("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->ensureInitialized(Landroid/content/Context;)V"),
     CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyUndoMaxChunkFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyEmojiPickerColumnsFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
 }

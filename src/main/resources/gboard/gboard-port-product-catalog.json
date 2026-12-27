@@ -2237,6 +2237,24 @@
                                                    "contribution_id":  "learn_typed_words.bytecode"
                                                }
                                            ]
+                     },
+                     {
+                         "feature_id":  "show_all_emoji",
+                         "public_patch_name":  "Show All Emoji",
+                         "feature_marker":  "dev.jason.gboardpatches.feature.show_all_emoji",
+                         "target_family_ids":  [
+                                                    "showallemoji"
+                                                ],
+                         "migration_scope":  "version-sensitive",
+                         "consumer_files":  [
+                                                "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/showallemoji/GboardShowAllEmojiBytecodePatch.kt",
+                                                "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/showallemoji/GboardShowAllEmojiFeatureMarkerPatch.kt"
+                                            ],
+                         "contributions":  [
+                                               {
+                                                   "contribution_id":  "show_all_emoji.renderable_check"
+                                               }
+                                           ]
                      }
                  ]
 }

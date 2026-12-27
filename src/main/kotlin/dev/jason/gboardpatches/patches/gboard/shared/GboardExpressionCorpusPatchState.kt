@@ -114,4 +114,34 @@ internal val GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8 = GboardExpressionCorpus
     composed = emptySet(),
 )
 
+/**
+ * 18.8.3 release keeps the same corpus-list method body as 18.8.0 but renames what it refers to:
+ * the manager (`Lnxt;` -> `Lgzo;`), the list type (`Lauaz;` -> `Lwyx;`) and the receiver wrapper
+ * (`Lnxp;` -> `Lmsy;`), whose constructor also takes an int capture. The stock method keeps the
+ * same fourteen registers (`p0`, `p1`, `p2` at `v11`..`v13`) and the same single `return-object`
+ * of a `check-cast` on the second `Stream.collect`.
+ */
+internal val GBOARD_EXPRESSION_CORPUS_18_8_3_RELEASE = GboardMethodTarget(
+    classType = "Lgzo;",
+    name = "a",
+    parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
+    returnType = "Lwyx;",
+)
+
+internal val GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3_RELEASE =
+    GboardExpressionCorpusFingerprints(
+        stock = setOf(
+            "ec1c805ab4a8613109f130319f42e16ce56369c191dc6865918cca5baed06003",
+        ),
+        // Custom Symbols is not offered for 18.8.3 release, so no delegate-applied state can be
+        // produced.
+        customOnly = emptySet(),
+        tabOnly = setOf(
+            // 18.8.3 release body with the tab-order delegate applied: 17 registers, the entry
+            // copies and the delegated `return-object v11`.
+            "7cda0bf812864a2370f5480d8496974f9566658eb6dc1c7505a7317bfb327663",
+        ),
+        composed = emptySet(),
+    )
+
 private val EXPECTED_ACCESS_FLAGS = AccessFlags.PUBLIC.value or AccessFlags.FINAL.value
