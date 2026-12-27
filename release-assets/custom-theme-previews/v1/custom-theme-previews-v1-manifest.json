@@ -1,0 +1,12 @@
+{
+    "schemaVersion": 1,
+    "bundleVersion": "v1",
+    "asset": "custom-theme-previews-v1.zip",
+    "sha256": "531b5a39015c06093d813c0a9a40452d29218b83217ab98a246b16baa353edfe",
+    "compressedBytes": 9040313,
+    "previewCount": 483,
+    "totalUncompressedBytes": 8954262,
+    "source": "https://github.com/GboardThemes/PackRepo",
+    "sourceCommit": "4a8187dbe6b530c012e5996089c6a6246f42c65b",
+    "attribution": "Rboard PackRepo theme previews, redistributed with permission."
+}

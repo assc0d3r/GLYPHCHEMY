@@ -34,12 +34,16 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     KEY_SOUNDS_RUNTIME_PLAY("Ldev/jason/gboardpatches/extension/keyeffects/GboardKeySoundsEngine;->play(Landroid/content/Context;I)V"),
 
     SHOW_ALL_EMOJI_RUNTIME_ON_RENDERABLE_CHECKED("Ldev/jason/gboardpatches/extension/showallemoji/GboardShowAllEmojiRuntime;->onRenderableChecked(Ljava/lang/String;Z)Z"),
+    CURSOR_MAGNIFIER_UPDATE_CURSOR_ANCHOR_INFO("Ldev/jason/gboardpatches/extension/cursormagnifier/GboardCursorMagnifierPopup;->updateCursorAnchorInfo(Landroid/view/inputmethod/CursorAnchorInfo;)V"),
+    TOP_ROW_NUMBER_HINTS_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/toprownumberhints/GboardTopRowNumberHintsRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
     SHIFT_DELETE_RUNTIME_REMAP_INPUT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->remapInput(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
     SHIFT_DELETE_RUNTIME_ON_TOUCH_EVENT("Ldev/jason/gboardpatches/extension/shiftdelete/GboardShiftDeleteRuntime;->onTouchEvent(Landroid/view/MotionEvent;)V"),
     VIETNAMESE_TONE_RUNTIME_WRAP("Ldev/jason/gboardpatches/extension/vietnamesetone/GboardVietnameseToneRuntime;->wrap(Landroid/view/inputmethod/InputConnection;)Landroid/view/inputmethod/InputConnection;"),
     ACCESS_POINT_COUNT_RUNTIME_APPLY_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accesspointcount/GboardAccessPointCountRuntime;->applyFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     ACCESSIBILITY_LAYOUT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/jason/gboardpatches/extension/accessibilitylayout/GboardAccessibilityLayoutRuntime;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
         EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/jason/gboardpatches/extension/emojikitchenbrowse/GboardEmojiKitchenBrowseRuntime;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+        EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/custom/gboardpatches/emojisize/GboardEmojiSizeRuntime;->applyOverriddenFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    EMOJI_FAST_ACCESS_ROW_RUNTIME_CLOSE_UNLESS_KEYBOARD_VISIBLE("Ldev/jason/gboardpatches/extension/emojibar/GboardEmojiFastAccessRowRuntime;->closeUnlessKeyboardVisible(Ljava/lang/Object;Landroid/view/View;)V"),
         ACCESS_POINT_CONTRIBUTIONS_AFTER_CONTROLLER_CREATED("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->afterControllerCreated(Ljava/lang/Object;Landroid/content/Context;)V"),
     ACCESS_POINT_CONTRIBUTIONS_INCLUDE_ORDER_CATALOG("Ldev/jason/gboardpatches/extension/accesspoint/GboardAccessPointContributionsRuntime;->includeOrderCatalog(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/Object;"),
     ADD_SYMBOLS_RUNTIME_APPEND_CUSTOM_CORPUS_ITEM("Ldev/jason/gboardpatches/extension/addsymbols/GboardAddSymbolsRuntime;->appendCustomCorpusItem(Ljava/lang/Object;)Ljava/lang/Object;"),
@@ -195,6 +199,10 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     CUSTOMSETTINGS_RUNTIME_ENSURE_INITIALIZED("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->ensureInitialized(Landroid/content/Context;)V"),
     CUSTOMSETTINGS_RUNTIME_UNDO_MAX_CHUNK("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyUndoMaxChunkFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
     CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS("Ldev/jason/gboardpatches/extension/customsettings/CustomSettingsHelper;->applyEmojiPickerColumnsFlagValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"),
+    SPACE_SWIPE_LANGUAGE_RUNTIME_ON_INPUT("Ldev/jason/gboardpatches/extension/spaceswipe/GboardSpaceSwipeLanguageRuntime;->onInput(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
+    SUGGESTION_SLOTS_RUNTIME_COUNT("Ldev/jason/gboardpatches/extension/suggestionslots/GboardSuggestionSlotsRuntime;->getSlotCount(Landroid/content/Context;I)I"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_CREATE_CHIP_DRAWABLE("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->createSecondToolbarChipDrawable(Landroid/content/Context;IZ)Landroid/graphics/drawable/Drawable;"),
+    TOOLBAR_ROUND_CHIPS_RUNTIME_SAMPLE_RENDERED_COLOR("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->sampleRenderedColor(Landroid/view/View;)I"),
 }
 
 internal data class RuntimeAbi(

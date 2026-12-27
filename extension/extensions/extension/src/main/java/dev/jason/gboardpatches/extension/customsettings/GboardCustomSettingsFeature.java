@@ -1,268 +1,400 @@
 package dev.jason.gboardpatches.extension.customsettings;
 
 import android.content.Context;
-import android.util.Log;
+import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 
-import java.util.ArrayList;
+import dev.jason.gboardpatches.extension.R;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesIcons;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
+import dev.jason.gboardpatches.extension.favemoji.FavemojiHelper;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
+import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
-
-import dev.jason.gboardpatches.extension.favemoji.FavemojiHelper;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.Feature;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.FeatureHost;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.Row;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.Screen;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.Section;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.SelectorRow;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.SliderRow;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract.SwitchRow;
 
 /**
- * GboardTweaks settings embedded in the Gboard Patches settings hub.
- *
- * <p>This replaces the upstream standalone settings activity, root settings.xml entry and SAF
- * backup codes. Swipe Selection, Favemoji, digit snippets, flag overrides and the Gemini text
- * actions are all sections of this single screen.
+ * Settings feature for Gboard customization tweaks (swipe selection, favemoji, digit snippets,
+ * flag overrides). Backed by {@link CustomSettingsHelper}.
  */
-public final class GboardCustomSettingsFeature implements Feature {
-    private static final String TAG = "GboardPatches";
-    private static final String TITLE = "Custom Settings";
-    private static final String SUMMARY = "Swipe Selection, Favemoji, digit snippets, flag overrides "
-            + "and Gemini text actions.";
+public final class GboardCustomSettingsFeature implements GboardPatchesSettingsContract.Feature {
 
-    public GboardCustomSettingsFeature() {
+    private final String entryTitle;
+    private final String entrySummary;
+    private final String headerBadge;
+    private final String sectionTitle;
+    private final String swipeTitle;
+    private final String swipeSummary;
+    private final String favemojiTitle;
+    private final String favemojiSummary;
+    private final String snippetsTitle;
+    private final String snippetsSummary;
+    private final String flagTitle;
+    private final String flagSummary;
+
+    public GboardCustomSettingsFeature(Context context) {
+        this.entryTitle = text(context, R.string.gboard_patches_custom_settings_title);
+        this.entrySummary = text(context, R.string.gboard_patches_custom_settings_summary);
+        this.headerBadge = text(context, R.string.gboard_patches_header_badge);
+        this.sectionTitle = text(context, R.string.gboard_patches_custom_section);
+        this.swipeTitle = text(context, R.string.gboard_patches_custom_swipe_selection_title);
+        this.swipeSummary = text(context, R.string.gboard_patches_custom_swipe_selection_summary);
+        this.favemojiTitle = text(context, R.string.gboard_patches_custom_favemoji_title);
+        this.favemojiSummary = text(context, R.string.gboard_patches_custom_favemoji_summary);
+        this.snippetsTitle = text(context, R.string.gboard_patches_custom_snippets_title);
+        this.snippetsSummary = text(context, R.string.gboard_patches_custom_snippets_summary);
+        this.flagTitle = text(context, R.string.gboard_patches_custom_flag_overrides_title);
+        this.flagSummary = text(context, R.string.gboard_patches_custom_flag_overrides_summary);
     }
 
     @Override
     public String getEntryTitle() {
-        return TITLE;
+        return entryTitle;
     }
 
     @Override
     public String getEntrySummary() {
-        return SUMMARY;
+        return entrySummary;
+    }
+
+    @Override
+    public int getEntryIcon() {
+        return GboardPatchesIcons.CUSTOM;
+    }
+
+    @Override
+    public String getEntryTone() {
+        return "slate";
     }
 
     @Override
     public boolean isAvailable(@NonNull Context context) {
         return true;
-    }
+            }
 
-    @Override
-    public Screen buildScreen(@NonNull FeatureHost host) {
-        Context context = host == null ? null : host.getContext();
-        if (context == null) {
-            return new Screen(TITLE, TITLE, TITLE, SUMMARY, new ArrayList<Row>());
-        }
-        try {
-            CustomSettingsHelper.ensureInitialized(context);
-        } catch (Throwable failure) {
-            Log.w(TAG, "Failed to load the Custom Settings cache", failure);
-        }
-        List<Section> sections = new ArrayList<Section>();
-        sections.add(swipeSelectionSection(context));
-        sections.add(favemojiSection(host, context));
-        sections.add(flagSection(host, context));
-        sections.add(snippetSection(host));
-        sections.add(geminiSection(host, context));
-        return new Screen(TITLE, "Tweaks", TITLE, SUMMARY,
-                Collections.<GboardPatchesSettingsContract.StatusBlock>emptyList(),
-                sections,
-                GboardPatchesSettingsContract.RefreshPolicy.none(),
+            @Override
+                        public GboardPatchesSettingsContract.Screen buildScreen(
+                                @NonNull GboardPatchesSettingsContract.FeatureHost host) {
+                    Context ctx = host.getContext();
+                    return new GboardPatchesSettingsContract.Screen(
+                            entryTitle,
+                            headerBadge,
+                            entryTitle,
+                            entrySummary,
+                            Collections.emptyList(),
+                            Arrays.asList(
+                                    new GboardPatchesSettingsContract.Section(
+                                            sectionTitle,
+                                            Arrays.asList(
+                                                    new GboardPatchesSettingsContract.NavigationRow(
+                                                            swipeTitle,
+                                                            swipeSummary,
+                                                            true,
+                                                            () -> GboardPatchesSettingsContract.openFeature(host, new GboardSwipeSelectionSettingsFeature(ctx, headerBadge))),
+                                                    new GboardPatchesSettingsContract.NavigationRow(
+                                                            favemojiTitle,
+                                                            favemojiSummary,
+                                                            true,
+                                                            () -> GboardPatchesSettingsContract.openFeature(host, new GboardFavemojiSettingsFeature(ctx, headerBadge))),
+                                                    new GboardPatchesSettingsContract.NavigationRow(
+                                                            snippetsTitle,
+                                                            snippetsSummary,
+                                                            true,
+                                                            () -> GboardPatchesSettingsContract.openFeature(host, new GboardSnippetsSettingsFeature(ctx, headerBadge))),
+                                                    new GboardPatchesSettingsContract.NavigationRow(
+                                                            flagTitle,
+                                                            flagSummary,
+                                                            true,
+                                                            () -> GboardPatchesSettingsContract.openFeature(host, new GboardFlagOverridesSettingsFeature(ctx, headerBadge)))))),
+                            GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT);
     }
 
-    private static Section swipeSelectionSection(Context context) {
-        boolean enabled = CustomSettingsHelper.isSwipeSelectionEnabled(context);
-        List<Row> rows = new ArrayList<Row>();
-        rows.add(new SwitchRow(
-                "Swipe Selection",
-                "Swipe across the keyboard to move the cursor. Swipe from Shift or Delete to select.",
-                true,
-                enabled,
-                value -> {
-                    CustomSettingsHelper.setSwipeSelectionEnabled(value);
-                }));
-        int horizontal = Math.round(CustomSettingsHelper.getHorizontalSensitivity() * 100f);
-        int vertical = Math.round(CustomSettingsHelper.getVerticalSensitivity() * 100f);
-        rows.add(new SliderRow(
-                "Horizontal sensitivity",
-                "Higher values move the cursor further for the same swipe.",
-                50, 200, 10, horizontal, enabled,
-                value -> String.format(Locale.US, "%.1fx", value / 100f),
-                value -> CustomSettingsHelper.setSwipeSensitivity(
-                        value / 100f, CustomSettingsHelper.getVerticalSensitivity())));
-        rows.add(new SliderRow(
-                "Vertical sensitivity",
-                "Higher values move the cursor further for the same vertical swipe.",
-                50, 200, 10, vertical, enabled,
-                value -> String.format(Locale.US, "%.1fx", value / 100f),
-                value -> CustomSettingsHelper.setSwipeSensitivity(
-                        CustomSettingsHelper.getHorizontalSensitivity(), value / 100f)));
-        return new Section("Swipe Selection", rows);
-    }
+    // Sub-feature classes for each custom setting category
+    public static final class GboardSwipeSelectionSettingsFeature implements GboardPatchesSettingsContract.Feature {
+        private final Context context;
+            private final String headerBadge;
 
-    private static Section favemojiSection(FeatureHost host, Context context) {
-        boolean enabled = CustomSettingsHelper.isFavemojiEnabled();
-        String list = CustomSettingsHelper.getFavemojiList();
-        boolean collapse = CustomSettingsHelper.isCollapseEmojiKitchenEnabled();
-        List<Row> rows = new ArrayList<Row>();
-        rows.add(new SwitchRow(
-                "Favemoji",
-                "Pin favorite emojis in the Recent Emojis tab in your own order.",
-                true,
-                enabled,
-                value -> {
-                    CustomSettingsHelper.setFavemojiEnabled(value);
-                    syncFavemoji(context, value, CustomSettingsHelper.getFavemojiList());
-                    GboardPatchesSettingsContract.refresh(host);
-                }));
-        rows.add(new SelectorRow(
-                "Favorite emojis",
-                "Paste or type emojis separated by spaces or commas.",
-                list.trim().isEmpty() ? "Not set" : "Edit",
-                true,
-                () -> GboardPatchesSettingsContract.showTextInputDialog(
-                        host,
-                        "Favorite emojis",
-                        "Paste emojis here",
-                        CustomSettingsHelper.getFavemojiList(),
+            public GboardSwipeSelectionSettingsFeature(Context context, String headerBadge) {
+                this.context = context;
+                this.headerBadge = headerBadge;
+            }
+
+            @Override public String getEntryTitle() { return text(context, R.string.gboard_patches_custom_swipe_selection_title); }
+            @Override public String getEntrySummary() { return text(context, R.string.gboard_patches_custom_swipe_selection_summary); }
+            @Override public int getEntryIcon() { return GboardPatchesIcons.SWIPE_SELECTION; }
+            @Override public String getEntryTone() { return "slate"; }
+            @Override public boolean isAvailable(@NonNull Context context) { return true; }
+            @Override public @NonNull List<GboardPatchesSettingsContract.Feature> getNavigationChildren() { return Collections.emptyList(); }
+
+            @Override public GboardPatchesSettingsContract.Screen buildScreen(@NonNull GboardPatchesSettingsContract.FeatureHost host) {
+                Context ctx = host.getContext();
+                SharedPreferences prefs = GboardPatchesSettings.preferences(ctx);
+                boolean enabled = prefs.getBoolean(CustomSettingsHelper.KEY_SWIPE_SELECTION_ENABLED, true);
+                float hSens = prefs.getFloat(CustomSettingsHelper.KEY_SWIPE_HORIZONTAL_SENSITIVITY, 1.0f);
+                float vSens = prefs.getFloat(CustomSettingsHelper.KEY_SWIPE_VERTICAL_SENSITIVITY, 1.0f);
+
+                GboardPatchesSettingsContract.ToggleRow masterRow = new GboardPatchesSettingsContract.ToggleRow(
+                        text(ctx, R.string.gboard_patches_custom_swipe_selection_enabled_title),
+                        text(ctx, R.string.gboard_patches_custom_swipe_selection_enabled_summary),
+                        true,
+                        enabled,
                         value -> {
-                            CustomSettingsHelper.setFavemojiList(value);
-                            syncFavemoji(context,
-                                    CustomSettingsHelper.isFavemojiEnabled(), value);
+                            prefs.edit().putBoolean(CustomSettingsHelper.KEY_SWIPE_SELECTION_ENABLED, value).apply();
+                            CustomSettingsHelper.invalidateCache();
                             GboardPatchesSettingsContract.refresh(host);
-                        })));
-        rows.add(new SwitchRow(
-                "Collapse Emoji Kitchen",
-                "Keep the Emoji Kitchen panel collapsed.",
-                true,
-                collapse,
-                value -> {
-                    CustomSettingsHelper.setCollapseEmojiKitchenEnabled(value);
-                    GboardPatchesSettingsContract.refresh(host);
-                }));
-        return new Section("Favemoji", rows);
-    }
+                        });
 
-    private static void syncFavemoji(final Context context, final boolean enabled,
-            final String list) {
-        if (context == null) {
-            return;
+                GboardPatchesSettingsContract.SliderRow hSensRow = new GboardPatchesSettingsContract.SliderRow(
+                        text(ctx, R.string.gboard_patches_custom_swipe_horizontal_sensitivity_title),
+                        hSens + "x",
+                        50, 200, 5, (int)(hSens * 100), true,
+                        value -> value / 100f + "x",
+                        value -> {
+                            prefs.edit().putFloat(CustomSettingsHelper.KEY_SWIPE_HORIZONTAL_SENSITIVITY, value / 100f).apply();
+                            CustomSettingsHelper.invalidateCache();
+                            GboardPatchesSettingsContract.refresh(host);
+                        });
+
+                GboardPatchesSettingsContract.SliderRow vSensRow = new GboardPatchesSettingsContract.SliderRow(
+                        text(ctx, R.string.gboard_patches_custom_swipe_vertical_sensitivity_title),
+                        vSens + "x",
+                        50, 200, 5, (int)(vSens * 100), true,
+                        value -> value / 100f + "x",
+                        value -> {
+                            prefs.edit().putFloat(CustomSettingsHelper.KEY_SWIPE_VERTICAL_SENSITIVITY, value / 100f).apply();
+                            CustomSettingsHelper.invalidateCache();
+                            GboardPatchesSettingsContract.refresh(host);
+                        });
+
+                return new GboardPatchesSettingsContract.Screen(
+                    text(ctx, R.string.gboard_patches_custom_swipe_selection_title),
+                        headerBadge,
+                        text(ctx, R.string.gboard_patches_custom_swipe_selection_title),
+                        text(ctx, R.string.gboard_patches_custom_swipe_selection_summary),
+                        Collections.emptyList(),
+                        Arrays.asList(
+                                new GboardPatchesSettingsContract.Section(
+                                        text(ctx, R.string.gboard_patches_custom_swipe_selection_section),
+                                                    Arrays.asList(masterRow, hSensRow, vSensRow))),
+                        GboardPatchesSettingsContract.RefreshPolicy.none(),
+                        GboardPatchesSettingsContract.PanelStyle.FLAT);
+            }
         }
-        final Context app = context.getApplicationContext() != null
-                ? context.getApplicationContext() : context;
-        new Thread(() -> FavemojiHelper.syncFavoritesToDatabase(app, enabled, list),
-                "FavemojiSettingsSync").start();
-    }
 
-    private static Section flagSection(FeatureHost host, Context context) {
-        boolean hideUndo = CustomSettingsHelper.isHideUndoSuggestionsEnabled();
-        int columns = CustomSettingsHelper.getEmojiPickerColumns();
-        List<Row> rows = new ArrayList<Row>();
-        rows.add(new SwitchRow(
-                "Hide Undo/Redo suggestions",
-                "Hide the Undo and Redo chips from the suggestion strip.",
-                true,
-                hideUndo,
-                value -> {
-                    CustomSettingsHelper.setHideUndoSuggestionsEnabled(value);
-                    GboardPatchesSettingsContract.refresh(host);
-                }));
-        rows.add(new SelectorRow(
-                "Emoji picker columns",
-                "Number of emoji columns. Default uses Gboard's value.",
-                columns > 0 ? Integer.toString(columns) : "Default",
-                true,
-                () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
-                        host,
-                        "Emoji picker columns",
-                        "Enter a column count",
-                        columns > 0 ? columns : 8,
+    public static final class GboardFavemojiSettingsFeature implements GboardPatchesSettingsContract.Feature {
+            private final Context context;
+            private final String headerBadge;
+
+            public GboardFavemojiSettingsFeature(Context context, String headerBadge) {
+                this.context = context;
+                this.headerBadge = headerBadge;
+            }
+
+            @Override public String getEntryTitle() { return text(context, R.string.gboard_patches_custom_favemoji_title); }
+            @Override public String getEntrySummary() { return text(context, R.string.gboard_patches_custom_favemoji_summary); }
+            @Override public int getEntryIcon() { return GboardPatchesIcons.FAVEMOJI; }
+            @Override public String getEntryTone() { return "slate"; }
+            @Override public boolean isAvailable(@NonNull Context context) { return true; }
+            @Override public @NonNull List<GboardPatchesSettingsContract.Feature> getNavigationChildren() { return Collections.emptyList(); }
+
+            @Override public GboardPatchesSettingsContract.Screen buildScreen(@NonNull GboardPatchesSettingsContract.FeatureHost host) {
+                Context ctx = host.getContext();
+                SharedPreferences prefs = GboardPatchesSettings.preferences(ctx);
+                boolean enabled = prefs.getBoolean(CustomSettingsHelper.KEY_FAVEMOJI_ENABLED, false);
+                String list = prefs.getString(CustomSettingsHelper.KEY_FAVEMOJI_LIST, "");
+                boolean collapse = prefs.getBoolean(CustomSettingsHelper.KEY_COLLAPSE_EMOJI_KITCHEN, false);
+
+                GboardPatchesSettingsContract.ToggleRow enabledRow = new GboardPatchesSettingsContract.ToggleRow(
+                        text(ctx, R.string.gboard_patches_custom_favemoji_enabled_title),
+                        text(ctx, R.string.gboard_patches_custom_favemoji_enabled_summary),
+                        true,
+                        enabled,
                         value -> {
-                            CustomSettingsHelper.setEmojiPickerColumns(value);
+                            prefs.edit().putBoolean(CustomSettingsHelper.KEY_FAVEMOJI_ENABLED, value).apply();
+                            CustomSettingsHelper.invalidateCache();
                             GboardPatchesSettingsContract.refresh(host);
-                        })));
-        return new Section("Flag overrides", rows);
-    }
+                        });
 
-    private static Section snippetSection(FeatureHost host) {
-        List<Row> rows = new ArrayList<Row>();
-        for (int digit = 0; digit < 10; digit++) {
-            final int slot = digit;
-            String value = CustomSettingsHelper.getSnippet(digit);
-            String display = value.isEmpty() ? "(empty)"
-                    : (value.length() > 24 ? value.substring(0, 24) + "..." : value);
-            rows.add(new SelectorRow(
-                    "Digit snippet " + digit,
-                    "Long-press " + digit + " to insert this text.",
-                    display,
-                    true,
-                    () -> GboardPatchesSettingsContract.showTextInputDialog(
-                            host,
-                            "Digit snippet " + slot,
-                            "Text to insert",
-                            CustomSettingsHelper.getSnippet(slot),
-                            value1 -> {
-                                CustomSettingsHelper.setSnippet(slot, value1);
-                                GboardPatchesSettingsContract.refresh(host);
-                            })));
+                // Tappable row: opens a dialog to edit the pinned emoji list
+                GboardPatchesSettingsContract.CommandRow listRow = new GboardPatchesSettingsContract.CommandRow(
+                        text(ctx, R.string.gboard_patches_custom_favemoji_list_title),
+                        list.isEmpty() ? text(ctx, R.string.gboard_patches_custom_favemoji_list_summary) : list,
+                        true,
+                        () -> GboardPatchesSettingsContract.showTextInputDialog(
+                                host,
+                                text(ctx, R.string.gboard_patches_custom_favemoji_list_title),
+                                text(ctx, R.string.gboard_patches_custom_favemoji_list_summary),
+                                list,
+                                value -> {
+                                    String normalized = value == null ? "" : value;
+                                    CustomSettingsHelper.setFavemojiList(normalized);
+                                    boolean favemojiEnabled = prefs.getBoolean(CustomSettingsHelper.KEY_FAVEMOJI_ENABLED, false);
+                                    try {
+                                        FavemojiHelper.syncFavoritesToDatabase(ctx, favemojiEnabled, normalized);
+                                    } catch (Throwable throwable) {
+                                        android.util.Log.w("GboardPatches", "Failed to sync the favorite emoji list", throwable);
+                                    }
+                                    GboardPatchesSettingsContract.refresh(host);
+                                }));
+
+                GboardPatchesSettingsContract.ToggleRow collapseRow = new GboardPatchesSettingsContract.ToggleRow(
+                        text(ctx, R.string.gboard_patches_custom_collapse_emoji_kitchen_title),
+                        text(ctx, R.string.gboard_patches_custom_collapse_emoji_kitchen_summary),
+                        true,
+                        collapse,
+                        value -> {
+                            prefs.edit().putBoolean(CustomSettingsHelper.KEY_COLLAPSE_EMOJI_KITCHEN, value).apply();
+                            CustomSettingsHelper.invalidateCache();
+                            GboardPatchesSettingsContract.refresh(host);
+                        });
+
+                return new GboardPatchesSettingsContract.Screen(
+                        text(ctx, R.string.gboard_patches_custom_favemoji_title),
+                        headerBadge,
+                        text(ctx, R.string.gboard_patches_custom_favemoji_title),
+                        text(ctx, R.string.gboard_patches_custom_favemoji_summary),
+                        Collections.emptyList(),
+                        Arrays.asList(
+                                new GboardPatchesSettingsContract.Section(
+                                        text(ctx, R.string.gboard_patches_custom_favemoji_section),
+                                                    Arrays.asList(enabledRow, listRow, collapseRow))),
+                        GboardPatchesSettingsContract.RefreshPolicy.none(),
+                        GboardPatchesSettingsContract.PanelStyle.FLAT);
+            }
         }
-        return new Section("Digit snippets (0-9)", rows);
-    }
 
-    private static Section geminiSection(FeatureHost host, Context context) {
-        List<Row> rows = new ArrayList<Row>();
-        String apiKey = CustomSettingsHelper.getGeminiApiKey();
-        rows.add(new SelectorRow(
-                "Gemini API key",
-                "Used by the G (Action 1) and Q (Action 2) keys.",
-                apiKey.trim().isEmpty() ? "Not set" : "Set",
-                true,
-                () -> GboardPatchesSettingsContract.showTextInputDialog(
-                        host,
-                        "Gemini API key",
-                        "Paste your API key",
-                        CustomSettingsHelper.getGeminiApiKey(),
+    public static final class GboardSnippetsSettingsFeature implements GboardPatchesSettingsContract.Feature {
+            private final Context context;
+            private final String headerBadge;
+
+            public GboardSnippetsSettingsFeature(Context context, String headerBadge) {
+                this.context = context;
+                this.headerBadge = headerBadge;
+            }
+
+            @Override public String getEntryTitle() { return text(context, R.string.gboard_patches_custom_snippets_title); }
+            @Override public String getEntrySummary() { return text(context, R.string.gboard_patches_custom_snippets_summary); }
+            @Override public int getEntryIcon() { return GboardPatchesIcons.SNIPPETS; }
+            @Override public String getEntryTone() { return "slate"; }
+            @Override public boolean isAvailable(@NonNull Context context) { return true; }
+            @Override public @NonNull List<GboardPatchesSettingsContract.Feature> getNavigationChildren() { return Collections.emptyList(); }
+
+            @Override public GboardPatchesSettingsContract.Screen buildScreen(@NonNull GboardPatchesSettingsContract.FeatureHost host) {
+                Context ctx = host.getContext();
+                SharedPreferences prefs = GboardPatchesSettings.preferences(ctx);
+
+                java.util.List<GboardPatchesSettingsContract.Row> rows = new java.util.ArrayList<>();
+                for (int i = 0; i < 10; i++) {
+                    final int digit = i;
+                    String value = prefs.getString(CustomSettingsHelper.KEY_SNIPPET_PREFIX + digit, "");
+                    final String currentValue = value;
+                    rows.add(new GboardPatchesSettingsContract.CommandRow(
+                            text(ctx, R.string.gboard_patches_custom_snippet_title, String.valueOf(digit)),
+                            value.isEmpty() ? text(ctx, R.string.gboard_patches_custom_snippet_summary) : value,
+                            true,
+                            () -> GboardPatchesSettingsContract.showTextInputDialog(
+                                    host,
+                                    text(ctx, R.string.gboard_patches_custom_snippet_title, String.valueOf(digit)),
+                                    text(ctx, R.string.gboard_patches_custom_snippet_summary),
+                                    currentValue,
+                                    newValue -> {
+                                        CustomSettingsHelper.setSnippet(digit, newValue == null ? "" : newValue);
+                                        GboardPatchesSettingsContract.refresh(host);
+                                    })));
+                }
+
+                return new GboardPatchesSettingsContract.Screen(
+                        text(ctx, R.string.gboard_patches_custom_snippets_title),
+                        headerBadge,
+                        text(ctx, R.string.gboard_patches_custom_snippets_title),
+                        text(ctx, R.string.gboard_patches_custom_snippets_summary),
+                        Collections.emptyList(),
+                        Collections.singletonList(new GboardPatchesSettingsContract.Section(
+                                text(ctx, R.string.gboard_patches_custom_snippets_section), rows)),
+                        GboardPatchesSettingsContract.RefreshPolicy.none(),
+                        GboardPatchesSettingsContract.PanelStyle.FLAT);
+            }
+        }
+
+    public static final class GboardFlagOverridesSettingsFeature implements GboardPatchesSettingsContract.Feature {
+        private final Context context;
+            private final String headerBadge;
+
+            public GboardFlagOverridesSettingsFeature(Context context, String headerBadge) {
+                this.context = context;
+                this.headerBadge = headerBadge;
+            }
+
+            @Override public String getEntryTitle() { return text(context, R.string.gboard_patches_custom_flag_overrides_title); }
+            @Override public String getEntrySummary() { return text(context, R.string.gboard_patches_custom_flag_overrides_summary); }
+            @Override public int getEntryIcon() { return GboardPatchesIcons.FLAG_OVERRIDE; }
+            @Override public String getEntryTone() { return "slate"; }
+            @Override public boolean isAvailable(@NonNull Context context) { return true; }
+            @Override public @NonNull List<GboardPatchesSettingsContract.Feature> getNavigationChildren() { return Collections.emptyList(); }
+
+            @Override public GboardPatchesSettingsContract.Screen buildScreen(@NonNull GboardPatchesSettingsContract.FeatureHost host) {
+                Context ctx = host.getContext();
+                SharedPreferences prefs = GboardPatchesSettings.preferences(ctx);
+                boolean hideUndo = prefs.getBoolean(CustomSettingsHelper.KEY_HIDE_UNDO_SUGGESTIONS, false);
+                int columns = prefs.getInt(CustomSettingsHelper.KEY_EMOJI_PICKER_COLUMNS, 0);
+
+                GboardPatchesSettingsContract.ToggleRow hideUndoRow = new GboardPatchesSettingsContract.ToggleRow(
+                        text(ctx, R.string.gboard_patches_custom_hide_undo_suggestions_title),
+                        text(ctx, R.string.gboard_patches_custom_hide_undo_suggestions_summary),
+                        true,
+                        hideUndo,
                         value -> {
-                            CustomSettingsHelper.setGeminiApiKey(value);
+                            prefs.edit().putBoolean(CustomSettingsHelper.KEY_HIDE_UNDO_SUGGESTIONS, value).apply();
+                            CustomSettingsHelper.invalidateCache();
                             GboardPatchesSettingsContract.refresh(host);
-                        })));
-        String prompt1 = CustomSettingsHelper.getGeminiAction1Prompt();
-        rows.add(new SelectorRow(
-                "Action 1 prompt (G)",
-                "Instruction for rewriting the selection or editor text.",
-                prompt1.trim().isEmpty() ? "Default" : "Edit",
-                true,
-                () -> GboardPatchesSettingsContract.showTextInputDialog(
-                        host,
-                        "Action 1 prompt",
-                        "Instruction for Gemini",
-                        CustomSettingsHelper.getGeminiAction1Prompt(),
-                        value -> {
-                            CustomSettingsHelper.setGeminiAction1Prompt(value);
-                            GboardPatchesSettingsContract.refresh(host);
-                        })));
-        String prompt2 = CustomSettingsHelper.getGeminiAction2Prompt();
-        rows.add(new SelectorRow(
-                "Action 2 prompt (Q)",
-                "Instruction for replying to the clipboard conversation.",
-                prompt2.trim().isEmpty() ? "Default" : "Edit",
-                true,
-                () -> GboardPatchesSettingsContract.showTextInputDialog(
-                        host,
-                        "Action 2 prompt",
-                        "Instruction for Gemini",
-                        CustomSettingsHelper.getGeminiAction2Prompt(),
-                        value -> {
-                            CustomSettingsHelper.setGeminiAction2Prompt(value);
-                            GboardPatchesSettingsContract.refresh(host);
-                        })));
-        return new Section("Gemini actions", rows);
+                        });
+
+                GboardPatchesSettingsContract.SelectorRow columnsRow = new GboardPatchesSettingsContract.SelectorRow(
+                        text(ctx, R.string.gboard_patches_custom_emoji_picker_columns_title),
+                        text(ctx, R.string.gboard_patches_custom_emoji_picker_columns_summary),
+                        columns > 0 ? Integer.toString(columns) : text(ctx, R.string.gboard_patches_option_default),
+                        true,
+                        () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
+                                host,
+                                text(ctx, R.string.gboard_patches_custom_emoji_picker_columns_title),
+                                text(ctx, R.string.gboard_patches_custom_emoji_picker_columns_dialog_hint),
+                                columns,
+                                value -> {
+                                    prefs.edit().putInt(CustomSettingsHelper.KEY_EMOJI_PICKER_COLUMNS, Math.max(0, value)).apply();
+                                    CustomSettingsHelper.invalidateCache();
+                                    GboardPatchesSettingsContract.refresh(host);
+                                }));
+
+                return new GboardPatchesSettingsContract.Screen(
+                    text(ctx, R.string.gboard_patches_custom_flag_overrides_title),
+                        headerBadge,
+                        text(ctx, R.string.gboard_patches_custom_flag_overrides_title),
+                        text(ctx, R.string.gboard_patches_custom_flag_overrides_summary),
+                        Collections.emptyList(),
+                        Arrays.asList(
+                                new GboardPatchesSettingsContract.Section(
+                                        text(ctx, R.string.gboard_patches_custom_flag_overrides_section),
+                                        Arrays.asList(hideUndoRow, columnsRow))),
+                        GboardPatchesSettingsContract.RefreshPolicy.none(),
+                        GboardPatchesSettingsContract.PanelStyle.FLAT);
+            }
+        }
+
+    private static String text(Context context, int resId, Object... args) {
+            if (args == null || args.length == 0) {
+                return GboardSettingsText.get(context, resId);
+            }
+            return GboardSettingsText.format(context, resId, args);
+        }
+
+        private static String text(int resId, Object... args) {
+            // This overload is used when context is available implicitly
+            // But we need a context, so we'll throw an exception to catch misuse
+            throw new UnsupportedOperationException("text(int, Object...) requires a Context");
+        }
     }
-}

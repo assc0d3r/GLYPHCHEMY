@@ -1,8 +1,11 @@
 package dev.jason.gboardpatches.patches.gboard.features.addsymbols
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_18_8_3
+import dev.jason.gboardpatches.patches.gboard.shared.GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.GboardExpressionCorpusPatchState
 import dev.jason.gboardpatches.patches.gboard.shared.findMutableMethodOrThrow
 import dev.jason.gboardpatches.patches.gboard.shared.indexOfFirstMoveResultAfter
@@ -16,7 +19,7 @@ import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeAbiCatalo
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallEmitter
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallId
 
-private const val EXPRESSION_CORPUS_MANAGER_CLASS = "Lgva;"
+private const val EXPRESSION_CORPUS_MANAGER_CLASS = "Lgzo;"
 
 internal val gboardZhuyinCustomSymbolsCorpusPatch = bytecodePatch(
     description = "在 expression corpus list 追加自訂 symbol tab。"
@@ -27,7 +30,7 @@ internal val gboardZhuyinCustomSymbolsCorpusPatch = bytecodePatch(
         val mutableMethod = findMutableMethodOrThrow(
             classType = EXPRESSION_CORPUS_MANAGER_CLASS,
             name = "a",
-            returnType = "Lwhe;",
+            returnType = "Lwyx;",
             parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z")
         )
         mutableMethod.applyZhuyinCustomSymbolsCorpusDelegate()
@@ -38,16 +41,19 @@ internal fun MutableMethod.applyZhuyinCustomSymbolsCorpusDelegate(): MutableMeth
     check(
         definingClass.toString() == EXPRESSION_CORPUS_MANAGER_CLASS &&
             name.toString() == "a" &&
-            returnType.toString() == "Lwhe;" &&
+            returnType.toString() == "Lwyx;" &&
             parameterTypes.map(CharSequence::toString) ==
             listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
     ) {
         "Refusing non-target Custom Symbols corpus method " +
             "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
     }
-    val state = requireGboardExpressionCorpusPatchState()
+    val state = requireGboardExpressionCorpusPatchState(
+        GBOARD_EXPRESSION_CORPUS_18_8_3,
+        GBOARD_EXPRESSION_CORPUS_FINGERPRINTS_18_8_3,
+    )
     val instructions = implementation?.instructions
-        ?: error("No instructions available in gri.a")
+        ?: error("No instructions available in gzo.a")
     val collectCallIndices = methodCallIndices(
         definingClass = "Lj$/util/stream/Stream;",
         name = "collect",
@@ -55,7 +61,7 @@ internal fun MutableMethod.applyZhuyinCustomSymbolsCorpusDelegate(): MutableMeth
         parameterTypes = listOf("Lj$/util/stream/Collector;")
     )
     check(collectCallIndices.size == 2) {
-        "Expected exactly two Stream.collect calls in gri.a"
+        "Expected exactly two Stream.collect calls in gzo.a, found ${collectCallIndices.size}"
     }
     val customReferences = instructions.count {
         it.isMethodReference(CUSTOM_SYMBOLS_RUNTIME_DESCRIPTOR)
@@ -75,10 +81,12 @@ internal fun MutableMethod.applyZhuyinCustomSymbolsCorpusDelegate(): MutableMeth
 
     val collectCallIndex = collectCallIndices.last()
     val moveResultIndex = indexOfFirstMoveResultAfter(collectCallIndex)
-    check(moveResultIndex >= 0) { "Could not resolve final collect() move-result in gri.a" }
+    check(moveResultIndex >= 0) { "Could not resolve final collect() move-result in gzo.a" }
     val resultRegister = returnRegisterAt(moveResultIndex)
-    check(instructions.getOrNull(moveResultIndex + 1)?.isOpcode("CHECK_CAST") == true) {
-        "Final collect() result in gri.a is not cast to vvw"
+    check(instructions.getOrNull(moveResultIndex + 1)?.isRegisterOperation(
+        "CHECK_CAST", resultRegister,
+    ) == true) {
+        "Final collect() result in gzo.a is not cast to Lwyx;"
     }
     addInstructions(moveResultIndex + 2, buildCorpusAppendDelegate(resultRegister))
     validateCustomSymbolsCorpusDelegate()
@@ -86,7 +94,7 @@ internal fun MutableMethod.applyZhuyinCustomSymbolsCorpusDelegate(): MutableMeth
 }
 
 private fun MutableMethod.validateCustomSymbolsCorpusDelegate() {
-    val instructions = implementation?.instructions ?: error("No instructions available in gri.a")
+    val instructions = implementation?.instructions ?: error("No instructions available in gzo.a")
     val collectCallIndices = methodCallIndices(
         definingClass = "Lj$/util/stream/Stream;",
         name = "collect",
@@ -94,10 +102,10 @@ private fun MutableMethod.validateCustomSymbolsCorpusDelegate() {
         parameterTypes = listOf("Lj$/util/stream/Collector;")
     )
     check(collectCallIndices.size == 2) {
-        "Expected exactly two Stream.collect calls in gri.a"
+        "Expected exactly two Stream.collect calls in gzo.a, found ${collectCallIndices.size}"
     }
     val moveResultIndex = indexOfFirstMoveResultAfter(collectCallIndices.last())
-    check(moveResultIndex >= 0) { "Could not resolve final collect() move-result in gri.a" }
+    check(moveResultIndex >= 0) { "Could not resolve final collect() move-result in gzo.a" }
     val expectedResultRegister = returnRegisterAt(moveResultIndex)
     val customIndex = instructions.indexOfFirst {
         it.isMethodReference(CUSTOM_SYMBOLS_RUNTIME_DESCRIPTOR)
@@ -118,15 +126,21 @@ private fun MutableMethod.validateCustomSymbolsCorpusDelegate() {
             ) == true &&
             resultRegister == expectedResultRegister &&
             instructions.getOrNull(customIndex + 1)?.isRegisterOperation(
-                "MOVE_RESULT_OBJECT", resultRegister,
+                "MOVE_RESULT_OBJECT", SCRATCH_REGISTER,
             ) == true &&
             instructions.getOrNull(customIndex + 2)?.isRegisterOperation(
-                "CHECK_CAST", resultRegister,
-            ) == true,
+                "CHECK_CAST", SCRATCH_REGISTER,
+            ) == true &&
+            instructions.getOrNull(customIndex + 3)?.isOpcode("MOVE_OBJECT") == true &&
+            (instructions.getOrNull(customIndex + 3) as TwoRegisterInstruction)?.let {
+                it.registerA == expectedResultRegister && it.registerB == SCRATCH_REGISTER
+            } == true,
     ) {
         "Custom Symbols corpus delegate is incomplete or malformed"
     }
 }
+
+private const val SCRATCH_REGISTER = 4
 
 private fun buildCorpusAppendDelegate(register: Int): String = """
     ${RuntimeCallEmitter.invoke(
@@ -134,9 +148,11 @@ private fun buildCorpusAppendDelegate(register: Int): String = """
         "v$register",
     )}
 
-    move-result-object v$register
+    move-result-object v$SCRATCH_REGISTER
 
-    check-cast v$register, Lwhe;
+    check-cast v$SCRATCH_REGISTER, Lwyx;
+
+    move-object v$register, v$SCRATCH_REGISTER
 """.trimIndent()
 
 private val CUSTOM_SYMBOLS_RUNTIME_DESCRIPTOR = RuntimeAbiCatalog.abi(

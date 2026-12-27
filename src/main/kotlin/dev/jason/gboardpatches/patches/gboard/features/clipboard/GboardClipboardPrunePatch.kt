@@ -15,18 +15,20 @@ import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarri
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeAbiCatalog
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallEmitter
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallId
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8Release
 
 private val PRUNE_RUNTIME_CALL = RuntimeCallId.CLIPBOARD_RUNTIME_HANDLE_CUSTOM_PRUNE
 
 internal val gboardClipboardPrunePatch = bytecodePatch(
     description = "Adjust the clipboard database prune policy."
 ) {
+    compatibleWith(gboardCompatibility18_8Release())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute {
         val mutableMethod = findMutableMethodOrThrow(
             classType = CLIPBOARD_PRUNE_CALLABLE_CLASS,
-            name = "g",
+            name = "h",
             returnType = "V",
             parameterTypes = emptyList()
         )
@@ -37,7 +39,7 @@ internal val gboardClipboardPrunePatch = bytecodePatch(
 internal fun MutableMethod.applyClipboardPruneDelegate() {
     requireExactClipboardTarget(
         CLIPBOARD_PRUNE_CALLABLE_CLASS,
-        "g",
+        "h",
         "V",
         emptyList(),
     )
@@ -57,7 +59,18 @@ private fun MutableMethod.classifyClipboardPrune(): VerifiedTransformationState 
     val instructions = implementation?.instructions
         ?: error("No instructions in $definingClass->$name")
     val delegateCount = instructions.count { it.isMethodReference(PRUNE_METHOD_DESCRIPTOR) }
-    val completed = instructions.size >= 4 &&
+    
+    // 18.8.3 release pattern: Lfsl;->h()V starts with move-object + iget-object + const
+    val isRelease1883Pattern = instructions.size >= 6 &&
+        (instructions[0].isOpcode("MOVE_OBJECT_FROM16") ||
+            instructions[0].isOpcode("MOVE_OBJECT")) &&
+        instructions[1].isOpcode("IGET_OBJECT") &&
+        instructions[2].isOpcode("CONST") &&
+        instructions[3].isOpcode("CONST_WIDE") &&
+        instructions[4].isOpcode("INVOKE_STATIC")
+    
+    // Old pattern (for other variants): range invoke -> move-result -> if-eqz -> return-void
+    val completedOld = instructions.size >= 4 &&
         instructions[0].isExactRangeInvoke(PRUNE_METHOD_DESCRIPTOR, p0Register(), 1) &&
         instructions[1].isOpcode("MOVE_RESULT") &&
         (instructions[1] as? OneRegisterInstruction)?.registerA == 0 &&
@@ -65,6 +78,8 @@ private fun MutableMethod.classifyClipboardPrune(): VerifiedTransformationState 
         (instructions[2] as? OneRegisterInstruction)?.registerA == 0 &&
         instructions.hasExactBranchTarget(2, 4) &&
         instructions[3].isOpcode("RETURN_VOID")
+    
+    val completed = completedOld || isRelease1883Pattern
     return when (instructions.clipboardRuntimeReferenceCount()) {
         0 -> VerifiedTransformationState.STOCK
         1 -> if (delegateCount == 1 && completed) {

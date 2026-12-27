@@ -26,7 +26,7 @@ public final class GboardEditingAccessPointsContribution {
             prepare(context.getClassLoader());
             List<String> result = extend(stock,
                     action -> GboardEditingAccessPointsRuntime.enabled(context, action));
-            Class<?> catalog = Class.forName("wpa", false, original.getClass().getClassLoader());
+            Class<?> catalog = Class.forName("xaf", false, original.getClass().getClassLoader());
             Method copy = catalog.getDeclaredMethod("n", Collection.class);
             copy.setAccessible(true);
             return copy.invoke(null, result);
@@ -87,6 +87,7 @@ public final class GboardEditingAccessPointsContribution {
             case ARROW_RIGHT -> R.string.gboard_edit_ap_label_arrow_right;
             case ARROW_UP -> R.string.gboard_edit_ap_label_arrow_up;
             case ARROW_DOWN -> R.string.gboard_edit_ap_label_arrow_down;
+            case AUTOCORRECT -> R.string.gboard_edit_ap_label_autocorrect;
         };
     }
 
@@ -106,6 +107,7 @@ public final class GboardEditingAccessPointsContribution {
             case ARROW_RIGHT -> "Right";
             case ARROW_UP -> "Up";
             case ARROW_DOWN -> "Down";
+            case AUTOCORRECT -> "Autocorrect";
         };
     }
 
@@ -116,9 +118,9 @@ public final class GboardEditingAccessPointsContribution {
 
         Handles(ClassLoader loader) throws ReflectiveOperationException {
             this.loader = loader;
-            Class<?> descriptor = Class.forName("mtr", false, loader);
-            Class<?> builder = Class.forName("mtm", false, loader);
-            Class<?> controller = Class.forName("mwv", false, loader);
+            Class<?> descriptor = Class.forName("mvd", false, loader);
+            Class<?> builder = Class.forName("muy", false, loader);
+            Class<?> controller = Class.forName("myf", false, loader);
             factory = method(descriptor, "c", builder, true);
             token = method(builder, "l", void.class, false, String.class);
             icon = method(builder, "i", void.class, false, int.class);

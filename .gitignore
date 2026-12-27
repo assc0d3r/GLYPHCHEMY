@@ -60,6 +60,7 @@ kveld-source/
 rambler-bangla-v35-src/
 rea-1883-release/
 extensions/
+!/extension/extensions/
 *.zip
 
 # Voice extension module and its prebuilt runtime dex are tracked despite the broad extensions/

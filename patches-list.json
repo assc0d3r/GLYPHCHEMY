@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.5.16",
   "patches": [
     {
       "name": "AI Writing Tools",
@@ -8,8 +8,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -22,8 +21,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -36,8 +34,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -50,8 +47,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a"
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
@@ -64,8 +61,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -78,8 +75,20 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Auto unblock microphone",
+      "description": "Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -92,8 +101,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -106,8 +115,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -120,8 +129,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -134,8 +143,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -148,8 +157,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -162,8 +171,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -186,8 +194,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -200,8 +207,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -214,8 +220,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -229,8 +234,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -243,8 +248,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -257,8 +261,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -271,8 +275,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -285,8 +289,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -299,8 +302,19 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Custom Settings",
+      "description": "Adds the GboardTweaks controls to the Gboard Patches settings: Swipe Selection, Favemoji, Emoji Picker Columns, Hide Undo/Redo Suggestions and the 0-9 digit snippets. Applies the undo_max_chunk and emoji_picker_columns flag overrides.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -313,8 +327,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -327,8 +341,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -341,8 +354,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -382,8 +395,21 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Dictation filler cleaner",
+      "description": "Removes spoken fillers (um, uh, er, hmm and your own list) and stutters from final offline dictation chunks, and offers a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never cleaned.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -396,8 +422,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -410,8 +436,21 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Emoji Frequent Enhancements",
+      "description": "Improves the frequent emoji panel in Gboard's emoji picker with better rendering, ordering, and loading of frequently used emojis.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -424,8 +463,49 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Emoji Kitchen Browse",
+      "description": "啟用 Emoji Kitchen 瀏覽介面\nEnable Emoji Kitchen browse interface.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Change Emoji Size",
+      "description": "自訂 Gboard Emoji 顯示大小\nCustomize Gboard emoji display size.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Emoji Search Fallback",
+      "description": "Provides fallback suggestions (recent emojis, popular emojis) when emoji search returns no results, ensuring users always have emoji options available.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -438,8 +518,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -452,8 +531,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -466,8 +545,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -480,8 +558,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -494,8 +572,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a"
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
@@ -504,11 +582,13 @@
       "name": "English QWERTY Flick Case",
       "description": "英文 QWERTY 鍵盤上滑大寫、下滑小寫\nFlick up for uppercase and flick down for lowercase on the English QWERTY keyboard. Flicking down also overrides auto-capitalization.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "English QWERTY Flick Case"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -521,22 +601,22 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
     },
     {
-      "name": "Expressive Keyboard (Beta)",
-      "description": "[Beta] Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
+      "name": "Expressive Keyboard",
+      "description": "Add Expressive Keyboard styles, Material 3 Expressive shapes, AGSL Liquid Glass, sounds, OpenGL shaders, and QuickJS mods to Gboard.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -549,8 +629,20 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Favemoji",
+      "description": "Pin favorite emojis in Gboard's Recent Emojis tab in exact user-defined order. Installs SQLite write-freeze triggers on the emoji_shares table so Gboard cannot overwrite or reorder pinned rows.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -563,8 +655,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -577,8 +668,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -591,8 +682,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -605,8 +695,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -619,8 +709,35 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Gboard Flag Family Composer",
+      "description": "Compose selected Gboard flag getter policies in one verified transformation.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Gboard Pointer Owner Composer",
+      "description": "Compose the admitted Gboard pointer-owner transformations in a verified order.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -633,8 +750,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -647,8 +763,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -661,8 +777,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -675,8 +791,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -689,8 +804,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -698,14 +813,14 @@
     },
     {
       "name": "Hidden Flags Override",
-      "description": "Applies curated Gboard 18.5.4 hidden/beta flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4.",
+      "description": "Applies curated Gboard 18.5.4 hidden flags (direct quick-paste chip, Rambler toolbar overflow, preserve rewritten on revert, auto parallel retry, toolbar entry, UI persistence, emoji skin-tone replacement, email provider completion) through Gboard's own OVERRIDE flag store with live toggles inside Settings. Ported from nl-morphe-patches for Gboard 18.5.4.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -718,8 +833,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -732,8 +846,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -746,12 +860,45 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
+    },
+    {
+      "name": "Install a Copy",
+      "description": "Installs this Gboard next to the original one.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "packageSuffix",
+          "title": "Package name suffix",
+          "description": "Suffix appended to the package name (e.g. clone).",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "clone",
+          "values": null
+        },
+        {
+          "key": "appLabel",
+          "title": "App display name",
+          "description": "Custom display name for the cloned app. Leave empty for default.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Key Mapper Watchdog",
@@ -760,8 +907,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -774,8 +921,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -788,8 +934,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -804,8 +950,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -818,8 +963,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -832,8 +977,23 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Long Press Quick Actions Pointer Owner",
+      "description": "在 18.0.3 pointer owner 完成後補用 Gboard stock long-press scheduler。",
+      "use": true,
+      "dependencies": [
+        "Gboard Pointer Owner Composer"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -843,11 +1003,37 @@
       "name": "Long-Press Editing Shortcuts",
       "description": "在英文 QWERTY 與注音鍵盤加入全選、復原、複製、剪下、貼上與重做長按快捷鍵\nAdd Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts to English QWERTY and Zhuyin.",
       "use": true,
+      "dependencies": [
+        "Long Press Quick Actions Pointer Owner"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Material 3 Expressive Look",
+      "description": "M3 Expressive sunburst/4-leaf clover toolbar + spring physics. Styles header keys, companion widget, key press scale, and popup entrance.",
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Mic During Call",
+      "description": "Allows voice typing to work during active phone calls by keeping the microphone accessible. Requires Android 11+.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -860,8 +1046,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -874,8 +1059,21 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Patch Conflict & Synergy Advisor",
+      "description": "Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -888,8 +1086,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -902,8 +1099,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -911,15 +1107,14 @@
     },
     {
       "name": "Rambler AI Write & Saved Prompts",
-      "description": "Fixes Gboard's AI Write (Writing Tools V2) prompt and <DRAFT> recovery, adds a quick-tap saved prompts bar above Describe your edit, and lets you choose which saved prompts and built-in styles appear on the AI Rewrite bar. Requires Rambler voice typing.",
+      "description": "Fixes Describe your edit, adds one-tap saved prompts to both AI Write panels, and lets you show or hide built-in styles on the AI Rewrite bar. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
       "use": true,
-      "dependencies": [
-        "Rambler voice typing"
-      ],
+      "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -933,8 +1128,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -949,8 +1144,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -964,8 +1158,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -979,8 +1173,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -994,8 +1188,8 @@
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1010,8 +1204,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1026,8 +1220,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1042,8 +1236,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1058,8 +1252,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1074,8 +1268,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1088,8 +1282,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1102,8 +1296,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1116,8 +1310,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1130,8 +1324,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1190,8 +1384,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1204,8 +1398,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1218,8 +1412,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1232,8 +1425,21 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a"
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Selection Caps Cycling",
+      "description": "Cycle through case options (lowercase, UPPERCASE, Title Case, Sentence case) for selected text via keyboard shortcuts.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
@@ -1245,8 +1451,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1271,8 +1476,22 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Smart Pair Auto-Close & Wrap Selection",
+      "description": "Typing (, [, {, \", or ` wraps the selected text or inserts the matching pair and places the cursor between them; backspacing between an empty pair deletes both characters.",
+      "use": true,
+      "dependencies": [
+        "Toolbar Text Action Service Capture"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1285,8 +1504,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1299,8 +1517,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1313,8 +1530,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1327,8 +1544,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1355,8 +1572,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1369,8 +1586,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1383,8 +1600,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1397,8 +1613,23 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Swipe Left Delete Pointer Owner",
+      "description": "在 pointer-owner 家族攔截向左滑動手勢並轉為刪除。",
+      "use": true,
+      "dependencies": [
+        "Gboard Pointer Owner Composer"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1408,11 +1639,12 @@
       "name": "Swipe Left to Delete",
       "description": "向左滑動鍵盤即為退格鍵，滑動時逐字刪除，持續按住則改為逐詞刪除。\nSliding left anywhere on the keyboard acts as backspace and deletes characters while you drag; keep holding to delete whole words.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "Swipe Left Delete Pointer Owner"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1425,8 +1657,19 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Swipe Selection",
+      "description": "Swipe horizontally across the keyboard to move the cursor linearly, or drag starting from Shift / Delete for character selection. Off by default; symbols, editing shortcuts, and non-Latin keyboards are unaffected.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1439,8 +1682,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1453,8 +1696,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1467,8 +1709,9 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a"
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
@@ -1484,8 +1727,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1498,8 +1740,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1512,8 +1754,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1526,8 +1768,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1543,8 +1785,7 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1557,8 +1798,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1571,8 +1812,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1585,8 +1826,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1599,8 +1840,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1613,8 +1853,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1627,8 +1867,7 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1641,8 +1880,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1655,8 +1894,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1671,8 +1910,8 @@
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1682,11 +1921,29 @@
       "name": "Zhuyin Slide Input",
       "description": "注音鍵盤支持上下滑輸入\nEnable slide-up and slide-down input on the Zhuyin keyboard.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "Zhuyin Slide Input Pointer Anchor"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Zhuyin Slide Input Pointer Anchor",
+      "description": "在 18.0.3 pvi reset 前固定普通注音滑動的起始 key。",
+      "use": true,
+      "dependencies": [
+        "Gboard Pointer Owner Composer"
+      ],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1699,8 +1956,8 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
@@ -1713,145 +1970,461 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
     },
     {
-      "name": "Auto unblock microphone",
-      "description": "Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+.",
+      "name": "Per-app keyboard language",
+      "description": "Adds an \"App keyboard language\" screen (under \"LW patch\" in Gboard settings): pick, for each installed app, which of your Gboard languages the keyboard switches to when it opens there (or Default to leave it). Apps set to Default get the previous language back.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
     },
     {
-      "name": "Smart Pair Auto-Close & Wrap Selection",
-      "description": "Typing (, [, {, \", or ` wraps the selected text or inserts the matching pair and places the cursor between them; backspacing between an empty pair deletes both characters.",
+      "name": "Learned words backup",
+      "description": "Adds the Learned words backup settings screen.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Add Gboard Signature Bypass",
+      "description": "Force Gboard's own signature whitelist checks to pass.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Clipboard Enhancements",
+      "description": "Enhance clipboard retention time, item count limit, preview lines, countdown/creation time labels, order index, and column count.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Enable cursor trackpad mode",
+      "description": "Long-press the space bar to use cursor trackpad and lock modes.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Incognito Mode Toggle",
+      "description": "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Latin Globe Key Ignore Interval",
+      "description": "新增英文鍵盤地球鍵忽略時間覆寫，可獨立控制輸入後切語言延遲\nAdd an independent English globe key ignore interval override for post-typing language-switch delay.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Disable One-Handed Mode on Long-Press Enter",
+      "description": "Prevents long-pressing the Enter key from triggering one-handed mode while keeping toolbar and settings one-handed mode working (live toggleable under Encarnian Patches).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Modern Keypress Haptics",
+      "description": "Enables crisp Android VibrationEffect primitives (PRIMITIVE_CLICK) on supported devices for keypress and backspace haptics, with a live toggle under Encarnian Patches.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Stable Emoji Fast-Access Row",
+      "description": "Keeps Gboard's emoji fast-access row mounted while the keyboard stays visible, preventing the row from collapsing and re-animating on every keyboard-context switch.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "App Name & ID",
+      "description": "Makes these patches work on their own: installs as \"Gboard Rambler\" next to Google's Gboard, with Rambler turned on. If you also use GboardWu, this does nothing and GboardWu's name and ID are kept, so you can leave it on.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "app_display_name",
+          "title": "Keyboard name",
+          "description": "The name shown on your phone. Not used together with GboardWu.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Gboard Rambler",
+          "values": null
+        },
+        {
+          "key": "package_name",
+          "title": "App ID",
+          "description": "Leave this as it is, unless your keyboard already uses another ID. Android sees a different ID as a different app, which starts without your settings. Not used together with GboardWu.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "dev.jason.com.google.android.inputmethod.latin",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Autofill Toolbar Button",
+      "description": "Adds a secure Autofill quick-access button to the toolbar and tools grid to manually trigger your active Android Autofill provider (Bitwarden, Google Password Manager, Samsung Pass, 1Password, KeePassDX, Proton Pass) when automatic suggestions do not appear. Includes an optional fallback to open your password manager if the active field rejects manual Autofill.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Circle to Search Enter Key",
+      "description": "Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Cursor Magnifier",
+      "description": "Show an adaptive floating cursor magnifier during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Hide Top Row Number Hints",
+      "description": "Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "One-Tap AI Rewrite Button",
+      "description": "Adds a permanent ✨ AI Rewrite button beside Gboard's microphone icon (all languages), a Material You settings hub inside Patches & Rambler Enhancements, synced Rambler prompts, and optional Auto-Send.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Shift Case Cycling",
+      "description": "Cycle the case of selected text by tapping Shift: lowercase, Capitalized, UPPERCASE. Keep selection when you cycle. Off by default.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Show All Emoji",
+      "description": "在表情符號面板中保留系統字型無法顯示的表情符號，通常顯示為方框。\nKeep emoji that the system font can't draw in the emoji panel. They usually appear as empty boxes.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Typing Statistics & Typo Analyze",
+      "description": "Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "WhatsApp Enter Key",
+      "description": "Show the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Z-Board Fonts & Emoji Packs",
+      "description": "Offline SAF .ttf/.otf font and emoji pack manager (ZBoardPackManager) for custom keycap fonts and emoji styles in Z-Board's picker/grid/popups (non-root Android renders sent messages with system NotoColorEmoji.ttf). Note: keycap/emoji-grid typeface hook targets are PENDING verification against a clean Gboard 18.8.3 XAPK.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Z-Board Inline Calculator",
+      "description": "100% offline BigDecimal recursive-descent calculator engine (ZBoardCalculatorEngine) for the suggestion strip. Note: suggestion-strip bytecode hook target is PENDING verification against a clean Gboard 18.8.3 XAPK.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "enable_inline_calculator",
+          "title": "Enable inline calculator",
+          "description": "Evaluates trailing arithmetic expressions locally before the cursor (never on password/PIN fields).",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Z-Board MicroG RE Support",
+      "description": "Redirects Gboard's Google Play Services (GMS) references to Morphe GmsCore / microG RE for non-root Google sign-in and Gemini features. Optional (off by default).",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "gms_core_package_name",
+          "title": "GmsCore / microG RE package name",
+          "description": "Target GmsCore package name (default: app.revanced.android.gms for ReVanced microG RE). Use app.morphe.android.gms for Morphe GmsCore.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "app.revanced.android.gms",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Z-Board OnePlus Motion & Haptics",
+      "description": "Cancel-safe analytical damped spring animations (OnePlus Snappy, Z-Board Liquid, Classic Flat), panel slide/fade morph, AGSL nearby-key spotlight pulse (API 33+), and optional O-Haptics (EFFECT_TICK). Reuses verified SoftKeyView & InputView hooks.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "motion_preset",
+          "title": "Default motion preset",
+          "description": "ONEPLUS_SNAPPY (k=820, zeta=0.74), ZBOARD_LIQUID (k=620, zeta=0.64), or CLASSIC_FLAT (k=1500, zeta=1.0).",
+          "required": false,
+          "type": "kotlin.String",
+          "default": "ONEPLUS_SNAPPY",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Z-Board UI & Glass",
+      "description": "Z-Board frosted glass backdrop blur, luminous top/bottom contour glow, rounded top corners, seamless gesture bar, dynamic Monet Enter accent, Z-Board outline icons, minimal monochrome key popups, full sub-panel styling, glitch fixes, and the Z-Board Tweaks settings page. If stacking with jasonwu1994/Gboard-patches, disable its Frosted Glass & Rounded Panel patches.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Full Transcript Chip",
+      "description": "Shows the undoable Full transcript chip whenever Gboard AI rewrites dictated text, suppressing dead chips on lone trailing periods.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Shift Recase Guard Selection Hook",
+      "description": "Resets Shift re-case when the selection or cursor changes.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Smart Space Commit Hook",
+      "description": "Calls SmartSpaceRuntime.onPunctuationCommitted from Gboard's commit path.",
       "use": true,
       "dependencies": [
         "Toolbar Text Action Service Capture"
       ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
     },
     {
-      "name": "Dictation filler cleaner",
-      "description": "Removes spoken fillers (um, uh, er, hmm and your own list) and stutters from final offline dictation chunks, and offers a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never cleaned.",
+      "name": "Verbatim Mode",
+      "description": "Commits spoken ASR transcripts verbatim while keeping an undoable 'Cleaned up' chip for the AI-edited text and bypassing on-device Lite cleanup when enabled.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "Full Transcript Chip"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": []
     },
     {
-      "name": "Install a Copy",
-      "description": "Installs this Gboard next to the original one.",
+      "name": "GigaAM-Dev & Cloud Voice",
+      "description": "Lightweight offline GigaAM-Dev (transcribe.cpp), cloud ASR (ElevenLabs, Deepgram, Groq), dynamic dictation modal with pause/resume, and external offline YDIC dictionary for Gboard.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
       "options": [
         {
-          "key": "packageSuffix",
-          "title": "Package name suffix",
-          "description": "Suffix appended to the package name (e.g. clone).",
+          "key": "package_name",
+          "title": "Package name override (optional)",
+          "description": "Rename the patched APK package, permissions, and provider authorities.",
           "required": false,
           "type": "kotlin.String",
-          "default": "clone",
+          "default": null,
           "values": null
         },
         {
-          "key": "appLabel",
-          "title": "App display name",
-          "description": "Custom display name for the cloned app. Leave empty for default.",
+          "key": "app_display_name",
+          "title": "App display name override (optional)",
+          "description": "Override android:label on the patched application element.",
           "required": false,
           "type": "kotlin.String",
-          "default": "",
+          "default": null,
           "values": null
         }
       ]
-    },
-    {
-      "name": "Patch Conflict & Synergy Advisor",
-      "description": "Adds an in-settings diagnostics page that reports missing companion patches, conflicting settings, overlapping gestures, and recommended pairings.",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Emoji Kitchen Browse",
-      "description": "啟用 Emoji Kitchen 瀏覽介面\nEnable Emoji Kitchen browse interface.",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Favemoji",
-      "description": "Pin favorite emojis in Gboard's Recent Emojis tab in exact user-defined order. Installs SQLite write-freeze triggers on the emoji_shares table so Gboard cannot overwrite or reorder pinned rows.",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Swipe Selection",
-      "description": "Swipe horizontally across the keyboard to move the cursor linearly, or drag starting from Shift / Delete for character selection. Off by default; symbols, editing shortcuts, and non-Latin keyboards are unaffected.",
-      "use": false,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-beta-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
     }
   ]
 }

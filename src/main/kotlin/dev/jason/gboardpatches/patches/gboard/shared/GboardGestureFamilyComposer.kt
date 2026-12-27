@@ -113,7 +113,8 @@ internal val gboardGestureFamilyTransformation = GboardGestureFamilyTransformati
 private val gboardGestureFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard gesture dispatch policies in one verified transformation.",
 ) {
-    compatibleWith(gboardCompatibility18_8Release())
+    // Now supports 18.8.3 release with audited gesture dispatch targets (Lqmd;/Lqmb;).
+    compatibleWith(gboardCompatibility18_8And18_8_3())
 
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
@@ -135,7 +136,8 @@ internal fun gboardGestureFamilyFeaturePatch(
     description: String,
     feature: GboardGestureFamilyFeature,
 ) = bytecodePatch(description = description) {
-    compatibleWith(gboardCompatibility18_8Release())
+    // Same chain as the composer: a gesture feature cannot apply where its transformation fails.
+    compatibleWith(gboardCompatibility18_8And18_8_3())
 
     dependsOn(gboardGestureFamilyComposerPatch)
 

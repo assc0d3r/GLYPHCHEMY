@@ -69,6 +69,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.split_keyboard";
     public static final String FEATURE_ACCESSIBILITY_LAYOUT =
             "dev.jason.gboardpatches.feature.accessibility_layout";
+    public static final String FEATURE_EMOJI_SIZE =
+            "dev.jason.gboardpatches.feature.emoji_size";
     public static final String FEATURE_ROUNDED_KEYBOARD_PANEL =
             "dev.jason.gboardpatches.feature.rounded_keyboard_panel";
     public static final String FEATURE_SPACEBAR_LOGO =
@@ -91,6 +93,10 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.swipe_dismiss";
     public static final String FEATURE_SHIFT_FORWARD_DELETE =
             "dev.jason.gboardpatches.feature.shift_forward_delete";
+    public static final String FEATURE_SUGGESTION_SLOTS =
+            "dev.jason.gboardpatches.feature.suggestion_slots";
+    public static final String FEATURE_SPACE_SWIPE_LANGUAGE =
+            "dev.jason.gboardpatches.feature.space_swipe_language";
     public static final String FEATURE_SECOND_TOOLBAR =
             "dev.jason.gboardpatches.feature.second_toolbar";
     public static final String FEATURE_HIDE_LONG_PRESS_ACCENTS =
@@ -115,6 +121,21 @@ public final class GboardPatchesFeatureAvailability {
 
     public static final String FEATURE_CUSTOM_STICKERS =
             "dev.jason.gboardpatches.feature.custom_stickers";
+
+    public static final String FEATURE_TYPING_STATS =
+            "dev.jason.gboardpatches.feature.typing_stats";
+    public static final String FEATURE_AUTOFILL_TOOLBAR_BUTTON =
+            "dev.jason.gboardpatches.feature.autofill_toolbar_button";
+    public static final String FEATURE_WHATSAPP_ENTER_KEY =
+            "dev.jason.gboardpatches.feature.whatsapp_enter_key";
+    public static final String FEATURE_CIRCLE_TO_SEARCH_ENTER_KEY =
+            "dev.jason.gboardpatches.feature.circle_to_search_enter_key";
+    public static final String FEATURE_TOP_ROW_NUMBER_HINTS =
+            "dev.jason.gboardpatches.feature.top_row_number_hints";
+    public static final String FEATURE_CURSOR_MAGNIFIER =
+            "dev.jason.gboardpatches.feature.cursor_magnifier";
+    public static final String FEATURE_SHIFT_CASE_CYCLING =
+            "dev.jason.gboardpatches.feature.shift_case_cycling";
 
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 

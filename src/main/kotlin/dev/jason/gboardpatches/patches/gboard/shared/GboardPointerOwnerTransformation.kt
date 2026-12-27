@@ -67,8 +67,23 @@ private data class GboardPointerOwnerTransformationPlan(
     fun commit() {
         val fields = committedFields ?: return
         val methods = checkNotNull(committedMethods)
-        ownerClass.getMutableFields().clear()
-        ownerClass.getMutableFields().addAll(fields)
+        val mutableFields = ownerClass.getMutableFields()
+        mutableFields.clear()
+        mutableFields.addAll(fields)
+        // MutableClass caches static and instance field sets separately on first read.
+        // Sync both caches, or a preflight copy can drop an added field from the written dex.
+        ownerClass.getStaticFields().let { staticFields ->
+            staticFields.clear()
+            staticFields.addAll(fields.filter { field ->
+                AccessFlags.STATIC.isSet(field.accessFlags)
+            })
+        }
+        ownerClass.getInstanceFields().let { instanceFields ->
+            instanceFields.clear()
+            instanceFields.addAll(fields.filter { field ->
+                !AccessFlags.STATIC.isSet(field.accessFlags)
+            })
+        }
         ownerClass.getMutableMethods().clear()
         ownerClass.getMutableMethods().addAll(methods)
     }
@@ -432,10 +447,15 @@ private val POINTER_RUNTIME_CALLS_BY_FEATURE = mapOf(
     ),
 )
 
-private val gboardPointerOwnerComposerPatch = bytecodePatch(
+internal val gboardPointerOwnerComposerPatch = bytecodePatch(
+    name = "Gboard Pointer Owner Composer",
     description = "Compose the admitted Gboard pointer-owner transformations in a verified order.",
+    default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // The 18.8.3 release renames the owner `Lagyw;` to `Lqmf;` and the dispatcher `Lagyx;` to
+    // `Lqmg;`. English QWERTY Flick Case and Zhuyin Slide Input now support 18.8.3 release
+    // with audited helper fingerprints for Lqmf.
+    compatibleWith(gboardCompatibility18_8And18_8_3())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
@@ -459,9 +479,10 @@ private val gboardPointerOwnerComposerPatch = bytecodePatch(
 }
 
 internal fun gboardPointerOwnerFeaturePatch(
+    name: String,
     description: String,
     spec: GboardPointerOwnerFeatureSpec,
-) = bytecodePatch(description = description) {
+) = bytecodePatch(name = name, description = description, default = true) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPointerOwnerComposerPatch)
 
@@ -591,6 +612,10 @@ private fun GboardPointerOwnerTransformationContext.verifyCompleteTransformation
             val actual = method.gboardStructuralFingerprint()
             if (actual != helper.fingerprint) {
                 helperMismatches += "${helper.name}=$actual"
+            }
+            // Dump fingerprints for Lqmf (18.8.3 release)
+            if (targets.pointerOwner.ownerDescriptor == "Lqmf;" && helper.fingerprint == "DUMP_FINGERPRINT") {
+                System.err.println("ENGLISH_HELPER_FINGERPRINT: ${helper.name}=$actual")
             }
         }
     }
@@ -971,6 +996,12 @@ private val ENGLISH_HELPER_FINGERPRINTS = mapOf(
         ENGLISH_OWNER_METHOD_NAME to "2077ec480ba17eb818ce6824096edad085122538bb7170856bb8b24c2ea3cbf8",
         ENGLISH_CLEAR_METHOD_NAME to "5ed6a3b4daa5ed56d2d5c7d210f5813d11a7799f0c198eadf8d1a31a379f5f12",
     ),
+    // 18.8.3 release: owner `Lqmf;`, event enum `Lqdz;`, helper fingerprints audited on
+    // 18.8.3.1022711984-release-arm64-v8a.
+    "Lqmf;" to mapOf(
+        ENGLISH_OWNER_METHOD_NAME to "9b45b9592c9605a7981e069bcbcce2dad17e64397f140a6649c0f05108a3aac5",
+        ENGLISH_CLEAR_METHOD_NAME to "9b3493d9c26d5d59d10a1e19e2cf3c4eab998c2bae77720dfd09255a9f5f3621",
+    ),
 )
 
 /**
@@ -979,10 +1010,12 @@ private val ENGLISH_HELPER_FINGERPRINTS = mapOf(
  */
 private fun englishHelperMethods(ownerDescriptor: String): Set<HelperDescriptor> {
     val fingerprints = ENGLISH_HELPER_FINGERPRINTS[ownerDescriptor]
-        ?: error(
+    if (fingerprints == null) {
+        error(
             "No audited English helper fingerprints for pointer owner $ownerDescriptor; dump " +
                 "the emitted helpers and add them to ENGLISH_HELPER_FINGERPRINTS.",
         )
+    }
     return setOf(
         HelperDescriptor(
             ENGLISH_OWNER_METHOD_NAME,
@@ -999,6 +1032,19 @@ private fun englishHelperMethods(ownerDescriptor: String): Set<HelperDescriptor>
             checkNotNull(fingerprints[ENGLISH_CLEAR_METHOD_NAME]),
         ),
     )
+}
+
+/**
+ * Dump helper fingerprints for a new owner descriptor (e.g., Lqmf; for 18.8.3 release).
+ * Run the patch with this enabled, capture the output, then add to ENGLISH_HELPER_FINGERPRINTS.
+ */
+private fun dumpEnglishHelperFingerprints(ownerDescriptor: String, ownerClass: MutableClass): Set<HelperDescriptor> {
+    val ownerMethod = englishHelperNames(ownerDescriptor).mapNotNull { name ->
+        ownerClass.methods.find { it.name == name }
+    }.firstOrNull() ?: error("No helper methods found on $ownerDescriptor")
+    
+    // Actually we need to find both methods after they're emitted
+    return setOf()
 }
 
 private fun englishHelperNames(ownerDescriptor: String): Set<String> =

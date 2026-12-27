@@ -282,6 +282,12 @@ public final class SwipeSelectionHelper {
             return false;
         }
 
+        // Letter keys belong to Gboard: glide typing and key popups need the raw stream.
+        if (keyType == KEY_CURSOR) {
+            state = STATE_PASSTHROUGH;
+            return false;
+        }
+
         initialKeyType = keyType;
         activePointerId = event.getPointerId(0);
         downX = event.getX();

@@ -111,19 +111,19 @@ internal object GboardVersionBindings {
     )
 
     val `clipboardAdapterContext` = GboardFieldTarget(
-        classType = "Lfob;",
-        name = "e",
-        type = "Landroid/content/Context;",
+            classType = "Lfsp;",
+            name = "i",
+            type = "Lqhw;",
     )
 
     val `clipboardAdapterItems` = GboardFieldTarget(
-        classType = "Lfob;",
-        name = "n",
-        type = "Ljava/util/List;",
+            classType = "Lfsp;",
+            name = "f",
+            type = "Lfsl;",
     )
 
     val `clipboardAdapterRecycler` = GboardFieldTarget(
-        classType = "Lfob;",
+            classType = "Lfsc;",
         name = "j",
         type = "Landroid/support/v7/widget/RecyclerView;",
     )
@@ -170,7 +170,7 @@ internal object GboardVersionBindings {
     val `clipboardGridManagerConstructor` = GboardMethodTarget(
         classType = "Lfos;",
         name = "<init>",
-        parameterTypes = listOf("Lcom/google/android/apps/inputmethod/libs/clipboard/ClipboardKeyboard;", "I", "Landroid/support/v7/widget/RecyclerView;"),
+            parameterTypes = listOf("Lfor;"),
         returnType = "V",
     )
 
@@ -202,16 +202,16 @@ internal object GboardVersionBindings {
     )
 
     val `clipboardItemBind` = GboardMethodTarget(
-        classType = "Lfob;",
-        name = "p",
-        parameterTypes = listOf("Lks;", "I"),
+            classType = "Lfsp;",
+            name = "v",
+            parameterTypes = listOf("Ljx;", "I"),
         returnType = "V",
     )
 
     val `clipboardKeyboardAdapter` = GboardFieldTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/clipboard/ClipboardKeyboard;",
         name = "c",
-        type = "Lfob;",
+            type = "Lfsc;",
     )
 
     val `clipboardKeyboardContext` = GboardFieldTarget(
@@ -272,8 +272,8 @@ internal object GboardVersionBindings {
     )
 
     val `clipboardPinnedCount` = GboardFieldTarget(
-        classType = "Lfob;",
-        name = "z",
+            classType = "Lfsp;",
+            name = "h",
         type = "I",
     )
 
@@ -344,8 +344,8 @@ internal object GboardVersionBindings {
     )
 
     val `clipboardRecentCount` = GboardFieldTarget(
-        classType = "Lfob;",
-        name = "o",
+            classType = "Lfsp;",
+            name = "g",
         type = "I",
     )
 
@@ -358,11 +358,11 @@ internal object GboardVersionBindings {
     val `clipboardRecyclerManager` = GboardFieldTarget(
         classType = "Landroid/support/v7/widget/RecyclerView;",
         name = "l",
-        type = "Lkb;",
+            type = "Lkd;",
     )
 
     val `clipboardRefresh` = GboardMethodTarget(
-        classType = "Lfob;",
+            classType = "Lfsc;",
         name = "R",
         parameterTypes = emptyList(),
         returnType = "V",
@@ -388,8 +388,8 @@ internal object GboardVersionBindings {
     )
 
     val `clipboardTrim` = GboardMethodTarget(
-        classType = "Lfob;",
-        name = "F",
+            classType = "Lfsp;",
+            name = "f",
         parameterTypes = emptyList(),
         returnType = "V",
     )
@@ -423,28 +423,28 @@ internal object GboardVersionBindings {
     )
 
     val `customSymbolsAdapterBind` = GboardMethodTarget(
-        classType = "Ljci;",
+        classType = "Ljiu;",
         name = "p",
-        parameterTypes = listOf("Lks;", "I"),
+        parameterTypes = listOf("Lku;", "I"),
         returnType = "V",
     )
 
     val `customSymbolsAdapterConstructor` = GboardMethodTarget(
-        classType = "Ljci;",
+        classType = "Ljiu;",
         name = "<init>",
-        parameterTypes = listOf("Landroid/content/Context;", "Ljdb;", "Ljava/util/function/Consumer;", "I", "I"),
+        parameterTypes = listOf("Landroid/content/Context;", "Ljjm;", "Ljava/util/function/Consumer;", "I", "I"),
         returnType = "V",
     )
 
     val `customSymbolsAdapterCreate` = GboardMethodTarget(
-        classType = "Ljci;",
+        classType = "Ljiu;",
         name = "d",
         parameterTypes = listOf("Landroid/view/ViewGroup;", "I"),
-        returnType = "Lks;",
+        returnType = "Lku;",
     )
 
     val `customSymbolsAdapterViewType` = GboardMethodTarget(
-        classType = "Lju;",
+        classType = "Ljx;",
         name = "b",
         parameterTypes = listOf("I"),
         returnType = "I",
@@ -452,21 +452,21 @@ internal object GboardVersionBindings {
 
     val `customSymbolsBodyReady` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
-        name = "eQ",
+        name = "fb",
         parameterTypes = listOf("Lcom/google/android/libraries/inputmethod/widgets/SoftKeyboardView;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardViewDef;"),
         returnType = "V",
     )
 
     val `customSymbolsCategoryBind` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
-        name = "D",
+        name = "E",
         parameterTypes = listOf("Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonRecyclerView;", "Ljava/lang/String;"),
         returnType = "V",
     )
 
     val `customSymbolsCategoryChange` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
-        name = "E",
+        name = "G",
         parameterTypes = listOf("I", "I"),
         returnType = "V",
     )
@@ -479,33 +479,33 @@ internal object GboardVersionBindings {
     )
 
     val `customSymbolsCorpus` = GboardMethodTarget(
-        classType = "Lgva;",
+        classType = "Lgzo;",
         name = "a",
         parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
-        returnType = "Lwhe;",
+        returnType = "Lwyx;",
     )
 
     val `customSymbolsCorpusItemExtension` = GboardFieldTarget(
-        classType = "Loat;",
-        name = "g",
+        classType = "Lgzn;",
+        name = "b",
         type = "Ljava/lang/Class;",
     )
 
     val `customSymbolsCorpusItemKeyboard` = GboardFieldTarget(
-        classType = "Loat;",
+        classType = "Lgzn;",
         name = "c",
-        type = "Lpwf;",
+        type = "Lqge;",
     )
 
     val `customSymbolsFooterClick` = GboardMethodTarget(
-        classType = "Lgve;",
+        classType = "Lgzs;",
         name = "accept",
         parameterTypes = listOf("Ljava/lang/Object;"),
         returnType = "V",
     )
 
     val `customSymbolsHeaderCallback` = GboardMethodTarget(
-        classType = "Lgle;",
+        classType = "Lght;",
         name = "accept",
         parameterTypes = listOf("Ljava/lang/Object;"),
         returnType = "V",
@@ -514,31 +514,31 @@ internal object GboardVersionBindings {
     val `customSymbolsHeaderGuard` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/expression/header/ConstraintHeaderViewImpl;",
         name = "n",
-        parameterTypes = listOf("Lgmp;"),
+        parameterTypes = listOf("Lgrj;"),
         returnType = "V",
     )
 
     val `customSymbolsHistoryCase` = GboardFieldTarget(
-        classType = "Liza;",
+        classType = "Ljht;",
         name = "${'$'}cid",
         type = "I",
     )
 
     val `customSymbolsHistoryConsumer` = GboardMethodTarget(
-        classType = "Liza;",
+        classType = "Ljht;",
         name = "accept",
         parameterTypes = listOf("Ljava/lang/Object;"),
         returnType = "V",
     )
 
     val `customSymbolsHistoryReceiver` = GboardFieldTarget(
-        classType = "Liza;",
+        classType = "Ljht;",
         name = "a",
         type = "Ljava/lang/Object;",
     )
 
     val `customSymbolsHistorySink` = GboardMethodTarget(
-        classType = "Lgoc;",
+        classType = "Lgsv;",
         name = "b",
         parameterTypes = listOf("Ljava/lang/String;"),
         returnType = "V",
@@ -552,57 +552,57 @@ internal object GboardVersionBindings {
     )
 
     val `customSymbolsKeyboardReady` = GboardMethodTarget(
-        classType = "Lovs;",
+        classType = "Lpep;",
         name = "a",
-        parameterTypes = listOf("Lpeq;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;", "Lpwf;"),
+        parameterTypes = listOf("Lpnp;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;", "Lqge;"),
         returnType = "V",
     )
 
     val `customSymbolsM2Constructor` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
         name = "<init>",
-        parameterTypes = listOf("Landroid/content/Context;", "Lper;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;", "Lcom/google/android/libraries/inputmethod/metadata/ImeDef;", "Lpwf;"),
+        parameterTypes = listOf("Landroid/content/Context;", "Lpnq;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;", "Lcom/google/android/libraries/inputmethod/metadata/ImeDef;", "Lqge;"),
         returnType = "V",
     )
 
     val `customSymbolsM2HistoryField` = GboardFieldTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
         name = "b",
-        type = "Lgoc;",
+        type = "Lgsv;",
     )
 
     val `customSymbolsMetrics` = GboardMethodTarget(
-        classType = "Lidl;",
+        classType = "Lijt;",
         name = "b",
-        parameterTypes = listOf("Lpwf;"),
-        returnType = "Lxai;",
+        parameterTypes = listOf("Lqge;"),
+        returnType = "Lxso;",
     )
 
     val `customSymbolsNavigation` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/expression/navbar/ScrollableNavigationView;",
         name = "a",
-        parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Lpwf;", "Z", "Ljava/util/function/Consumer;", "Landroid/os/Parcelable;", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier;"),
+        parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Lqge;", "Z", "Ljava/util/function/Consumer;", "Landroid/os/Parcelable;", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier;"),
         returnType = "V",
     )
 
     val `customSymbolsProviderBefore` = GboardMethodTarget(
-        classType = "Lpey;",
+        classType = "Lpem;",
         name = "b",
-        parameterTypes = listOf("Lpwf;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;"),
-        returnType = "Lpeq;",
+        parameterTypes = listOf("Lqge;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;"),
+        returnType = "Lpnp;",
     )
 
     val `customSymbolsProviderCreated` = GboardMethodTarget(
-        classType = "Lpey;",
+        classType = "Lpem;",
         name = "a",
-        parameterTypes = listOf("Lpwf;", "Lpeq;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;"),
+        parameterTypes = listOf("Lqge;", "Lpnp;", "Lcom/google/android/libraries/inputmethod/metadata/KeyboardDef;"),
         returnType = "V",
     )
 
     val `customSymbolsProviderValid` = GboardMethodTarget(
-        classType = "Lpey;",
+        classType = "Lpem;",
         name = "c",
-        parameterTypes = listOf("Lpwf;"),
+        parameterTypes = listOf("Lqge;"),
         returnType = "Z",
     )
 
@@ -616,13 +616,13 @@ internal object GboardVersionBindings {
     val `customSymbolsSelectedIndex` = GboardMethodTarget(
         classType = "Lcom/google/android/apps/inputmethod/libs/search/emoticon/EmoticonKeyboardM2;",
         name = "k",
-        parameterTypes = listOf("Lwhe;"),
+        parameterTypes = listOf("Lwyx;"),
         returnType = "I",
     )
 
     val `customSymbolsViewTransform` = GboardMethodTarget(
-        classType = "Ltgb;",
-        name = "j",
+        classType = "Ltrw;",
+        name = "i",
         parameterTypes = listOf("Landroid/graphics/Matrix;", "Landroid/view/View;", "Landroid/view/View;"),
         returnType = "Landroid/view/View;",
     )
@@ -893,23 +893,23 @@ internal object GboardVersionBindings {
         returnType = "Lmob;",
     )
 
-    val `keyboardCompletionCallbackType` = GboardTypeTarget("Lpes;")
+    val `keyboardCompletionCallbackType` = GboardTypeTarget("Lpnr;")
 
-    val `keyboardDefinitionType` = GboardTypeTarget("Lpwf;")
+    val `keyboardDefinitionType` = GboardTypeTarget("Lqge;")
 
     val `keyboardExtensionManager` = GboardMethodTarget(
-        classType = "Lobd;",
+        classType = "Lokc;",
         name = "c",
-        parameterTypes = listOf("Lpwf;"),
-        returnType = "Lpet;",
+        parameterTypes = listOf("Lqge;"),
+        returnType = "Lpns;",
     )
 
-    // 18.5.4 Lplg-equivalent request entry point; 18.6.3 renamed H -> I and takes Llle;
-    // (this overworld path materializes the KeyboardProviderReceiverWrapper).
+    // 18.8.3: the emoticon extension provider (Ljip; -> IEmoticonExtension) implements Lpns;
+    // and takes the KeyboardProviderReceiverWrapper (Lpnr;) as its final argument.
     val `keyboardProviderRequest` = GboardMethodTarget(
-        classType = "Ljcc;",
-        name = "I",
-        parameterTypes = listOf("Landroid/content/Context;", "Lper;", "Lcom/google/android/libraries/inputmethod/metadata/ImeDef;", "Lpwf;", "Ljava/lang/String;", "Llle;", "Lpes;"),
+        classType = "Ljip;",
+        name = "J",
+        parameterTypes = listOf("Landroid/content/Context;", "Lpnq;", "Lcom/google/android/libraries/inputmethod/metadata/ImeDef;", "Lqge;", "Ljava/lang/String;", "Lysr;", "Lpnr;"),
         returnType = "V",
     )
 
@@ -1336,63 +1336,63 @@ internal object GboardVersionBindings {
     )
 
     val `roundedKeyboardAdmission` = GboardMethodTarget(
-        classType = "Lrgl;",
+        classType = "Lrrh;",
         name = "b",
         parameterTypes = listOf("Landroid/content/Context;"),
         returnType = "Z",
     )
 
     val `roundedKeyboardRadiiConstructor` = GboardMethodTarget(
-        classType = "Lrjv;",
+        classType = "Lruq;",
         name = "<init>",
         parameterTypes = listOf("F", "F", "F", "F"),
         returnType = "V",
     )
 
-    val `roundedKeyboardRadiiType` = GboardTypeTarget("Lrjv;")
+    val `roundedKeyboardRadiiType` = GboardTypeTarget("Lruq;")
 
     val `roundedKeyboardRadiiValuesField` = GboardFieldTarget(
-        classType = "Lrjv;",
+        classType = "Lruq;",
         name = "a",
         type = "[F",
     )
 
     val `roundedKeyboardRadiiWrapperFirstParameterField` = GboardFieldTarget(
-        classType = "Lriu;",
+        classType = "Lrtq;",
         name = "b",
         type = "Ljava/lang/Float;",
     )
 
     val `roundedKeyboardRadiiWrapperParameterizedConstructor` = GboardMethodTarget(
-        classType = "Lriu;",
+        classType = "Lrtq;",
         name = "<init>",
-        parameterTypes = listOf("Lrjv;", "F", "F"),
+        parameterTypes = listOf("Lruq;", "F", "F"),
         returnType = "V",
     )
 
     val `roundedKeyboardRadiiWrapperRadiiField` = GboardFieldTarget(
-        classType = "Lriu;",
+        classType = "Lrtq;",
         name = "a",
-        type = "Lrjv;",
+        type = "Lruq;",
     )
 
     val `roundedKeyboardRadiiWrapperSecondParameterField` = GboardFieldTarget(
-        classType = "Lriu;",
+        classType = "Lrtq;",
         name = "c",
         type = "Ljava/lang/Float;",
     )
 
     val `roundedKeyboardRadiiWrapperSimpleConstructor` = GboardMethodTarget(
-        classType = "Lriu;",
+        classType = "Lrtq;",
         name = "<init>",
-        parameterTypes = listOf("Lrjv;"),
+        parameterTypes = listOf("Lruq;"),
         returnType = "V",
     )
 
-    val `roundedKeyboardRadiiWrapperType` = GboardTypeTarget("Lriu;")
+    val `roundedKeyboardRadiiWrapperType` = GboardTypeTarget("Lrtq;")
 
     val `roundedKeyboardStyleResolver` = GboardMethodTarget(
-        classType = "Lrgz;",
+        classType = "Lrrw;",
         name = "b",
         parameterTypes = listOf("Ljava/lang/String;", "Ljava/util/List;"),
         returnType = "Ljava/util/List;",
@@ -1527,10 +1527,10 @@ internal object GboardVersionBindings {
     )
 
     val `symbolFooterCorpus` = GboardMethodTarget(
-        classType = "Lgva;",
+        classType = "Lgzo;",
         name = "a",
         parameterTypes = listOf("Landroid/view/inputmethod/EditorInfo;", "Z"),
-        returnType = "Lwhe;",
+        returnType = "Lwyx;",
     )
 
     // Advanced Voice chain: retargeted to 18.8.1 by shape, because ProposeRetarget can only offer

@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 import dev.jason.gboardpatches.patches.gboard.shared.addHelperMethodIfMissing
-import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8_3Release
+import dev.jason.gboardpatches.patches.gboard.shared.gboardCompatibility18_8_3
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesExtensionCarrierPatch
 import dev.jason.gboardpatches.patches.gboard.shared.mutableClass
 import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallEmitter
@@ -22,7 +22,7 @@ import dev.jason.gboardpatches.patches.gboard.shared.runtimeabi.RuntimeCallId
 internal val gboardShowAllEmojiBytecodePatch = bytecodePatch(
     description = "將 Gboard 檢查字型能否顯示表情符號的結果交給 runtime 決定是否保留。",
 ) {
-    compatibleWith(gboardCompatibility18_8_3Release())
+    compatibleWith(gboardCompatibility18_8_3())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute {

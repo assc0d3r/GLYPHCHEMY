@@ -1,5 +1,62 @@
 # Changelog
 
+## [1.5.15](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.14...v1.5.15) (2026-12-24)
+
+### Bug Fixes
+
+* **readme:** categorize newly added patches for README sync check ([e08d729](https://github.com/assc0d3r/GLYPHCHEMY/commit/e08d729dbbba5e93d21c1d3efefca3e8aebb7329))
+
+## [1.5.14](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.13...v1.5.14) (2026-12-22)
+
+### Bug Fixes
+
+* **extensions:** track runtime sources hidden by the extensions ignore rule ([1e02630](https://github.com/assc0d3r/GLYPHCHEMY/commit/1e026302d5f0196671b8ba68b7c1b9e29dccdc98))
+* **gboard-18.8.3:** finalize stable emoji fast-access row patch ([1810a7b](https://github.com/assc0d3r/GLYPHCHEMY/commit/1810a7b03d82a5b9fa0438730404313e330cfded))
+* **rambler:** rebuild extension dex and drop obsolete guard entries ([d9757e9](https://github.com/assc0d3r/GLYPHCHEMY/commit/d9757e9f6a9a1da095620c93ca9a6d3901816fa1))
+
+## [1.5.12](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.11...v1.5.12) (2026-12-21)
+
+### Bug Fixes
+
+* restore Gboard 18.8.3 swipe typing, touch stability, and popup labels ([791dd17](https://github.com/assc0d3r/GLYPHCHEMY/commit/791dd173a6aa7bc5cee282ecc0db1cf19625e922))
+
+## [1.5.11](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.10...v1.5.11) (2026-12-20)
+
+### Bug Fixes
+
+* document conventional commit release trigger ([e3871a0](https://github.com/assc0d3r/GLYPHCHEMY/commit/e3871a0a2b36307a957b4f8e5b70847984e81a57))
+
+## [1.5.6](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.5...v1.5.6) (2026-12-16)
+
+### Bug Fixes
+
+* retarget Custom Symbols corpus patch to Lgzo;/Lwyx; for Gboard 18.8.3 ([c1447bb](https://github.com/assc0d3r/GLYPHCHEMY/commit/c1447bb9c22984c34ccf180224d13c32724c1d49))
+
+## [1.5.4](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.3...v1.5.4) (2026-12-16)
+
+### Bug Fixes
+
+* make theme preview ZIP deterministic across platforms with stored compression ([75dc3ce](https://github.com/assc0d3r/GLYPHCHEMY/commit/75dc3cef322a102269a3b8726816095d76ef0b21))
+
+## [1.5.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+### Features
+
+* **gboard:** port GboardSamsung v4.24.0 DELTA patches for 18.8.3 ([f2c83f3](https://github.com/assc0d3r/GLYPHCHEMY/commit/f2c83f351272290f1216cca5c19fbe57a9cf5100))
+
+## [1.3.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.2.0...v1.3.0) (2026-12-12)
+
+### Features
+
+* add GboardSamsung v4.24.0 Disable GIFs & Stickers patch ([dbef3f7](https://github.com/assc0d3r/GLYPHCHEMY/commit/dbef3f7593f653c5ea88b1603b3174ba1516eab5))
+* **release:** add Material 3 Expressive Look patch (PixelBoard-Pro Section 4.3) ([06067b1](https://github.com/assc0d3r/GLYPHCHEMY/commit/06067b1bc205a95114c88cd427b38eaeb66b28ea))
+
+## [1.2.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.1.0...v1.2.0) (2026-12-12)
+
+### Features
+
+* add Mic During Call patch from PixelBoard-Pro ([ebf4a08](https://github.com/assc0d3r/GLYPHCHEMY/commit/ebf4a08ecf726895a4fa2fae61f40ead9aa12107))
+
 ## [1.1.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.0.71...v1.1.0) (2026-12-10)
 
 ### Features

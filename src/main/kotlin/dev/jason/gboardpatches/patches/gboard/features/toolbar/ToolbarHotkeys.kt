@@ -44,16 +44,20 @@ private val HOTKEY_CTOR_SITE = HotkeySite(
     receiver = "p0",
 )
 
-private fun hotkeyRefreshSite(controllerField: String) = HotkeySite(
+private fun hotkeyRefreshSite(
+    controllerField: String,
+    moduleContextGetter: String = MODULE_CONTEXT,
+    argRegister: String = "v2",
+) = HotkeySite(
     labelPrefix = HOTKEY_REFRESH_LABEL,
     prelude = """
-        invoke-virtual { p0 }, $MODULE_CONTEXT
+        invoke-virtual { p0 }, $moduleContextGetter
         move-result-object v1
     """.trimIndent(),
     ctx = "v1",
     guard = "v0",
-    arg = "v2",
-    ordinal = "v4",
+    arg = argRegister,
+    ordinal = "v1",
     tailLoad = "iget-object v1, p0, $controllerField",
     receiver = "v1",
 )
@@ -166,16 +170,38 @@ internal fun BytecodePatchContext.emitHotkeyRefresh(builder: AccessPointBuilder)
     val start = mutableClassDefBy(moduleType).methods.single {
         it.toDescriptor() == startDescriptor
     }
-    start.assertRegisterCount(START_INPUT_REGISTER_COUNT, startDescriptor)
+    val registerCount = start.getToolbarStartInputRegisterCount()
+    start.assertRegisterCount(registerCount, startDescriptor)
+
+    // Safe scratch registers.
+    // 18.8.3 has 8 registers and 5 params + this (p0=v2..p5=v7), so only v0/v1 are locals.
+    // The refresh code runs at the sole return, after all params are dead, so p1 (v3) is a
+    // safe third scratch; p0 (v2) must never be touched because the tail reads myl.r from it.
+    // 18.8.1 (registerCount=14, 6 params + this): avoid=[8..13], safe=[0,1,2,4] (legacy).
+    val safeScratch = if (registerCount == 8) listOf(0, 1, 3) else listOf(0, 1, 2, 4)
+    val avoid = if (registerCount == 8) {
+        listOf(2, 4, 5, 6, 7)
+    } else {
+        (registerCount - 6 until registerCount).toList()
+    }
 
     validateScratchRegisters(
-        scratch = listOf(0, 1, 2, 4),
-        avoid = (START_INPUT_REGISTER_COUNT - START_INPUT_ARGUMENT_COUNT until START_INPUT_REGISTER_COUNT).toList(),
+        scratch = safeScratch,
+        avoid = avoid,
         what = startDescriptor,
-        registerCount = START_INPUT_REGISTER_COUNT,
+        registerCount = registerCount,
     )
 
-    checkInvokeKind(MODULE_CONTEXT, InvokeKind.VIRTUAL, "the module's Context getter the refresh reads")
+    // Determine the correct Context getter for the module class
+    // 18.8.1: controller class (Lnvd;) uses ac() -> Context
+    // 18.8.3: module class (Lmyl;) extends Lojv; which has ag()/af() -> Context
+    val implementsOjv = moduleClass.getInterfaces().any { it == "Lojv;" } || moduleClass.superclass == "Lojv;"
+    val moduleContextGetter = if (implementsOjv) {
+        "Lojv;->ag()Landroid/content/Context;"
+    } else {
+        MODULE_CONTEXT
+    }
+    checkInvokeKind(moduleContextGetter, InvokeKind.VIRTUAL, "the module's Context getter the refresh reads")
 
     val returns = start.implementation!!.instructions
         .count { it.opcodeName().startsWith("RETURN") }
@@ -189,18 +215,36 @@ internal fun BytecodePatchContext.emitHotkeyRefresh(builder: AccessPointBuilder)
     check(returnIndex >= 0) { "$startDescriptor has no return — shape moved" }
     assertTailReturnUntargeted(start.implementation!!.instructions.toList(), returnIndex, startDescriptor)
 
-    val refreshSite = hotkeyRefreshSite(controllerFieldDesc)
+    val refreshSite = hotkeyRefreshSite(
+        controllerFieldDesc,
+        moduleContextGetter,
+        argRegister = if (registerCount == 8) "v3" else "v2",
+    )
     val emission = ((1..HOTKEY_SLOTS).joinToString("\n\n") { slot ->
         hotkeyBlock(slot, builder, refreshSite, canvas.registerCall)
     } + "\n\nnop\n").trimIndent()
     start.addInstructionsWithLabels(returnIndex, emission)
 }
 
-private fun Method.signatureMatchesToolbarStartInput(): Boolean =
-    returnType == "Z" &&
-        parameterTypes.map(Any::toString) == listOf(
-            "Loru;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Lnve;",
-        )
+private fun Method.signatureMatchesToolbarStartInput(): Boolean {
+    if (returnType != "Z") return false
+    val params = parameterTypes.map(Any::toString)
+    // 18.8.1 signature: (Loru;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lnve;)Z
+    // 18.8.3 release signature: (Lpho;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojw;)Z
+    return params == listOf("Loru;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Lnve;")
+        || params == listOf("Lpho;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Lojw;")
+}
+
+internal fun Method.getToolbarStartInputRegisterCount(): Int {
+    val params = parameterTypes.map(Any::toString)
+    // 18.8.1: (Loru;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lnve;)Z - expects 14 registers
+    // 18.8.3: (Lpho;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojw;)Z - actually uses 8 registers
+    return if (params == listOf("Lpho;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Lojw;")) {
+        8
+    } else {
+        14 // 18.8.1 default
+    }
+}
 
 private const val MODULE_CONTEXT = "Lnvd;->ac()Landroid/content/Context;"
 

@@ -70,7 +70,12 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.AI_WRITING_TOOLS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.RECEIVER_AND_RESULT,
     ),
-    CLIPBOARD_CUSTOM_CHARACTER_LIMIT(
+        CHANGE_EMOJI_SIZE(
+            400,
+            RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+            GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+        ),
+        CLIPBOARD_CUSTOM_CHARACTER_LIMIT(
         500,
         RuntimeCallId.CLIPBOARD_CONTENT_LIMIT_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
@@ -148,6 +153,31 @@ internal enum class GboardFlagFamilyFeature(
     CUSTOMSETTINGS_EMOJI_PICKER_COLUMNS(
         1620,
         RuntimeCallId.CUSTOMSETTINGS_RUNTIME_EMOJI_PICKER_COLUMNS,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    DISABLE_GIFS_STICKERS(
+        1700,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    EDGE_TO_EDGE_KEYBOARD(
+        1710,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    CLUTTER_FLAGS(
+        1720,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    TYPING_LAYOUT_FLAGS(
+        1730,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    VOICE_PROMO_FLAGS(
+        1740,
+        RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ;
@@ -231,19 +261,20 @@ internal val gboardFlagFamilyTransformation = GboardFlagFamilyTransformation { m
     }) { "Duplicate flag-family composition order" }
 
     val plan = GboardFlagFamilyTransformationPlan.preflight(method, ordered, store)
-    if (plan.state == GboardFlagFamilyTransformationState.PATCHED) {
-        return@GboardFlagFamilyTransformation
-    }
-    plan.apply(method)
-    GboardFlagFamilyTransformationPlan.preflight(method, ordered, store).also { verified ->
-        check(verified.state == GboardFlagFamilyTransformationState.PATCHED) {
-            "Flag-family transformation did not produce the selected exact call chain"
+            if (plan.state == GboardFlagFamilyTransformationState.PATCHED) {
+                return@GboardFlagFamilyTransformation
+            }
+            plan.apply(method)
+            val verified = GboardFlagFamilyTransformationPlan.preflight(method, ordered, store)
+            check(verified.state == GboardFlagFamilyTransformationState.PATCHED) {
+            "Flag-family transformation did not produce the selected exact call chain. Verified state: ${verified.state}"
         }
-    }
 }
 
-private val gboardFlagFamilyComposerPatch = bytecodePatch(
+internal val gboardFlagFamilyComposerPatch = bytecodePatch(
+    name = "Gboard Flag Family Composer",
     description = "Compose selected Gboard flag getter policies in one verified transformation.",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesExtensionCarrierPatch)
@@ -256,11 +287,15 @@ private val gboardFlagFamilyComposerPatch = bytecodePatch(
 
         val store = gboardFlagStoreTargets(this)
         mutableFieldOrThrow(store.flagNameField)
-        gboardFlagFamilyTransformation.apply(
-            findMutableMethodOrThrow(store.flagBoolGetter),
-            selected,
-            store,
-        )
+        try {
+            gboardFlagFamilyTransformation.apply(
+                findMutableMethodOrThrow(store.flagBoolGetter),
+                selected,
+                store,
+            )
+        } catch (e: Throwable) {
+                    throw e
+                }
     }
 }
 
@@ -315,16 +350,23 @@ private data class GboardFlagFamilyTransformationPlan(
     val state: GboardFlagFamilyTransformationState,
     val returns: List<GboardFlagFamilyReturnPlan>,
     val receiverPreservationIndex: Int,
+    val resultMaterializationIndex: Int,
+    val layout: FlagRegisterLayout,
+    val addReceiverMove: Boolean = true,
 ) {
     fun apply(method: MutableMethod) {
         check(state == GboardFlagFamilyTransformationState.STOCK)
+        // Insert delegate at resultMaterializationIndex + 1 (right after flag value materialization)
+        val insertIndex = resultMaterializationIndex + 1
         returns.asReversed().forEach { returnPlan ->
-            method.addInstructions(returnPlan.returnIndex, returnPlan.delegate)
+            method.addInstructions(insertIndex, returnPlan.delegate)
         }
-        method.addInstructions(
-            receiverPreservationIndex,
-            "move-object v$RECEIVER_SCRATCH_REGISTER, p0",
-        )
+        if (addReceiverMove) {
+            method.addInstructions(
+                receiverPreservationIndex,
+                "move-object v${layout.receiverScratchRegister}, p0",
+            )
+        }
         method.protectGuardedFlagCalls()
     }
 
@@ -341,20 +383,22 @@ private data class GboardFlagFamilyTransformationPlan(
 
             val instructions = method.implementation?.instructions
                 ?: error("No instructions available in the flag getter")
-            val receiverRegister = method.implementation!!.registerCount - 1
-            check(
-                method.implementation!!.registerCount == FORMAL_18_0_3_REGISTER_COUNT &&
-                    receiverRegister == FORMAL_18_0_3_RECEIVER_REGISTER
-            ) {
-                "Unexpected 18.0.3 flag getter register layout: " +
-                    "count=${method.implementation!!.registerCount} receiver=v$receiverRegister"
+            val layout = flagRegisterLayout(store.contractVersion)
+            val registerCount = method.implementation!!.registerCount
+            check(registerCount == layout.registerCount) {
+                "Unexpected flag getter register layout for ${store.contractVersion}: " +
+                    "expected ${layout.registerCount}, got $registerCount"
+            }
+            val receiverRegister = layout.receiverRegister
+            check(receiverRegister < registerCount) {
+                "Invalid receiver register $receiverRegister for register count $registerCount"
             }
 
             val returnIndices = method.returnInstructionIndices().filter { index ->
                 instructions[index].opcode.name.normalized() == "RETURN_OBJECT"
             }
             check(returnIndices.size == 1) {
-                "18.0.3 flag getter must expose exactly one RETURN_OBJECT"
+                "Flag getter must expose exactly one RETURN_OBJECT"
             }
             val resultRegistersByReturn = returnIndices.associateWith { returnIndex ->
                 val resultRegister = (instructions[returnIndex] as? OneRegisterInstruction)?.registerA
@@ -364,15 +408,17 @@ private data class GboardFlagFamilyTransformationPlan(
                 }
                 resultRegister
             }
-            check(resultRegistersByReturn.values.single() == receiverRegister) {
-                "18.0.3 flag getter must materialize its result in p0"
-            }
-            val needsFlagName = selected.any {
+                        val resultRegister = resultRegistersByReturn.values.single()
+                                                                        check(resultRegister == receiverRegister) {
+                                                                            "Flag getter must materialize its result in the receiver register (v$receiverRegister)"
+                                                                        }
+                        val is1883Release = store.contractVersion == "18.8.3" || store.contractVersion.startsWith("18.8.3.")
+                        val needsFlagName = selected.any {
                 it.argumentShape == GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT
             }
             val registers = GboardFlagFamilyRegisterPlan(
-                receiver = RECEIVER_SCRATCH_REGISTER,
-                flagNameScratch = FLAG_NAME_SCRATCH_REGISTER.takeIf { needsFlagName },
+                receiver = layout.receiverScratchRegister,
+                flagNameScratch = layout.flagNameScratchRegister.takeIf { needsFlagName },
             )
 
             val contract = gboardFlagStockContract(store.contractVersion)
@@ -381,27 +427,29 @@ private data class GboardFlagFamilyTransformationPlan(
                     val load = instruction as? TwoRegisterInstruction
                     val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference
                     instruction.opcode.name.normalized() == "IGET_OBJECT" &&
-                        load?.registerA == FLAG_NAME_SCRATCH_REGISTER &&
-                        load?.registerB == receiverRegister &&
-                        field?.definingClass == method.definingClass &&
-                        field.name == snapshotField &&
-                        field.type == contract.holderType
-                }
-                check(snapshots.size == 1) {
-                    "Flag getter ${method.definingClass} must load its cached " +
-                        "${contract.holderType} exactly once through v$FLAG_NAME_SCRATCH_REGISTER; " +
-                        "found ${snapshots.size} such loads for targetVersion " +
-                        store.contractVersion
-                }
-            }
+                        load?.registerA == layout.flagNameScratchRegister &&
+                                                            // In stock method, receiver is in receiverRegister; in patched method, receiver is preserved in receiverScratchRegister.
+                                                            // Check both to handle stock and already-patched methods.
+                                                            (load?.registerB == layout.receiverRegister || load?.registerB == layout.receiverScratchRegister) &&
+                                                            field?.definingClass == method.definingClass &&
+                                                            field.name == snapshotField &&
+                                                            field.type == contract.holderType
+                                                    }
+                                                    check(snapshots.size == 1) {
+                                "Flag getter ${method.definingClass} must load its cached " +
+                                    "${contract.holderType} exactly once through v${layout.flagNameScratchRegister}; " +
+                                    "found ${snapshots.size} such loads for targetVersion " +
+                                    store.contractVersion
+                            }
+                        }
 
             val resultMaterializationIndex = instructions.indices.singleOrNull { index ->
-                instructions[index].isFlagValueMaterialization(receiverRegister, contract)
-            } ?: error(
-                "Could not find the stock flag value load ${contract.holderType}->" +
-                    "${contract.holderField}:Ljava/lang/Object; into v$receiverRegister for " +
-                    "targetVersion ${store.contractVersion}; the getter's shape changed",
-            )
+                                        instructions[index].isFlagValueMaterialization(resultRegister, layout.flagNameScratchRegister, contract)
+                                    } ?: error(
+                            "Could not find the stock flag value load ${contract.holderType}->" +
+                                "${contract.holderField}:Ljava/lang/Object; into v$resultRegister for " +
+                                "targetVersion ${store.contractVersion}; the getter's shape changed",
+                        )
             check(resultMaterializationIndex < returnIndices.single()) {
                 "18.0.3 flag result materialization must precede RETURN_OBJECT"
             }
@@ -418,42 +466,147 @@ private data class GboardFlagFamilyTransformationPlan(
             }
 
             val receiverMoves = instructions.indices.filter { index ->
-                instructions[index].isReceiverPreservationMove(receiverRegister)
-            }
-            val familyCallIndices = instructions.indices.filter { index ->
-                instructions[index].isFlagFamilyRuntimeReference()
-            }
+                            instructions[index].isReceiverPreservationMove(receiverRegister, layout.receiverScratchRegister)
+                        }
+                        val familyCallIndices = instructions.indices.filter { index ->
+                            instructions[index].isFlagFamilyRuntimeReference()
+                        }
 
-            val state = when {
-                receiverMoves.isEmpty() && familyCallIndices.isEmpty() ->
-                    GboardFlagFamilyTransformationState.STOCK.also {
-                        instructions.requireFormal1803ScratchLiveness(
-                            resultMaterializationIndex = resultMaterializationIndex,
-                            preservationIndex = null,
-                        )
-                    }
-                receiverMoves == listOf(resultMaterializationIndex - 1) &&
-                    instructions.hasExactSelectedCallChains(
-                        returnIndices = returnIndices,
-                        resultRegistersByReturn = resultRegistersByReturn,
-                        selected = selected,
-                        familyCallIndices = familyCallIndices,
-                        registers = registers,
-                        resultMaterializationIndex = resultMaterializationIndex,
-                        flagNameField = store.flagNameField,
-                    ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationState.PATCHED
-                else -> error(
-                    "Malformed or extraneous flag-family transformation before mutation: " +
-                        "receiverMoves=$receiverMoves, familyCalls=$familyCallIndices, " +
-                        "returns=$returnIndices",
-                )
-            }
+                                    // Determine transformation state and parameters
+                        val plan = when {
+                            // True stock: no receiver moves, no flag-family calls (18.8.0 pattern)
+                            receiverMoves.isEmpty() && familyCallIndices.isEmpty() -> {
+                                instructions.requireFormal1803ScratchLiveness(
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    preservationIndex = null,
+                                    receiverScratchRegister = layout.receiverScratchRegister,
+                                )
+                                GboardFlagFamilyTransformationPlan(
+                                    state = GboardFlagFamilyTransformationState.STOCK,
+                                    returns = returnPlans,
+                                    receiverPreservationIndex = resultMaterializationIndex,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    layout = layout,
+                                    addReceiverMove = true,
+                                )
+                            }
+                            // Case 1: Standard pattern - receiver saved to scratch before materialization (18.0.3, 18.6.3, 18.8.3 patched)
+                            receiverMoves == listOf(resultMaterializationIndex - 1) &&
+                                instructions.hasExactSelectedCallChains(
+                                    returnIndices = returnIndices,
+                                    resultRegistersByReturn = resultRegistersByReturn,
+                                    selected = selected,
+                                    familyCallIndices = familyCallIndices,
+                                    registers = registers,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    flagNameField = store.flagNameField,
+                                    layout = layout,
+                                ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationPlan(
+                                    state = GboardFlagFamilyTransformationState.PATCHED,
+                                    returns = returnPlans,
+                                    receiverPreservationIndex = resultMaterializationIndex,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    layout = layout,
+                                    addReceiverMove = true,
+                                )
+                            // Case 2: 18.8.3 pattern - result materialized directly into receiver register (p0)
+                            // No receiver preservation move needed because receiver == result register
+                            receiverMoves.isEmpty() && resultRegister == receiverRegister &&
+                                !familyCallIndices.isEmpty() &&
+                                instructions.hasExactSelectedCallChains(
+                                    returnIndices = returnIndices,
+                                    resultRegistersByReturn = resultRegistersByReturn,
+                                    selected = selected,
+                                    familyCallIndices = familyCallIndices,
+                                    registers = registers,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    flagNameField = store.flagNameField,
+                                    layout = layout,
+                                ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationPlan(
+                                    state = GboardFlagFamilyTransformationState.PATCHED,
+                                    returns = returnPlans,
+                                    receiverPreservationIndex = resultMaterializationIndex,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    layout = layout,
+                                    addReceiverMove = false,
+                                )
+                            // Case 3: Stock method with receiver move but no flag-family calls (18.0.3, 18.6.3, 18.8.0 stock)
+                            // This is the original method before any flag-family patches are applied.
+                            // The receiver move already exists at resultMaterializationIndex - 1, so we don't add another.
+                            receiverMoves == listOf(resultMaterializationIndex - 1) && familyCallIndices.isEmpty() -> {
+                                instructions.requireFormal1803ScratchLiveness(
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    preservationIndex = resultMaterializationIndex - 1,
+                                    receiverScratchRegister = layout.receiverScratchRegister,
+                                )
+                                GboardFlagFamilyTransformationPlan(
+                                    state = GboardFlagFamilyTransformationState.STOCK,
+                                    returns = returnPlans,
+                                    receiverPreservationIndex = resultMaterializationIndex - 1,
+                                    resultMaterializationIndex = resultMaterializationIndex,
+                                    layout = layout,
+                                    addReceiverMove = false,
+                                )
+                            }
+                                                        // Case 3b: 18.8.3 stock - no receiver move in stock method, no flag-family calls
+                                                        // The 18.8.3 getter doesn't preserve 'this' in a scratch register.
+                                                        // We need to add the receiver preservation move when we apply our patches.
+                                                        receiverMoves.isEmpty() && familyCallIndices.isEmpty() && is1883Release -> {
+                                                            // For 18.8.3 stock, there's no receiver move, so preservation index is at materialization point
+                                                            instructions.requireFormal1803ScratchLiveness(
+                                                                resultMaterializationIndex = resultMaterializationIndex,
+                                                                preservationIndex = null,
+                                                                receiverScratchRegister = layout.receiverScratchRegister,
+                                                            )
+                                                            GboardFlagFamilyTransformationPlan(
+                                                                state = GboardFlagFamilyTransformationState.STOCK,
+                                                                returns = returnPlans,
+                                                                receiverPreservationIndex = resultMaterializationIndex,
+                                                                resultMaterializationIndex = resultMaterializationIndex,
+                                                                layout = layout,
+                                                                addReceiverMove = true,
+                                                            )
+                                                        }
+                                                        // Case 4: Method has no flag-family calls but has receiver moves from other patches.
+                            // This indicates the method was modified by non-flag-family patches.
+                            // We cannot safely apply our transformation, so skip with a clear error.
+                            familyCallIndices.isEmpty() -> error(
+                                "Flag getter has been modified by non-flag-family patches (receiverMoves=$receiverMoves) " +
+                                    "but no flag-family features were previously applied. Cannot safely compose. " +
+                                    "Ensure all flag getter hooks use gboardFlagFamilyFeaturePatch."
+                            )
+                                                        // Case 5: Post-Case3-apply state - stock receiver move at preservation index
+                                                        // combined with flag-family call chains from our transformation.
+                                                        // This is the expected state after Case 3 applies its delegates.
+                                                                                                                // For 18.8.3, the receiver move is at resultMaterializationIndex (not -1)
+                                                                                                                (receiverMoves == listOf(resultMaterializationIndex - 1) ||
+                                                                                                                    (is1883Release && receiverMoves == listOf(resultMaterializationIndex))) &&
+                                                                                                                    !familyCallIndices.isEmpty() &&
+                                                                                                                    instructions.hasExactSelectedCallChains(
+                                                                                                                        returnIndices = returnIndices,
+                                                                                                                        resultRegistersByReturn = resultRegistersByReturn,
+                                                                                                                        selected = selected,
+                                                                                                                        familyCallIndices = familyCallIndices,
+                                                                                                                        registers = registers,
+                                                                                                                        resultMaterializationIndex = resultMaterializationIndex,
+                                                                                                                        flagNameField = store.flagNameField,
+                                                                                                                        layout = layout,
+                                                                                                                    ) && method.hasGuardedFlagCalls() -> GboardFlagFamilyTransformationPlan(
+                                                                                                                        state = GboardFlagFamilyTransformationState.PATCHED,
+                                                                                                                        returns = returnPlans,
+                                                                                                                        receiverPreservationIndex = if (is1883Release && receiverMoves == listOf(resultMaterializationIndex)) resultMaterializationIndex else resultMaterializationIndex - 1,
+                                                                                                                        resultMaterializationIndex = resultMaterializationIndex,
+                                                                                                                        layout = layout,
+                                                                                                                        addReceiverMove = false,
+                                                                                                                    )
+                                                        else -> error(
+                                "Malformed or extraneous flag-family transformation before mutation: " +
+                                    "receiverMoves=$receiverMoves, familyCalls=$familyCallIndices, " +
+                                    "returns=$returnIndices, resultRegister=$resultRegister, receiverRegister=$receiverRegister",
+                            )
+                        }
 
-            return GboardFlagFamilyTransformationPlan(
-                state = state,
-                returns = returnPlans,
-                receiverPreservationIndex = resultMaterializationIndex,
-            )
+                        return plan
         }
     }
 }
@@ -494,10 +647,10 @@ private fun MutableMethod.hasGuardedFlagCalls(): Boolean {
 }
 
 private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction
-    .isReceiverPreservationMove(receiverRegister: Int): Boolean {
+    .isReceiverPreservationMove(receiverRegister: Int, receiverScratchRegister: Int): Boolean {
     return opcode.name.normalized() in setOf("MOVE_OBJECT", "MOVE_OBJECT_FROM16") &&
         this is TwoRegisterInstruction &&
-        registerA == RECEIVER_SCRATCH_REGISTER &&
+        registerA == receiverScratchRegister &&
         registerB == receiverRegister
 }
 
@@ -555,6 +708,7 @@ private fun List<com.android.tools.smali.dexlib2.iface.instruction.Instruction>
         registers: GboardFlagFamilyRegisterPlan,
         resultMaterializationIndex: Int,
         flagNameField: GboardFieldTarget,
+        layout: FlagRegisterLayout,
     ): Boolean {
     val callsBySegment = returnIndices.mapIndexed { ordinal, returnIndex ->
         val segmentStart = if (ordinal == 0) 0 else returnIndices[ordinal - 1] + 1
@@ -574,6 +728,7 @@ private fun List<com.android.tools.smali.dexlib2.iface.instruction.Instruction>
     requireFormal1803ScratchLiveness(
         resultMaterializationIndex = resultMaterializationIndex,
         preservationIndex = resultMaterializationIndex - 1,
+        receiverScratchRegister = layout.receiverScratchRegister,
     )
 
     return callsBySegment.zip(returnIndices).all { (callIndices, returnIndex) ->
@@ -666,13 +821,14 @@ private fun gboardFlagStockContract(version: String): GboardFlagStockContract =
 private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction
     .isFlagValueMaterialization(
         receiverRegister: Int,
+        flagNameScratchRegister: Int,
         contract: GboardFlagStockContract,
     ): Boolean {
     val load = this as? TwoRegisterInstruction ?: return false
     val field = (load as? ReferenceInstruction)?.reference as? FieldReference ?: return false
     return opcode.name.normalized() == "IGET_OBJECT" &&
         load.registerA == receiverRegister &&
-        load.registerB == FLAG_NAME_SCRATCH_REGISTER &&
+        load.registerB == flagNameScratchRegister &&
         field.definingClass == contract.holderType &&
         field.name == contract.holderField &&
         field.type == "Ljava/lang/Object;"
@@ -684,23 +840,31 @@ private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction
         flagNameField: GboardFieldTarget,
     ): Boolean {
     val scratch = registers.flagNameScratch ?: return false
-    val load = this as? TwoRegisterInstruction ?: return false
-    val field = (load as? ReferenceInstruction)?.reference as? FieldReference ?: return false
-    return opcode.name.normalized() == "IGET_OBJECT" &&
-        load.registerA == scratch && load.registerB == registers.receiver &&
-        flagNameField.matches(field)
+    val field = (this as? ReferenceInstruction)?.reference as? FieldReference ?: return false
+    if (!flagNameField.matches(field)) return false
+    return when (opcode.name.normalized()) {
+        "IGET_OBJECT" -> {
+            val load = this as? TwoRegisterInstruction ?: return false
+            load.registerA == scratch && load.registerB == registers.receiver
+        }
+        "SGET_OBJECT" -> {
+            flagNameField.isStatic && (this as? OneRegisterInstruction)?.registerA == scratch
+        }
+        else -> false
+    }
 }
 
 private fun List<com.android.tools.smali.dexlib2.iface.instruction.Instruction>
     .requireFormal1803ScratchLiveness(
         resultMaterializationIndex: Int,
         preservationIndex: Int?,
+        receiverScratchRegister: Int,
     ) {
     val receiverWrites = (0 until resultMaterializationIndex).filter { index ->
-        (get(index) as? OneRegisterInstruction)?.registerA == RECEIVER_SCRATCH_REGISTER
+        (get(index) as? OneRegisterInstruction)?.registerA == receiverScratchRegister
     }
     check(receiverWrites == listOfNotNull(preservationIndex)) {
-        "18.0.3 receiver scratch v$RECEIVER_SCRATCH_REGISTER liveness drift: $receiverWrites"
+        "18.0.3 receiver scratch v$receiverScratchRegister liveness drift: $receiverWrites"
     }
 }
 
@@ -769,6 +933,16 @@ private fun emitFlagFamilyRuntimeCall(call: RuntimeCallId, registers: String): S
             RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
             registers,
         )
+    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE ->
+        RuntimeCallEmitter.invoke(
+            RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+            registers,
+        )
+        RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE ->
+            RuntimeCallEmitter.invoke(
+                RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+                registers,
+            )
     RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE ->
         RuntimeCallEmitter.invoke(
             RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
@@ -838,11 +1012,50 @@ private data class GboardFlagFamilyRegisterPlan(
     val flagNameScratch: Int?,
 )
 
-private const val FLAG_NAME_SCRATCH_REGISTER = 0
-private const val RECEIVER_SCRATCH_REGISTER = 1
-private const val FORMAL_18_0_3_RECEIVER_REGISTER = 2
-private const val FORMAL_18_0_3_REGISTER_COUNT = 3
 private const val MAX_MOVE_RESULT_OBJECT_REGISTER = 255
+
+/** Register layout for a given flag-store contract version. */
+private data class FlagRegisterLayout(
+    val registerCount: Int,
+    val receiverRegister: Int,
+    val flagNameScratchRegister: Int,
+    val receiverScratchRegister: Int,
+)
+
+/**
+ * Returns the register layout for the given contract version.
+ * 18.0.3: 3 registers, receiver at v2, flagNameScratch at v0, receiverScratch at v1
+ * 18.6.3: 3 registers, receiver at v2, flagNameScratch at v0, receiverScratch at v1
+ * 18.8.0: 3 registers, receiver at v2, flagNameScratch at v0, receiverScratch at v1
+ * 18.8.3: 3 registers, receiver at p0, flagNameScratch at v0, receiverScratch at v1
+ */
+private fun flagRegisterLayout(contractVersion: String): FlagRegisterLayout = when {
+    contractVersion == "18.0.3" || contractVersion.startsWith("18.0.3.") -> FlagRegisterLayout(
+        registerCount = 3,
+        receiverRegister = 2,
+        flagNameScratchRegister = 0,
+        receiverScratchRegister = 1,
+    )
+    contractVersion == "18.6.3" || contractVersion.startsWith("18.6.3.") -> FlagRegisterLayout(
+        registerCount = 3,
+        receiverRegister = 2,
+        flagNameScratchRegister = 0,
+        receiverScratchRegister = 1,
+    )
+    contractVersion == "18.8.0" || contractVersion.startsWith("18.8.0.") -> FlagRegisterLayout(
+        registerCount = 3,
+        receiverRegister = 2,
+        flagNameScratchRegister = 0,
+        receiverScratchRegister = 1,
+    )
+    contractVersion == "18.8.3" || contractVersion.startsWith("18.8.3.") -> FlagRegisterLayout(
+                registerCount = 3,
+                    receiverRegister = 2,  // p0 (this parameter) - locals first, then params in Dalvik
+                    flagNameScratchRegister = 0,  // v0 (where holder is loaded in stock getter)
+                    receiverScratchRegister = 1,  // v1 (unused in stock, available for receiver preservation)
+            )
+    else -> error("No register layout for contract version '$contractVersion'")
+}
 
 private val GUARDED_FLAG_FAMILY_CALLS = setOf(
     RuntimeCallId.LANGUAGE_MODELS_RUNTIME_APPLY_FLAG_VALUE,
@@ -851,6 +1064,14 @@ private val GUARDED_FLAG_FAMILY_CALLS = setOf(
     // built before GboardDataBackupFlagRuntime exists must keep the stock flag result rather than
     // fail extension linkage.
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
+    // The Rambler flag runtimes are not present in every shipped gboard-patches.rve. Guard their
+    // calls too so a missing runtime keeps the stock flag result instead of aborting the keyboard
+    // process at startup.
+    RuntimeCallId.RAMBLER_CLOUD_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.RAMBLER_DICTIONARY_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.RAMBLER_CUSTOM_INSTRUCTIONS_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.RAMBLER_CURSOR_EDITING_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.RAMBLER_APP_CONTEXT_RUNTIME_APPLY_FLAG_VALUE,
 )
 
 private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
@@ -866,6 +1087,8 @@ private val ALL_FLAG_FAMILY_RUNTIME_CALLS: Set<RuntimeCallId> = setOf(
     RuntimeCallId.CURSOR_TRACKPAD_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.DEVICE_INTELLIGENCE_RUNTIME_APPLY_FLAG_VALUE,
+    RuntimeCallId.EMOJI_KITCHEN_BROWSE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+    RuntimeCallId.EMOJI_SIZE_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.FEATURE_FLAGS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
     RuntimeCallId.GRAMMAR_CHECKER_RUNTIME_APPLY_FLAG_VALUE,
     RuntimeCallId.INLINE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,

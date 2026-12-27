@@ -68,8 +68,7 @@ val appProfilePatch = bytecodePatch(
             name = "Gboard",
             packageName = "com.google.android.inputmethod.latin",
             targets = listOf(
-                AppTarget(version = "18.8.1.1022711984-beta-arm64-v8a"),
-                AppTarget(version = "18.8.3.1022711984-beta-arm64-v8a"),
+                AppTarget(version = "18.8.1.1022711984-arm64-v8a"),
                 AppTarget(version = "18.8.3.1022711984-release-arm64-v8a"),
                 AppTarget(version = null, isExperimental = true),
             ),
@@ -207,10 +206,13 @@ internal val PATCH_OWNED_PACKAGES = listOf(
     "Ldev/srwi/gintype/",
     "Ldev/zioyre/ramblercustomendpoint/",
     "Ldev/abotmaker/ramblerenhancements/",
+    "Lapp/",
 )
 
 internal fun isPatchOwned(type: String): Boolean =
-    PATCH_OWNED_PACKAGES.any(type::startsWith)
+    PATCH_OWNED_PACKAGES.any { prefix ->
+        type.startsWith(prefix) || type.startsWith(prefix.removePrefix("L").removeSuffix(";"))
+    }
 
 /**
  * Gboard's incognito predicate: `Lesj.I()Z` in 18.6.3 reads the editor and tests `imeOptions` for
@@ -238,9 +240,21 @@ private fun BytecodePatchContext.resolveIncognitoPredicate(): MutableMethod {
         }
     }
 
+    // Prefer Gboard's own package when multiple candidates match the incognito test shape.
+    // Other patches' runtime classes are already excluded by isPatchOwned, but Gboard itself may
+    // have more than one method testing imeOptions for the incognito flag (e.g. acpq.K plus a
+    // legacy variant). The stock predicate lives in com/google/android/ so prefer those.
+    val gboardPackage = "Lcom/google/android/"
+    val preferGboard = { candidates: List<Pair<String, String>> ->
+        candidates.firstOrNull { it.first.startsWith(gboardPackage) }
+            ?: candidates.firstOrNull()
+    }
     val chosen = when {
         withoutEditor.size == 1 -> withoutEditor.single()
         withoutEditor.isEmpty() -> withEditor.singleOrNull()
+        withoutEditor.isNotEmpty() -> preferGboard(withoutEditor)
+        withEditor.size == 1 -> withEditor.single()
+        withEditor.isNotEmpty() -> preferGboard(withEditor)
         else -> null
     } ?: error(
         "FAIL-CLOSED: expected one incognito predicate, found $withoutEditor and $withEditor",

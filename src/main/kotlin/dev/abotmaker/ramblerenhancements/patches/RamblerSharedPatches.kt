@@ -32,7 +32,7 @@ import java.util.WeakHashMap
 
 internal const val GBOARD_PACKAGE = "com.google.android.inputmethod.latin"
 internal const val VERIFIED_GBOARD_VERSION = "18.5.4.993608717-release-arm64-v8a"
-internal const val EXPERIMENTAL_GBOARD_VERSION = "18.8.0.1022711984-beta-arm64-v8a"
+internal const val EXPERIMENTAL_GBOARD_VERSION = "18.8.0.1022711984-arm64-v8a"
 internal val COMPATIBILITY_GBOARD = Compatibility(
     name = "Gboard",
     packageName = GBOARD_PACKAGE,
@@ -49,14 +49,19 @@ internal val COMPATIBILITY_GBOARD = Compatibility(
             description = "Experimental standalone target (without Gboard Patches).",
         ),
         AppTarget(
-            version = "18.8.1.1022711984-beta-arm64-v8a",
+            version = "18.8.1.1022711984-arm64-v8a",
             isExperimental = true,
             description = "Glyphchemy 18.8.1 fork target.",
         ),
         AppTarget(
-            version = "18.8.3.1022711984-beta-arm64-v8a",
+            version = "18.8.3.1022711984-arm64-v8a",
             isExperimental = false,
             description = "Glyphchemy 18.8.3 fork target.",
+        ),
+        AppTarget(
+            version = "18.8.3.1022711984-release-arm64-v8a",
+            isExperimental = false,
+            description = "Glyphchemy 18.8.3 release target.",
         ),
     ),
 )
@@ -85,12 +90,12 @@ internal val FORK_COMPATIBILITY_GBOARD = Compatibility(
             description = "Experimental standalone target (without Gboard Patches).",
         ),
         AppTarget(
-            version = "18.8.1.1022711984-beta-arm64-v8a",
+            version = "18.8.1.1022711984-arm64-v8a",
             isExperimental = false,
             description = "Glyphchemy 18.8.1 fork target.",
         ),
         AppTarget(
-            version = "18.8.3.1022711984-beta-arm64-v8a",
+            version = "18.8.3.1022711984-arm64-v8a",
             isExperimental = false,
             description = "Glyphchemy 18.8.3 fork target.",
         ),
@@ -149,6 +154,8 @@ internal enum class RamblerFeature {
     AT_MENTION_SUGGESTIONS,
     AMOLED_DARK_KEYBOARD,
     CLIPBOARD_REORDER,
+    FULL_TRANSCRIPT_CHIP,
+    VERBATIM_MODE,
 }
 
 internal class RamblerPatchRunState {
@@ -216,7 +223,8 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
                 it == RamblerFeature.WRITING_TOOLS ||
                 it == RamblerFeature.RAMBLER_EXTRAS ||
                 it == RamblerFeature.HIDDEN_FLAGS ||
-                it == RamblerFeature.AT_MENTION_SUGGESTIONS
+                it == RamblerFeature.AT_MENTION_SUGGESTIONS ||
+                it == RamblerFeature.VERBATIM_MODE
         }
 
         if (needsFlags) {
@@ -301,9 +309,15 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
                 val lifecycleTargets = RamblerDynamicResolver.resolveVoiceLifecycleTargets(agentic.extensionClass)
                 state.voiceLifecycleTargets = lifecycleTargets
                 installVoiceLifecycleStatsHooks(lifecycleTargets)
+                // The 18.8.3 release drops the dictation VoiceSoundManager class entirely, so the
+                // hook is skipped there instead of failing the whole shared patch.
                 val vsmTargets = RamblerDynamicResolver.resolveVoiceSoundManagerTargets(this)
                 state.voiceSoundManagerTargets = vsmTargets
-                installVoiceSoundManagerHook(vsmTargets)
+                if (vsmTargets != null) {
+                    installVoiceSoundManagerHook(vsmTargets)
+                } else {
+                    println("Rambler Enhancements: no VoiceSoundManager on this build, so the voice-sound hook was skipped.")
+                }
             }
         }
 
@@ -1115,6 +1129,8 @@ internal fun rewriteDynamicConfigClinitOnClass(
     putBool("FEATURE_AT_MENTION_SUGGESTIONS", RamblerFeature.AT_MENTION_SUGGESTIONS in state.selectedFeatures)
     putBool("FEATURE_AMOLED_DARK_KEYBOARD", RamblerFeature.AMOLED_DARK_KEYBOARD in state.selectedFeatures)
     putBool("FEATURE_CLIPBOARD_REORDER", RamblerFeature.CLIPBOARD_REORDER in state.selectedFeatures)
+    putBool("FEATURE_FULL_TRANSCRIPT_CHIP", RamblerFeature.FULL_TRANSCRIPT_CHIP in state.selectedFeatures)
+    putBool("FEATURE_VERBATIM_MODE", RamblerFeature.VERBATIM_MODE in state.selectedFeatures)
 
     // Flag bindings (resolved or 18.5.4 defaults)
     val flags = state.flagTargets
@@ -1890,3 +1906,4 @@ private fun isInputBundleCandidate(
             controllerMethod.parameterTypes[2].toString() == "Z"
     }
 }
+

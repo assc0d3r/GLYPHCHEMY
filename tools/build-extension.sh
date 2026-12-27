@@ -70,6 +70,7 @@ echo "=== Checking API level floor (lint NewApi) ==="
     :extensions:extension:lintDebug \
     :extensions:rambler-enhancements:lintDebug \
     :extensions:gintype:lintDebug \
+    :extensions:voice:lintDebug \
     --console=plain
 
 echo "=== Building Gboard extension dex ==="
@@ -83,6 +84,32 @@ echo "=== Building GinType extension dex ==="
 
 echo "=== Building Voice extension dex ==="
 "${EXT_DIR}/gradlew" -p "${EXT_DIR}" :extensions:voice:syncExtension --console=plain
+
+# A stale dex is invisible: Gradle can leave dexBuilder up to date after new sources land, so
+# syncExtension copies a dex that predates them and the bundle ships without the runtime classes
+# the Kotlin side injects calls to. Compare the built dex with the sources before it is copied.
+echo "=== Checking extension dex coverage ==="
+JAVA_BIN=""
+if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
+    JAVA_BIN="${JAVA_HOME}/bin/java"
+else
+    JAVA_BIN="$(command -v java || true)"
+fi
+if [ -z "${JAVA_BIN}" ]; then
+    echo "Error: Java is required for the extension dex coverage check." >&2
+    exit 1
+fi
+COVERAGE_MODULES=(
+    "extension/extensions/extension/src/main/java:extensions/extension/build/morphe/extensions/gboard-patches.rve"
+    "extension/extensions/rambler-enhancements/src/main/java:extensions/rambler-enhancements/build/morphe/extensions/rambler-enhancements.rve"
+    "extension/extensions/gintype/src/main/java:extensions/gintype/build/morphe/extensions/gintype.rve"
+    "extension/extensions/voice/src/main/java:extensions/voice/build/morphe/extensions/gboard-voice.rve"
+)
+for mapping in "${COVERAGE_MODULES[@]}"; do
+    "${JAVA_BIN}" "${REPO_DIR}/tools/bindings/ExtensionDexCoverage.java" \
+        "${REPO_DIR}/${mapping%%:*}" \
+        "${EXT_DIR}/${mapping##*:}"
+done
 
 # module build output <-> committed dex
 MODULES=(

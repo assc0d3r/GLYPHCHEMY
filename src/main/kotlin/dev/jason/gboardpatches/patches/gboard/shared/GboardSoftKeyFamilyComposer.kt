@@ -2,6 +2,7 @@ package dev.jason.gboardpatches.patches.gboard.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -116,6 +117,13 @@ internal enum class GboardSoftKeyFamilyFeature(
             RuntimeCallId.TOOLBAR_ROUND_CHIPS_RUNTIME_AFTER_SOFT_KEY_BIND,
         ),
     ),
+    TOP_ROW_NUMBER_HINTS(
+        beforeOrder = null,
+        afterOrder = 930,
+        afterRuntimeCalls = listOf(
+            RuntimeCallId.TOP_ROW_NUMBER_HINTS_RUNTIME_AFTER_SOFT_KEY_BIND,
+        ),
+    ),
     EXPRESSIVE_KEYBOARD(
         beforeOrder = null,
         afterOrder = 550,
@@ -157,7 +165,13 @@ internal val gboardSoftKeyFamilyTransformation = GboardSoftKeyFamilyTransformati
 private val gboardSoftKeyFamilyComposerPatch = bytecodePatch(
     description = "Compose selected Gboard SoftKey bind policies in one verified transformation.",
 ) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    // Every soft-key feature patch that depends on this composer advertises 18.8.3, so the
+    // dependency advertises the same releases: a dependant on a build its dependency never claims
+    // is a declaration that only one half of the chain supports. 18.8.1 and the 18.8.3 release are
+    // the releases the audited tables describe; the upload is left out because its `SoftKeyDef`
+    // looks actions up through `Lqdz;` and none of the audited 18.8.0 builder types (`Lagpt;`,
+    // `Lagko;`, `Lagma;`, `Lagmb;`, `Lauaz;`) exist there.
+    compatibleWith(gboardCompatibility18_8And18_8_3())
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute { }
@@ -177,8 +191,9 @@ private val gboardSoftKeyFamilyComposerPatch = bytecodePatch(
 internal fun gboardSoftKeyFamilyFeaturePatch(
     description: String,
     feature: GboardSoftKeyFamilyFeature,
+    compatibility: Compatibility = COMPATIBILITY_GBOARD,
 ) = bytecodePatch(description = description) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(compatibility)
     dependsOn(gboardSoftKeyFamilyComposerPatch)
 
     execute {
@@ -394,6 +409,7 @@ internal fun GboardSoftKeyFamilyFeature.beforeDelegate(): String = when (this) {
     GboardSoftKeyFamilyFeature.ZHUYIN_BOTTOM_ROW ->
         emitSoftKeyRuntimeCall(beforeRuntimeCalls.single(), "p0")
     GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS,
+    GboardSoftKeyFamilyFeature.TOP_ROW_NUMBER_HINTS,
     GboardSoftKeyFamilyFeature.SAMSUNG_SPACEBAR_GESTURES,
     GboardSoftKeyFamilyFeature.EXPRESSIVE_KEYBOARD,
     -> error("$this has no before-stock contribution")
@@ -407,6 +423,7 @@ internal fun GboardSoftKeyFamilyFeature.afterDelegate(): String = when (this) {
     GboardSoftKeyFamilyFeature.ZHUYIN_BOTTOM_ROW,
     GboardSoftKeyFamilyFeature.ZHUYIN_TOGGLE,
     GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS,
+    GboardSoftKeyFamilyFeature.TOP_ROW_NUMBER_HINTS,
     -> emitSoftKeyRuntimeCall(afterRuntimeCalls.single(), "p0")
     GboardSoftKeyFamilyFeature.SAMSUNG_SPACEBAR_GESTURES ->
         afterRuntimeCalls.joinToString("\n\n") { call ->

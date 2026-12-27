@@ -44,33 +44,35 @@ public final class GboardSecondToolbarLifecycleRuntime {
                 GboardSecondToolbarSettings.Snapshot snapshot =
                         GboardSecondToolbarSettings.readRuntime(preferences, null);
                 if (!snapshot.enabled || snapshot.selectedTokens.isEmpty()) {
-                    return new ToolbarState(
-                            false,
-                            snapshot.positionAbove,
-                            snapshot.alignment,
-                            snapshot.iconScalePercent,
-                            snapshot.rowHeightPercent,
-                            snapshot.autoCloseAfterTap,
-                            snapshot.toolbarToggleEnabled,
-                            false,
-                            0,
-                            List.of());
-                }
+                                    return new ToolbarState(
+                                            false,
+                                            snapshot.positionAbove,
+                                            snapshot.alignment,
+                                            snapshot.visibleCount,
+                                            snapshot.iconScalePercent,
+                                            snapshot.rowHeightPercent,
+                                            snapshot.autoCloseAfterTap,
+                                            snapshot.toolbarToggleEnabled,
+                                            false,
+                                            0,
+                                            List.of());
+                                }
                 Object controller = GboardAccessPointContributionsRuntime.activeController();
                 GboardAccessPointCatalogBinding binding = resolveCatalogBinding(controller);
                 if (controller == null || binding == null) {
-                    return new ToolbarState(
-                            true,
-                            snapshot.positionAbove,
-                            snapshot.alignment,
-                            snapshot.iconScalePercent,
-                            snapshot.rowHeightPercent,
-                            snapshot.autoCloseAfterTap,
-                            snapshot.toolbarToggleEnabled,
-                            false,
-                            snapshot.selectedTokens.size(),
-                            List.of());
-                }
+                                    return new ToolbarState(
+                                            true,
+                                            snapshot.positionAbove,
+                                            snapshot.alignment,
+                                            snapshot.visibleCount,
+                                            snapshot.iconScalePercent,
+                                            snapshot.rowHeightPercent,
+                                            snapshot.autoCloseAfterTap,
+                                            snapshot.toolbarToggleEnabled,
+                                            false,
+                                            snapshot.selectedTokens.size(),
+                                            List.of());
+                                }
                 List<ToolbarButton> buttons = new ArrayList<>(snapshot.selectedTokens.size());
                 boolean foundToolbarButton = false;
                 for (String token : snapshot.selectedTokens) {
@@ -89,17 +91,18 @@ public final class GboardSecondToolbarLifecycleRuntime {
                     }
                 }
                 boolean catalogReady = foundToolbarButton || binding.hasCatalogEntries(controller);
-                return new ToolbarState(
-                        true,
-                        snapshot.positionAbove,
-                        snapshot.alignment,
-                        snapshot.iconScalePercent,
-                        snapshot.rowHeightPercent,
-                        snapshot.autoCloseAfterTap,
-                        snapshot.toolbarToggleEnabled,
-                        catalogReady,
-                        snapshot.selectedTokens.size(),
-                        buttons);
+                                return new ToolbarState(
+                                        true,
+                                        snapshot.positionAbove,
+                                        snapshot.alignment,
+                                        snapshot.visibleCount,
+                                        snapshot.iconScalePercent,
+                                        snapshot.rowHeightPercent,
+                                        snapshot.autoCloseAfterTap,
+                                        snapshot.toolbarToggleEnabled,
+                                        catalogReady,
+                                        snapshot.selectedTokens.size(),
+                                        buttons);
             } catch (Throwable failure) {
                 logWarningSafely("Failed to load Second Toolbar state", failure);
                 return new ToolbarState(false, true, false, List.of());

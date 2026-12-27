@@ -24,8 +24,8 @@ public final class GboardSpacebarKeyHitTester {
             "com.google.android.libraries.inputmethod.metadata.SoftKeyDef";
     private static final String ACTION_DEF_CLASS =
             "com.google.android.libraries.inputmethod.metadata.ActionDef";
-    private static final String ACTION_TYPE_CLASS = "qae";
-    private static final String ACTION_ENTRY_CLASS = "qbc";
+    private static final String ACTION_TYPE_CLASS = "qdz";
+    private static final String ACTION_ENTRY_CLASS = "qey";
 
     private static final Map<ClassLoader, WeakReference<MetadataHandles>> HANDLES =
             Collections.synchronizedMap(new WeakHashMap<>());
@@ -33,12 +33,16 @@ public final class GboardSpacebarKeyHitTester {
     private GboardSpacebarKeyHitTester() {
     }
 
-    public static boolean isSpaceKeyAt(View holder, float rawX, float rawY) {
+    public static View findSoftKeyViewAt(View holder, float rawX, float rawY) {
         if (holder == null || !holder.isShown()) {
-            return false;
+            return null;
         }
         int[] location = new int[2];
-        View softKeyView = findSoftKeyViewAt(holder, true, rawX, rawY, location);
+        return findSoftKeyViewAt(holder, true, rawX, rawY, location);
+    }
+
+    public static boolean isSpaceKeyAt(View holder, float rawX, float rawY) {
+        View softKeyView = findSoftKeyViewAt(holder, rawX, rawY);
         if (softKeyView == null) {
             return false;
         }
@@ -53,7 +57,7 @@ public final class GboardSpacebarKeyHitTester {
      * Reads the primary {@code PRESS} action keycode from a {@code SoftKeyView}'s bound
      * {@code SoftKeyDef} metadata, or returns {@code 0} if unavailable.
      */
-    static int extractPressKeycode(View softKeyView) {
+    public static int extractPressKeycode(View softKeyView) {
         if (!isSoftKeyViewInstance(softKeyView)) {
             return 0;
         }
@@ -161,8 +165,8 @@ public final class GboardSpacebarKeyHitTester {
             Class<?> actionEntryClass = Class.forName(ACTION_ENTRY_CLASS, false, classLoader);
 
             softKeyMetadataField = softKeyViewClass.getDeclaredField("e");
-            exactActionLookupMethod = softKeyDefClass.getDeclaredMethod("g", actionTypeClass);
-            actionEntriesField = actionDefClass.getDeclaredField("f");
+            exactActionLookupMethod = softKeyDefClass.getDeclaredMethod("a", actionTypeClass);
+            actionEntriesField = actionDefClass.getDeclaredField("d");
             entryKeycodeField = actionEntryClass.getDeclaredField("c");
 
             softKeyMetadataField.setAccessible(true);

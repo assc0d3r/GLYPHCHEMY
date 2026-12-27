@@ -37,8 +37,14 @@ public final class GboardPatchesIcons {
     public static final int PIN_FILLED = 22;
     public static final int PIN_OUTLINED = 23;
     public static final int DELETE = 24;
+    public static final int UNDO = 25;
+        public static final int CUSTOM = 26;
+        public static final int SWIPE_SELECTION = 27;
+        public static final int FAVEMOJI = 28;
+        public static final int SNIPPETS = 29;
+        public static final int FLAG_OVERRIDE = 30;
 
-    private static final float VIEWPORT = 24f;
+        private static final float VIEWPORT = 24f;
 
     private GboardPatchesIcons() {
     }
@@ -122,8 +128,21 @@ public final class GboardPatchesIcons {
                 return "M14,4v5c0,1.12 0.37,2.16 1,3H9c0.65,-0.86 1,-1.9 1,-3V4H14M17,2H7C6.45,2 6,2.45 6,3c0,0.55 0.45,1 1,1h1v5c0,1.66 -1.34,3 -3,3v2h5.97v7l1,1l1,-1v-7H19v-2c-1.66,0 -3,-1.34 -3,-3V4h1c0.55,0 1,-0.45 1,-1C18,2.45 17.55,2 17,2z";
             case DELETE:
                 return "M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6V19zM8,9h8v10H8V9zM15.5,4l-1,-1h-5l-1,1H5v2h14V4H15.5z";
-            default:
-                return null;
+            case UNDO:
+                return "M12.5,8c-2.65,0-5.05,0.99-6.9,2.6L2,7v9h9l-3.62-3.62c1.39-1.16,3.16-1.88,5.12-1.88"
+                        + "c3.54,0,6.55,2.31,7.6,5.5l2.37-0.78C21.08,11.03,17.15,8,12.5,8z";
+                        case CUSTOM:
+                            return "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z";
+                        case SWIPE_SELECTION:
+                            return "M5 11h14v2H5zm0 3h14v2H5zm0 3h14v2H5zM5 5h14v2H5z";
+                        case FAVEMOJI:
+                            return "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+                        case SNIPPETS:
+                            return "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z";
+                        case FLAG_OVERRIDE:
+                            return "M14.5 17H7v-1.5l4.5-5.5L7 4.5V3h10v1.5L12.5 10 17 15.5V17zM12 3l4.5 5.5-4.5 5.5";
+                        default:
+                            return null;
         }
     }
 

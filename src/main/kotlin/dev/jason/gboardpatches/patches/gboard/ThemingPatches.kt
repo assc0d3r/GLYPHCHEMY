@@ -92,7 +92,7 @@ val gboardCustomThemePatch = resourcePatch(
         "theme packs, downloaded on demand and verified by checksum. Adds the INTERNET permission.",
     default = true,
 ) {
-    compatibleWith(gboard)
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardPatchesSettingsPatch,
@@ -125,7 +125,7 @@ val gboardAmoledDynamicDarkPatch = bytecodePatch(
         "the light theme stay unchanged.",
     default = true,
 ) {
-    compatibleWith(gboardExperimental)
+    compatibleWith(gboardCompatibility18_8Release())
 
     dependsOn(
         gboardAmoledDarkFeatureMarkerPatch,

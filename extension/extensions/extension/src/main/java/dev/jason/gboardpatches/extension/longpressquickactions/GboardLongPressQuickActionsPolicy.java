@@ -108,6 +108,16 @@ public final class GboardLongPressQuickActionsPolicy {
         return null;
     }
 
+    public static int nativeUndoRedoActionCode(GboardEditingShortcutPolicy.Shortcut shortcut) {
+        if (shortcut == GboardEditingShortcutPolicy.Shortcut.UNDO) {
+            return ACTION_CODE_UNDO;
+        }
+        if (shortcut == GboardEditingShortcutPolicy.Shortcut.REDO) {
+            return ACTION_CODE_REDO;
+        }
+        return 0;
+    }
+
     /** Extracts the keyCode from a raw KeyEvent routeCode. */
     public static int keyCodeFromRawRoute(int routeCode) {
         return routeCode & 0x0FFFFFFF;
