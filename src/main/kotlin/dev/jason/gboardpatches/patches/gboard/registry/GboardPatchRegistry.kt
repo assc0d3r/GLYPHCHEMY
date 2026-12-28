@@ -147,10 +147,13 @@ import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboard
 import dev.jason.gboardpatches.patches.gboard.features.expressivekeyboard.gboardExpressiveKeyboardSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardAccessPointPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardModePatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.spaceswipe.gboardSpaceSwipeLanguageFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.suggestionslots.gboardSuggestionSlotsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.symbolfooter.gboardSymbolFooterOrderFeatureMarkerPatch
@@ -539,6 +542,40 @@ val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
     )
     // The bytecode and soft-key halves are capability contributions, admitted and wired by
     // GboardContributionWiring rather than depended on directly here.
+}
+
+@Suppress("unused")
+val gboardSpaceSwipeLanguagePatch = gboardPublicResourcePatch(
+    featureId = "space_swipe_language",
+    name = "Swipe Space to Switch Language",
+    description = "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\n" +
+        "Swipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSpaceSwipeLanguageFeatureMarkerPatch,
+        gboardSpaceSwipeLanguageBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardSuggestionSlotsPatch = gboardPublicResourcePatch(
+    featureId = "suggestion_slots",
+    name = "Suggestion Strip Slots",
+    description = "讓鍵盤上方的建議列可顯示 5 個字詞，而不是 3 個（預設仍為 3）。\n" +
+        "Lets the suggestion strip above the keys show 5 words instead of 3 (3 by default).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardSuggestionSlotsFeatureMarkerPatch,
+        gboardSuggestionSlotsBytecodePatch,
+    )
 }
 
 @Suppress("unused")
@@ -1479,14 +1516,13 @@ val gboardCustomSettingsPatch = gboardDirectResourcePatch(
 // Wrapper that exposes the Gboard signature bypass bytecode patch as a named,
 // published patch so it appears in the patch inventory and can be toggled.
 @Suppress("unused")
-val gboardSignatureBypassPatch = gboardDirectResourcePatch(
+val gboardSignatureBypassPatch = gboardPublicResourcePatch(
+    featureId = "add_gboard_signature_bypass",
     name = "Add Gboard Signature Bypass",
     description = "Force Gboard's own signature whitelist checks to pass.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(gboardSignatureBypassBytecodePatch)
 }
 
 object GboardPublishedPatchCatalog {
@@ -1510,6 +1546,8 @@ object GboardPublishedPatchCatalog {
         gboardSwipeLeftDeletePatch,
         gboardSwipeRightUndoPatch,
         gboardSamsungSpacebarGesturesPatch,
+        gboardSpaceSwipeLanguagePatch,
+        gboardSuggestionSlotsPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
         gboardSignatureBypassPatch,
