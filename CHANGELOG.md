@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.1](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.8.0...v1.8.1) (2026-12-28)
+
+### Bug Fixes
+
+* **docs:** add new patches to README category registry ([e9f9839](https://github.com/assc0d3r/GLYPHCHEMY/commit/e9f98396bb660f1ae24317c3e587e217ca190e60))
+
 ## [1.8.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.7.0...v1.8.0) (2026-12-28)
 
 ### Features
