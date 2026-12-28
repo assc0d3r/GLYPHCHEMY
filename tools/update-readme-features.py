@@ -58,7 +58,7 @@ GROUPS = [
         "AI Writing Tools", "Enable OCR / Scan Text", "Enable Inline Autofill Suggestions", "Grammar Checker",
         "Inline Suggestions", "Remove Translate Limit", "Field adaptation",
         "Rambler Bangla Lite Script Policy", "Rambler AI Write & Saved Prompts", "Learned words backup",
-        "One-Tap AI Rewrite Button",
+        "One-Tap AI Rewrite Button", "Dictionaries & Predictions",
     ]),
     ("📋 Clipboard, toolbar & productivity", "Clipboard controls, toolbar actions, quick insertion, local file transfer, scripts, backup and automation.", [
         "Enter Key Tasker Event", "Web Clipboard", "Toolbar Editing Buttons", "Backup & Restore",

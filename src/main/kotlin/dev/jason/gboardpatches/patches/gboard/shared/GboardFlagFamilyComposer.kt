@@ -60,6 +60,11 @@ internal enum class GboardFlagFamilyFeature(
         RuntimeCallId.DATA_BACKUP_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
+    ACCESS_POINTS_MENU_STYLE(
+        100,
+        RuntimeCallId.ACCESS_POINTS_MENU_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
     ADVANCED_VOICE_TYPING(
         200,
         RuntimeCallId.ADVANCED_VOICE_RUNTIME_AFTER_FLAG_VALUE,
@@ -108,6 +113,11 @@ internal enum class GboardFlagFamilyFeature(
     CLOSE_PROACTIVE_SUGGESTIONS(
         1000,
         RuntimeCallId.CLOSE_PROACTIVE_SUGGESTIONS_RUNTIME_APPLY_FLAG_VALUE,
+        GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
+    ),
+    QUICK_INSERT(
+        1200,
+        RuntimeCallId.QUICK_INSERT_RUNTIME_APPLY_FLAG_VALUE,
         GboardFlagFamilyArgumentShape.FLAG_NAME_AND_RESULT,
     ),
     ACCESS_POINT_COUNT(

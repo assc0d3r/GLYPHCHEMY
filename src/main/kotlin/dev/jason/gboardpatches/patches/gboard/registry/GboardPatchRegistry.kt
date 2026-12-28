@@ -14,6 +14,11 @@ import dev.jason.gboardpatches.patches.gboard.features.accessibilitylayout.gboar
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowBytecodePatch
+import dev.jason.gboardpatches.patches.gboard.features.englishqwerty.gboardEnglishUppercaseToggleFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
@@ -241,8 +246,7 @@ import dev.mozkey.panta.patches.pantaScienceThemePatch
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
     featureId = "language_model_versions",
-    // Not offered on 18.8.1; the code stays in the tree for a later port.
-    name = null,
+    name = "Dictionaries & Predictions",
     description = "可選擇字典、預測及輸入修正的資源版本\nChoose resource versions for dictionaries, predictions, and input correction.",
     default = true,
 ) {
@@ -309,6 +313,39 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
         gboardWhatsAppEnterFeatureMarkerPatch,
     )
 }
+
+@Suppress("unused")
+val gboardQuickInsertPatch = gboardPublicResourcePatch(
+    featureId = "quick_insert",
+    name = "Quick Insert",
+    description = "Enable the Quick Insert panel and toolbar access point.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardQuickInsertFeatureMarkerPatch,
+        gboardQuickInsertFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardAccessPointsMenuStylePatch = gboardPublicResourcePatch(
+    featureId = "access_points_menu_style",
+    name = "Access Points menu style",
+    description = "Switch between the new and legacy Access Points menu styles.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardAccessPointsMenuFeatureMarkerPatch,
+        gboardAccessPointsMenuFlagValuePatch,
+    )
+}
+
 
 @Suppress("unused")
 val gboardCircleToSearchEnterKeyPatch = gboardPublicResourcePatch(
@@ -1612,6 +1649,8 @@ object GboardPublishedPatchCatalog {
         gboardTypingStatsPatch,
         gboardAutofillToolbarButtonPatch,
         gboardWhatsAppEnterKeyPatch,
+        gboardQuickInsertPatch,
+        gboardAccessPointsMenuStylePatch,
         gboardCircleToSearchEnterKeyPatch,
         gboardTopRowNumberHintsPatch,
         gboardCursorMagnifierPatch,
