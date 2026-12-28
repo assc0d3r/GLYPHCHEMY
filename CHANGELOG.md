@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.7.0...v1.8.0) (2026-12-28)
+
+### Features
+
+* **gboard:** port edge-to-edge, inline suggestions and clipboard fixes ([22fca16](https://github.com/assc0d3r/GLYPHCHEMY/commit/22fca1611f33e1d1f205f47bb4d517d8c88cedf9))
+
 ## [1.7.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.6.0...v1.7.0) (2026-12-28)
 
 ### Features
