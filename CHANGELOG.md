@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.6.0...v1.7.0) (2026-12-28)
+
+### Features
+
+* **extension:** add Gemini settings UI and fix extension test suite ([b8d7b42](https://github.com/assc0d3r/GLYPHCHEMY/commit/b8d7b427a8982a165b7a87bc44909a2e13677d4f))
+
 ## [1.6.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.5.16...v1.6.0) (2026-12-27)
 
 ### Features
