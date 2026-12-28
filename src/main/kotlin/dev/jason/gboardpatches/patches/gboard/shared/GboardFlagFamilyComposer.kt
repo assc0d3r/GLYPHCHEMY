@@ -1,5 +1,7 @@
 package dev.jason.gboardpatches.patches.gboard.shared
 
+import app.morphe.patcher.patch.Compatibility
+
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -312,9 +314,10 @@ internal val gboardFlagFamilyComposerPatch = bytecodePatch(
 internal fun gboardFlagFamilyFeaturePatch(
     description: String,
     feature: GboardFlagFamilyFeature,
+    compatibility: Compatibility = COMPATIBILITY_GBOARD,
     verifyTarget: BytecodePatchContext.() -> Unit = {},
 ) = bytecodePatch(description = description) {
-    compatibleWith(COMPATIBILITY_GBOARD)
+    compatibleWith(compatibility)
     dependsOn(gboardFlagFamilyComposerPatch)
 
     execute {

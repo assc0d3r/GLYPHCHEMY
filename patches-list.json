@@ -2489,6 +2489,54 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Typing & Layout Flags (18.8.3)",
+      "description": "Typing and layout flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nManual capitals are protected, physical-keyboard auto-capitalization is on, and Emoji Kitchen suggestions stay out of the typing strip.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Paste, Privacy & Promo Flags (18.8.3)",
+      "description": "Clipboard, privacy and clutter flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nA plain-text paste chip, no Rambler voice clips kept for training, and Gboard tips, promos, banners and tooltips turned off.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Voice & Rambler Flags (18.8.3)",
+      "description": "Voice and Rambler flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\nCalmer Rambler animations, no Rambler promos or survey, voice auto-punctuation and end beep, and an Enter key on the voice toolbar.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Full keyboard option (18.8.3)",
+      "description": "Gboard's own option for a full keyboard with Esc, Tab, Ctrl and arrow keys, which it hides behind the enable_pk_simulator flag. Ported from bin0culars/bin0culars-patches.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

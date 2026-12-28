@@ -76,6 +76,10 @@ import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gbo
 import dev.jason.gboardpatches.patches.gboard.features.clipboardcontentlimit.gboardClipboardContentLimitFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.closeproactivesuggestions.gboardCloseProactiveSuggestionsFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardClutterFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardTypingLayoutFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.extraflags.gboardVoiceFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.fullkeyboardsetting.gboardFullKeyboardLayoutSettingResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.developeroptions.gboardDeveloperOptionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.cursortrackpad.gboardCursorTrackpadFlagValuePatch
@@ -1566,6 +1570,70 @@ val gboardSignatureBypassPatch = gboardPublicResourcePatch(
     compatibleWith(COMPATIBILITY_GBOARD)
 }
 
+@Suppress("unused")
+val gboardTypingLayoutFlagsPatch = resourcePatch(
+    name = "Typing & Layout Flags (18.8.3)",
+    description = "Typing and layout flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\n" +
+        "Manual capitals are protected, physical-keyboard auto-capitalization is on, and Emoji " +
+        "Kitchen suggestions stay out of the typing strip.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardTypingLayoutFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardClutterFlagsPatch = resourcePatch(
+    name = "Paste, Privacy & Promo Flags (18.8.3)",
+    description = "Clipboard, privacy and clutter flags for Gboard 18.8.3, ported from " +
+        "bin0culars/bin0culars-patches:\n" +
+        "A plain-text paste chip, no Rambler voice clips kept for training, and Gboard tips, " +
+        "promos, banners and tooltips turned off.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardClutterFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardVoiceFlagsPatch = resourcePatch(
+    name = "Voice & Rambler Flags (18.8.3)",
+    description = "Voice and Rambler flags for Gboard 18.8.3, ported from bin0culars/bin0culars-patches:\n" +
+        "Calmer Rambler animations, no Rambler promos or survey, voice auto-punctuation and end " +
+        "beep, and an Enter key on the voice toolbar.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardVoiceFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardFullKeyboardOptionPatch = resourcePatch(
+    name = "Full keyboard option (18.8.3)",
+    description = "Gboard's own option for a full keyboard with Esc, Tab, Ctrl and arrow keys, " +
+        "which it hides behind the enable_pk_simulator flag. Ported from " +
+        "bin0culars/bin0culars-patches.",
+    default = false,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardFullKeyboardLayoutSettingResourcePatch,
+    )
+}
+
 object GboardPublishedPatchCatalog {
     val morpheRegistrations: Set<Patch> = linkedSetOf(
         gboardZhuyinSlideInputPatch,
@@ -1679,6 +1747,10 @@ object GboardPublishedPatchCatalog {
         gboardBiggerToolbarPatch,
         gboardSuggestedSettingsPatch,
         gboardDictationCleanerPatch,
+        gboardTypingLayoutFlagsPatch,
+        gboardClutterFlagsPatch,
+        gboardVoiceFlagsPatch,
+        gboardFullKeyboardOptionPatch,
         gboardEmojiKitchenBrowsePatch,
         gboardEmojiSizePatch,
         gboardEmojiFastAccessRowPatch,
