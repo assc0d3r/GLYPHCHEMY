@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.9.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.8.1...v1.9.0) (2026-12-28)
+
+### Features
+
+* **gboard:** port (18.8.3) flag packs and full keyboard option from branches ([4254678](https://github.com/assc0d3r/GLYPHCHEMY/commit/4254678a2a09b958ec415ee56c62717a52f80c0a))
+* port Panta-Morphe, AI Writing Tools, and expressive look patches (1.9.0) ([b7e3b95](https://github.com/assc0d3r/GLYPHCHEMY/commit/b7e3b9565826d9bcff29db4458d3877926452918))
+* port Quick Insert, Access Points menu style, and Dictionaries & Predictions patches ([55e4961](https://github.com/assc0d3r/GLYPHCHEMY/commit/55e4961d4ee66d0103ae15aea9daba3a1d518e4b))
+* **writingtools:** add GboardAiWritingToolsDeviceSupport and HandlerTagRuntime ([4598ffc](https://github.com/assc0d3r/GLYPHCHEMY/commit/4598ffc16cfcf13781533bc091f4028c9f46a963))
+
 ## [1.8.1](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.8.0...v1.8.1) (2026-12-28)
 
 ### Bug Fixes
