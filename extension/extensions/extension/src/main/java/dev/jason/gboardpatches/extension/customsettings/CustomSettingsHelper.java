@@ -6,6 +6,8 @@ import android.view.View;
 
 import java.lang.reflect.Method;
 
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
+
 /**
  * Settings host for the GboardTweaks features (Swipe Selection, Favemoji, KeyShortcut snippets and
  * the two dynamic Phenotype flag overrides).
@@ -59,7 +61,7 @@ public final class CustomSettingsHelper {
         if (context == null) {
             return null;
         }
-        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return GboardPatchesSettings.openPreferences(context, PREFS_NAME);
     }
 
     /**************************************************************************

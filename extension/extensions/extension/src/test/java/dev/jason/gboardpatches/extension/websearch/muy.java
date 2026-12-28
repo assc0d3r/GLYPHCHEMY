@@ -2,7 +2,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-public final class mtm {
+public final class muy {
     public android.graphics.drawable.Icon c;
     public String d;
     public wnz e;
@@ -10,12 +10,12 @@ public final class mtm {
     private int r;
     private final Map<String, wnz.Action> testActions = new LinkedHashMap<>();
 
-    public mtm() {}
+    public muy() {}
     public final void l(String token) { q = Objects.requireNonNull(token); }
     public final void i(int icon) { r = icon; }
     public final void q(Runnable callback) { testActions.put("PRESS", new wnz.Action(callback)); }
-    public final mtr a() {
+    public final mvd a() {
         e = wnz.testSnapshot(testActions);
-        return new mtr(Objects.requireNonNull(q), r, d, e);
+        return new mvd(Objects.requireNonNull(q), r, d, e);
     }
 }
