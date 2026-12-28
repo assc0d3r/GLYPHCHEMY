@@ -1890,7 +1890,7 @@
     {
       "name": "Zhuyin Bottom Row Key Sizes",
       "description": "調整注音鍵盤底排按鍵大小\nAdjust Zhuyin keyboard bottom-row key sizes.",
-      "use": true,
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1904,7 +1904,7 @@
     {
       "name": "Zhuyin Quick Traditional/Simplified Toggle",
       "description": "注音 ㄥ 上滑快速切換繁簡\nSwipe up on Zhuyin ㄥ to quickly toggle Traditional and Simplified Chinese.",
-      "use": true,
+      "use": false,
       "dependencies": [
         "Zhuyin Slide Input"
       ],
@@ -1920,7 +1920,7 @@
     {
       "name": "Zhuyin Slide Input",
       "description": "注音鍵盤支持上下滑輸入\nEnable slide-up and slide-down input on the Zhuyin keyboard.",
-      "use": true,
+      "use": false,
       "dependencies": [
         "Zhuyin Slide Input Pointer Anchor"
       ],
@@ -1936,7 +1936,7 @@
     {
       "name": "Zhuyin Slide Input Pointer Anchor",
       "description": "在 18.0.3 pvi reset 前固定普通注音滑動的起始 key。",
-      "use": true,
+      "use": false,
       "dependencies": [
         "Gboard Pointer Owner Composer"
       ],
@@ -2158,7 +2158,7 @@
     {
       "name": "Circle to Search Enter Key",
       "description": "Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2182,7 +2182,7 @@
     {
       "name": "Hide Top Row Number Hints",
       "description": "Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2206,7 +2206,7 @@
     {
       "name": "Shift Case Cycling",
       "description": "Cycle the case of selected text by tapping Shift: lowercase, Capitalized, UPPERCASE. Keep selection when you cycle. Off by default.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2230,7 +2230,7 @@
     {
       "name": "Typing Statistics & Typo Analyze",
       "description": "Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2278,7 +2278,7 @@
           "key": "enable_inline_calculator",
           "title": "Enable inline calculator",
           "description": "Evaluates trailing arithmetic expressions locally before the cursor (never on password/PIN fields).",
-          "required": false,
+          "required": true,
           "type": "kotlin.Boolean",
           "default": true,
           "values": null
@@ -2322,7 +2322,7 @@
           "key": "motion_preset",
           "title": "Default motion preset",
           "description": "ONEPLUS_SNAPPY (k=820, zeta=0.74), ZBOARD_LIQUID (k=620, zeta=0.64), or CLASSIC_FLAT (k=1500, zeta=1.0).",
-          "required": false,
+          "required": true,
           "type": "kotlin.String",
           "default": "ONEPLUS_SNAPPY",
           "values": null
