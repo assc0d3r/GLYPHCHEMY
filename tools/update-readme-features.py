@@ -45,6 +45,7 @@ GROUPS = [
     "Long Press Quick Actions Pointer Owner", "Selection Caps Cycling", "Swipe Left Delete Pointer Owner",
     "Circle to Search Enter Key", "Cursor Magnifier", "Shift Case Cycling", "Typing Statistics & Typo Analyze", "WhatsApp Enter Key",
         "Shift Recase Guard Selection Hook", "Smart Space Commit Hook", "Shift + Backspace Forward Delete",
+        "Suggestion Strip Slots",
     ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
@@ -73,6 +74,7 @@ GROUPS = [
         "Zhuyin Bottom Row Key Sizes", "Zhuyin Quick Traditional/Simplified Toggle", "Zhuyin Slide Input",
         "Emoji Key On Right", "iOS QWERTY layout", "iOS flick layout", "Space bar row height",
         "Latin Globe Key Ignore Interval", "Per-app keyboard language", "Zhuyin Slide Input Pointer Anchor",
+        "Swipe Space to Switch Language",
         "Emoji Frequent Enhancements", "Emoji Search Fallback",
     "Hide Long-Press Accents", "Vietnamese Tone Style", "Emoji Kitchen Browse",
     "Hide Top Row Number Hints", "Show All Emoji", "Stable Emoji Fast-Access Row", "Z-Board Fonts & Emoji Packs",

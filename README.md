@@ -35,10 +35,10 @@
     <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.7.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-165-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-160-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
-  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-5-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
+  <img src="https://img.shields.io/badge/MANIFEST-1.8.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-167-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-161-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-6-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
 
@@ -97,12 +97,12 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 165 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **140 / 165 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **1 / 165 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **81 / 165 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **1 / 165 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **165 / 165 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 167 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **142 / 167 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **1 / 167 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **83 / 167 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **1 / 167 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **167 / 167 patches** |
 <!-- PATCH-COMPAT:END -->
 
 > [!NOTE]
@@ -245,7 +245,7 @@ Generated from every package/build pair in `compatiblePackages`; coverage counts
 ## Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.7.0` · **165 patches** · **160 ON by default** · **5 OFF by default**
+**Manifest:** `1.8.0` · **167 patches** · **161 ON by default** · **6 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -320,14 +320,15 @@ Gesture typing, deletion controls, candidate handling, haptics and text-entry be
 | **Long Press Quick Actions Pointer Owner** | 🟢 **ON** | 18.0.3 pointer owner Gboard stock long-press scheduler **Requires:** `Gboard Pointer Owner Composer`. |
 | **Selection Caps Cycling** | 🟢 **ON** | Cycle through case options (lowercase, UPPERCASE, Title Case, Sentence case) for selected text via keyboard shortcuts. |
 | **Swipe Left Delete Pointer Owner** | 🟢 **ON** | pointer-owner **Requires:** `Gboard Pointer Owner Composer`. |
-| **Circle to Search Enter Key** | 🟢 **ON** | Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap. |
+| **Circle to Search Enter Key** | 🟠 **OFF** | Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap. |
 | **Cursor Magnifier** | 🟢 **ON** | Show an adaptive floating cursor magnifier during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes. |
-| **Shift Case Cycling** | 🟢 **ON** | Cycle the case of selected text by tapping Shift: lowercase, Capitalized, UPPERCASE. Keep selection when you cycle. Off by default. |
-| **Typing Statistics & Typo Analyze** | 🟢 **ON** | Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode. |
+| **Shift Case Cycling** | 🟠 **OFF** | Cycle the case of selected text by tapping Shift: lowercase, Capitalized, UPPERCASE. Keep selection when you cycle. Off by default. |
+| **Typing Statistics & Typo Analyze** | 🟠 **OFF** | Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode. |
 | **WhatsApp Enter Key** | 🟢 **ON** | Show the newline Enter key instead of the Send button in WhatsApp chats without affecting Search in other apps. |
 | **Shift Recase Guard Selection Hook** | 🟢 **ON** | Resets Shift re-case when the selection or cursor changes. |
 | **Smart Space Commit Hook** | 🟢 **ON** | Calls SmartSpaceRuntime.onPunctuationCommitted from Gboard's commit path. **Requires:** `Toolbar Text Action Service Capture`. |
 | **Shift + Backspace Forward Delete** | 🟢 **ON** | Hold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard. |
+| **Suggestion Strip Slots** | 🟢 **ON** | Lets the suggestion strip above the keys show 5 words instead of 3 (3 by default). |
 
 ### 🎙️ Voice typing & dictation
 
@@ -412,22 +413,23 @@ Keyboard layouts, accessibility, language-specific controls and emoji-panel arra
 | **Emojis, stickers & GIFs Tab Order** | 🟢 **ON** | Customizes the bottom tab order in Gboard's Emojis, stickers & GIFs panel with drag-and-drop reordering. |
 | **Enable accessibility layout** | 🟢 **ON** | Enables the accessibility keyboard layout. |
 | **Enable split keyboard** | 🟢 **ON** | Enables the split keyboard layout. |
-| **Zhuyin Bottom Row Key Sizes** | 🟠 **OFF** | Adjusts Zhuyin keyboard bottom-row key sizes. |
-| **Zhuyin Quick Traditional/Simplified Toggle** | 🟠 **OFF** | Swipe up on Zhuyin ㄥ to quickly toggle Traditional and Simplified Chinese. **Requires:** `Zhuyin Slide Input`. |
-| **Zhuyin Slide Input** | 🟠 **OFF** | Enables slide-up and slide-down input on the Zhuyin keyboard. **Requires:** `Zhuyin Slide Input Pointer Anchor`. |
+| **Zhuyin Bottom Row Key Sizes** | 🟢 **ON** | Adjusts Zhuyin keyboard bottom-row key sizes. |
+| **Zhuyin Quick Traditional/Simplified Toggle** | 🟢 **ON** | Swipe up on Zhuyin ㄥ to quickly toggle Traditional and Simplified Chinese. **Requires:** `Zhuyin Slide Input`. |
+| **Zhuyin Slide Input** | 🟢 **ON** | Enables slide-up and slide-down input on the Zhuyin keyboard. **Requires:** `Zhuyin Slide Input Pointer Anchor`. |
 | **Emoji Key On Right** | 🟢 **ON** | Moves the dedicated emoji key from the left of the spacebar to just left of the Enter or Search key. |
 | **iOS QWERTY layout** | 🟢 **ON** | Moves the globe key of the letter keyboards to the bottom left and lays out the English symbol keyboard like the iOS 123 and #+= pages. |
 | **iOS flick layout** | 🟢 **ON** | Changes the Japanese 12-key keyboard to the iOS flick-only layout, with 123, ABC and keys and a two-row Enter key. |
 | **Space bar row height** | 🟢 **ON** | Shrinks the keyboard row that holds the space bar so the keyboard takes less of the screen. |
 | **Latin Globe Key Ignore Interval** | 🟢 **ON** | Add an independent English globe key ignore interval override for post-typing language-switch delay. |
 | **Per-app keyboard language** | 🟢 **ON** | Adds an "App keyboard language" screen (under "LW patch" in Gboard settings): pick, for each installed app, which of your Gboard languages the keyboard switches to when it opens there (or Default to leave it). Apps set to Default get the previous language back. |
-| **Zhuyin Slide Input Pointer Anchor** | 🟠 **OFF** | 18.0.3 pvi reset key **Requires:** `Gboard Pointer Owner Composer`. |
+| **Zhuyin Slide Input Pointer Anchor** | 🟢 **ON** | 18.0.3 pvi reset key **Requires:** `Gboard Pointer Owner Composer`. |
+| **Swipe Space to Switch Language** | 🟠 **OFF** | Swipe left or right on the space bar to switch keyboard language instead of moving the cursor. |
 | **Emoji Frequent Enhancements** | 🟢 **ON** | Improves the frequent emoji panel in Gboard's emoji picker with better rendering, ordering, and loading of frequently used emojis. |
 | **Emoji Search Fallback** | 🟢 **ON** | Provides fallback suggestions (recent emojis, popular emojis) when emoji search returns no results, ensuring users always have emoji options available. |
 | **Hide Long-Press Accents** | 🟢 **ON** | Hide accented Latin variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards unchanged. |
 | **Vietnamese Tone Style** | 🟢 **ON** | Choose where Vietnamese tone marks go in oa, oe and uy: old style hoa or new style hoa. |
 | **Emoji Kitchen Browse** | 🟢 **ON** | Restore Emoji Kitchen Browse by enforcing the reviewed public MDD descriptor and the Browse UI flags a patched build never receives from Phenotype. Ported from jasonwu1994/Gboard-patches v5.0.0-dev.2. |
-| **Hide Top Row Number Hints** | 🟢 **ON** | Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged. |
+| **Hide Top Row Number Hints** | 🟠 **OFF** | Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged. |
 | **Show All Emoji** | 🟢 **ON** | Keep emoji that the system font can't draw in the emoji panel. They usually appear as empty boxes. |
 | **Stable Emoji Fast-Access Row** | 🟢 **ON** | Keeps Gboard's emoji fast-access row mounted while the keyboard stays visible, preventing the row from collapsing and re-animating on every keyboard-context switch. |
 | **Z-Board Fonts & Emoji Packs** | 🟢 **ON** | Offline SAF .ttf/.otf font and emoji pack manager (ZBoardPackManager) for custom keycap fonts and emoji styles in Z-Board's picker/grid/popups (non-root Android renders sent messages with system NotoColorEmoji.ttf). Note: keycap/emoji-grid typeface hook targets are PENDING verification against a clean Gboard 18.8.3 XAPK. |
