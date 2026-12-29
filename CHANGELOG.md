@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.9.0...v1.10.0) (2026-12-29)
+
+### Features
+
+* **rambler:** port live transcription preview with last-two-lines fix ([d48edff](https://github.com/assc0d3r/GLYPHCHEMY/commit/d48edfff7b3dc73aa7068df4a860070559a9ffd5))
+* **rambler:** support longer saved AI prompts ([38e4675](https://github.com/assc0d3r/GLYPHCHEMY/commit/38e46756738a4537ab3e7479a47d10b046f24eae))
+
 ## [1.9.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v1.8.1...v1.9.0) (2026-12-28)
 
 ### Features
