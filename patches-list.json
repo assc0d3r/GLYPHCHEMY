@@ -239,7 +239,7 @@
     },
     {
       "name": "Change package name",
-      "description": "Installs Gboard under its own package name, alongside the stock Gboard that most phones have built in. On by default so a patched Gboard can install alongside the stock/system Gboard without a signature conflict. Disabling it keeps the stock package name, but the patched build will not install over Google-signed stock Gboard.",
+      "description": "Installs Gboard under its own package name, alongside the stock Gboard that most phones have built in. Off by default: Gboard features that are tied to the stock package name keep working only when the package is left alone. Enabling it requires uninstalling the built-in Gboard first, because a patched copy is not signed with Google's key.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -2578,20 +2578,6 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Bypass signature verification",
-      "description": "Bypass Gboard's own APK signature whitelist so a patched, re-signed Gboard can use features that verify the signer, such as themes.",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-arm64-v8a",
-          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
