@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.1](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.1.0...v2.1.1) (2026-12-31)
+
+### Bug Fixes
+
+* **liquid-glass:** remove missing settings highlight reference ([63267b5](https://github.com/assc0d3r/GLYPHCHEMY/commit/63267b5df6b846f511de21a3d81ab67a169ce9f4))
+
 ## [2.1.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.0.2...v2.1.0) (2026-12-31)
 
 ### Features
