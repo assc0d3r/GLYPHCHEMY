@@ -2682,6 +2682,72 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Access Points menu style",
+      "description": "Switch between the new and legacy Access Points menu styles.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Change Emoji Size",
+      "description": "自訂 Gboard Emoji 顯示大小\nCustomize Gboard emoji display size.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Quick Insert",
+      "description": "Enable the Quick Insert panel and toolbar access point.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Spoof Version",
+      "description": "Raises AndroidManifest android:versionCode (default 2100000000) while keeping android:versionName intact so Google Play Store stops offering Gboard updates when patching with the original package name (com.google.android.inputmethod.latin). Off by default so side-by-side installs keep the stock versionCode. Verified on Gboard 18.5.4; newer versions are best-effort and unverified.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a",
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a"
+        ]
+      },
+      "options": [
+        {
+          "key": "version_code",
+          "title": "Version code",
+          "description": "Positive 32-bit integer versionCode (1–2147483647). Default 2100000000 matches Google Play's maximum so Play Store stops showing Gboard updates without Int.MAX_VALUE overflow.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "2100000000",
+          "values": {
+            "2100000000": "2100000000",
+            "2147483647": "2147483647",
+            "999999999": "999999999"
+          }
+        }
+      ]
     }
   ]
 }

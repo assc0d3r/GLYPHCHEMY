@@ -15,6 +15,12 @@ import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboard
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.englishqwerty.gboardEnglishUppercaseToggleFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFlagValuePatch
+import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiFeatureMarkerPatch
@@ -61,6 +67,7 @@ import dev.abotmaker.ramblerenhancements.patches.gboardClipboardReorderPatch
 import dev.abotmaker.ramblerenhancements.patches.gboardHiddenFlagsOverridePatch
 import dev.abotmaker.ramblerenhancements.patches.fullTranscriptChipPatch
 import dev.abotmaker.ramblerenhancements.patches.verbatimModePatch
+import dev.abotmaker.ramblerenhancements.patches.ramblerSpoofVersionPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardItemBindPatch
@@ -312,6 +319,38 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardWhatsAppEnterFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardQuickInsertPatch = gboardPublicResourcePatch(
+    featureId = "quick_insert",
+    name = "Quick Insert",
+    description = "Enable the Quick Insert panel and toolbar access point.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardQuickInsertFeatureMarkerPatch,
+        gboardQuickInsertFlagValuePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardAccessPointsMenuStylePatch = gboardPublicResourcePatch(
+    featureId = "access_points_menu_style",
+    name = "Access Points menu style",
+    description = "Switch between the new and legacy Access Points menu styles.",
+    default = true,
+) {
+    compatibleWith(gboardCompatibility18_8_3())
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardAccessPointsMenuFeatureMarkerPatch,
+        gboardAccessPointsMenuFlagValuePatch,
     )
 }
 
@@ -715,13 +754,22 @@ val gboardEmojiFastAccessRowPatch = gboardPublicResourcePatch(
     )
 }
 
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
+@Suppress("unused")
+val gboardEmojiSizePatch = gboardPublicResourcePatch(
+    featureId = "emoji_size",
+    name = "Change Emoji Size",
+    description = "自訂 Gboard Emoji 顯示大小\n" +
+        "Customize Gboard emoji display size.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
 
-
-// Duplicate of a patch already shipped by the ported suite: this registration was
-// removed so the bundle exposes a single implementation of the feature.
-
+    dependsOn(
+        gboardPatchesExtensionCarrierPatch,
+        gboardEmojiSizeFeatureMarkerPatch,
+        gboardEmojiSizeFlagValuePatch,
+    )
+}
 
 @Suppress("unused")
 val gboardAccessPointCountPatch = gboardPublicResourcePatch(
@@ -1706,6 +1754,8 @@ object GboardPublishedPatchCatalog {
         gboardTypingStatsPatch,
         gboardAutofillToolbarButtonPatch,
         gboardWhatsAppEnterKeyPatch,
+        gboardQuickInsertPatch,
+        gboardAccessPointsMenuStylePatch,
         gboardCircleToSearchEnterKeyPatch,
         gboardTopRowNumberHintsPatch,
         gboardCursorMagnifierPatch,
@@ -1725,6 +1775,7 @@ object GboardPublishedPatchCatalog {
         ramblerToolbarExtrasPatch,
         fullTranscriptChipPatch,
         verbatimModePatch,
+        ramblerSpoofVersionPatch,
         ramblerAtMentionSuggestionsPatch,
         gboardClipboardReorderPatch,
         gboardHiddenFlagsOverridePatch,
@@ -1740,6 +1791,7 @@ object GboardPublishedPatchCatalog {
         gboardVoiceFlagsPatch,
         gboardFullKeyboardOptionPatch,
         gboardEmojiKitchenBrowsePatch,
+        gboardEmojiSizePatch,
         gboardEmojiFastAccessRowPatch,
         gboardShowAllEmojiPatch,
         gboardSwipeSelectionPatch,
