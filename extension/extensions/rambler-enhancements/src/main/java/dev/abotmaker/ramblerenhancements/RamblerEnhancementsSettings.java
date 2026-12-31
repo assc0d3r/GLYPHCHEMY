@@ -142,6 +142,9 @@ public final class RamblerEnhancementsSettings {
     public static final String SCRIPT_POLICY_ENGLISH = "english";
     public static final String SCRIPT_POLICY_OFF = "off";
     public static final String DEFAULT_SCRIPT_POLICY_MODE = SCRIPT_POLICY_AUTO;
+    public static final String PREF_KEY_HINGLISH_ZWNJ_KEY_ENABLED =
+            "pref_rambler_hinglish_zwnj_key_enabled";
+    public static final boolean DEFAULT_HINGLISH_ZWNJ_KEY_ENABLED = false;
     public static final String PREF_KEY_PHONETIC_ENGINE_ENABLED =
             "pref_rambler_phonetic_engine_enabled";
     public static final String PREF_KEY_PHONETIC_HINGLISH_TO_DEVANAGARI =
@@ -837,6 +840,20 @@ public final class RamblerEnhancementsSettings {
     public static boolean writeScriptPolicyMode(Context context, String mode) {
         return writeDedicatedString(
                 context, PREF_KEY_SCRIPT_POLICY_MODE, normalizeScriptPolicyMode(mode));
+    }
+
+    public static boolean readHinglishZwnjKeyEnabled(Context context) {
+        return readDedicatedBoolean(
+                context,
+                PREF_KEY_HINGLISH_ZWNJ_KEY_ENABLED,
+                DEFAULT_HINGLISH_ZWNJ_KEY_ENABLED);
+    }
+
+    public static boolean writeHinglishZwnjKeyEnabled(Context context, boolean enabled) {
+        boolean ok = writeDedicatedBoolean(
+                context, PREF_KEY_HINGLISH_ZWNJ_KEY_ENABLED, enabled);
+        RamblerHinglishLayoutRuntime.onPreferenceChanged(enabled);
+        return ok;
     }
 
     public static boolean readPhoneticEngineEnabled(Context context) {

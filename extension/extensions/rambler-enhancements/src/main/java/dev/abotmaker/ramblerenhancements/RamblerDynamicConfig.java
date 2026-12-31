@@ -36,6 +36,8 @@ public final class RamblerDynamicConfig {
     public static boolean FEATURE_ACCESSIBILITY_MENU_FIX = false;
     public static boolean FEATURE_SCRIPT_POLICY = false;
     public static boolean FEATURE_PHONETIC_ENGINE = false;
+    public static boolean FEATURE_HINGLISH_LAYOUT = false;
+    public static int HINGLISH_ZWNJ_VIEW_ID = 0x7f0b0006;
 
     // Patch targets that could not be fingerprinted and fell back to defaults or stayed off
     public static String UNDO_EXTENSION_CLASS = "ryr";

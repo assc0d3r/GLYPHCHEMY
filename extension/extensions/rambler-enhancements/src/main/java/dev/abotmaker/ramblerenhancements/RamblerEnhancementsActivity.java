@@ -845,7 +845,8 @@ public final class RamblerEnhancementsActivity extends Activity {
         } else if (SECTION_BEHAVIOR.equals(activeSection)
                 && (RamblerDynamicConfig.FEATURE_CURSOR_EDITING
                 || RamblerDynamicConfig.FEATURE_APP_CONTEXT
-                || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS)) {
+                || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
+                || RamblerDynamicConfig.FEATURE_HINGLISH_LAYOUT)) {
             buildDictationBehaviorSection();
         } else if (SECTION_PRODUCTIVITY.equals(activeSection)
                 && RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS) {
@@ -1088,6 +1089,7 @@ public final class RamblerEnhancementsActivity extends Activity {
                 || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
                 || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO
                 || RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO
+                || RamblerDynamicConfig.FEATURE_HINGLISH_LAYOUT
                 || RamblerDynamicConfig.FEATURE_PERSONAL_DICTIONARY
                 || RamblerDynamicConfig.FEATURE_CONTACT_NAMES) {
             addSectionHeader(hubBodyContainer, "Behavior & power tools");
@@ -1097,7 +1099,8 @@ public final class RamblerEnhancementsActivity extends Activity {
                     || RamblerDynamicConfig.FEATURE_APP_CONTEXT
                     || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
                     || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO
-                    || RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO) {
+                    || RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO
+                    || RamblerDynamicConfig.FEATURE_HINGLISH_LAYOUT) {
                 List<String> parts = new ArrayList<String>();
                 if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING) {
                     parts.add("Append-only "
@@ -2694,6 +2697,16 @@ public final class RamblerEnhancementsActivity extends Activity {
                     "Enable Gboard's hidden proactive undo flags (chunk fusion, larger undo chunk budget, and undo handling for autocorrect).",
                     RamblerEnhancementsSettings.readProactiveUndoEnabled(this),
                     checked -> RamblerEnhancementsSettings.writeProactiveUndoEnabled(this, checked));
+        }
+        if (RamblerDynamicConfig.FEATURE_HINGLISH_LAYOUT) {
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "hinglish_zwnj_key",
+                    "Show Hindi ZWNJ/ZWJ key",
+                    null,
+                    "The optional Hinglish Devanagari keyboard hides Gboard's stock Hindi ZWNJ/ZWJ key (slot A06) by default. Enable to restore it on Hindi and Hinglish layouts.",
+                    RamblerEnhancementsSettings.readHinglishZwnjKeyEnabled(this),
+                    checked -> RamblerEnhancementsSettings.writeHinglishZwnjKeyEnabled(this, checked));
         }
         if (RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO) {
             addGroupToggleRow(

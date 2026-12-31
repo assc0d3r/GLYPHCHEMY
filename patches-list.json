@@ -2823,6 +2823,21 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Rambler Hinglish Keyboard Layout",
+      "description": "Adds an optional Hinglish Devanagari keyboard layout (11-11-9 two-page Shift layout) under Hindi in Gboard's language settings, based on the existing QWERTY key positions. Stays off by default so existing Hindi users keep their stock layout until they explicitly pick Hinglish. Also hides Gboard's stock Hindi ZWNJ/ZWJ key (slot A06) by default on the Hinglish and stock Hindi layouts; an optional toggle under Rambler Enhancements > Dictation behavior restores it.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

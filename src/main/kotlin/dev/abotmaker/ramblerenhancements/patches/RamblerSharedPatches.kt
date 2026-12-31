@@ -117,6 +117,8 @@ internal const val CONTACTS_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerContactsRuntime;"
 internal const val ROW_SWIPE_UNDO_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerRowSwipeRuntime;"
+internal const val HINGLISH_LAYOUT_RUNTIME_TYPE =
+    "Ldev/abotmaker/ramblerenhancements/RamblerHinglishLayoutRuntime;"
 internal const val WAVEFORM_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerWaveformRuntime;"
 internal const val LEGACY_WAVEFORM_RUNTIME_TYPE =
@@ -174,6 +176,7 @@ internal enum class RamblerFeature {
     ACCESSIBILITY_MENU_FIX,
     SCRIPT_POLICY,
     PHONETIC_ENGINE,
+    HINGLISH_LAYOUT,
 }
 
 internal class RamblerPatchRunState {
@@ -189,6 +192,7 @@ internal class RamblerPatchRunState {
     var scriptOutputHooked: Boolean = false
     var scriptPolicyRuleHooked: Boolean = false
     var phoneticEngineHookInstalled: Boolean = false
+    var hinglishLayoutHooksInstalled: Boolean = false
     var minimizeKeyboardButtonHooked: Boolean = false
     var rotationGraceHooked: Boolean = false
     var collapsedWidgetThemeTargets: CollapsedWidgetThemeTargets? = null
@@ -1654,6 +1658,11 @@ internal fun rewriteDynamicConfigClinitOnClass(
         sb.appendLine("sput-object v0, $DYNAMIC_CONFIG_TYPE->$fieldName:Ljava/lang/String;")
     }
 
+    fun putInt(fieldName: String, value: Int) {
+        sb.appendLine("const v0, 0x${Integer.toHexString(value)}")
+        sb.appendLine("sput v0, $DYNAMIC_CONFIG_TYPE->$fieldName:I")
+    }
+
     // Selected feature gates
     putBool("FEATURE_WAVEFORM", RamblerFeature.WAVEFORM in state.selectedFeatures)
     putBool("FEATURE_CUSTOM_INSTRUCTIONS", RamblerFeature.CUSTOM_INSTRUCTIONS in state.selectedFeatures)
@@ -1685,6 +1694,11 @@ internal fun rewriteDynamicConfigClinitOnClass(
         "FEATURE_PHONETIC_ENGINE",
         RamblerFeature.PHONETIC_ENGINE in state.selectedFeatures && state.phoneticEngineHookInstalled,
     )
+    putBool(
+        "FEATURE_HINGLISH_LAYOUT",
+        RamblerFeature.HINGLISH_LAYOUT in state.selectedFeatures && state.hinglishLayoutHooksInstalled,
+    )
+    putInt("HINGLISH_ZWNJ_VIEW_ID", 0x7F0B0006)
     putBool("FEATURE_LIVE_PREVIEW", state.livePreviewHooked)
     putBool("FEATURE_MINIMIZE_KEYBOARD_BUTTON", state.minimizeKeyboardButtonHooked)
     putBool("FEATURE_ROTATION_GRACE", state.rotationGraceHooked)
