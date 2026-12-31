@@ -32,6 +32,9 @@ __pycache__/
 # Node.js dependencies
 node_modules/
 
+# Rust native core build artifacts
+rust/**/target/
+
 # Build scratch outputs
 META-INF/
 apk_index.txt
