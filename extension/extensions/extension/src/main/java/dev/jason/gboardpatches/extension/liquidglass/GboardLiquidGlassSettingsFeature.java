@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 
 import dev.jason.gboardpatches.extension.R;
-import dev.jason.gboardpatches.extension.settings.GboardNewSettingsHighlight;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
@@ -180,10 +179,6 @@ public final class GboardLiquidGlassSettingsFeature
                                 GboardPatchesSettingsContract.refresh(host);
                             });
             enableRow.setRestartRequired(GboardLiquidGlassSettings.PREF_KEY_ENABLED);
-            if (GboardNewSettingsHighlight.isItemHighlighted(
-                    context, GboardNewSettingsHighlight.ITEM_LIQUID_GLASS)) {
-                enableRow.setDecoration(new GboardPatchesSettingsContract.RowDecoration().highlightDot(true));
-            }
             rows.add(enableRow);
             rows.add(new GboardPatchesSettingsContract.InfoRow(
                     compatibilityTitle, compatibilitySummary, true));
