@@ -115,6 +115,8 @@ internal const val FLAG_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerFlagRuntime;"
 internal const val CONTACTS_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerContactsRuntime;"
+internal const val ROW_SWIPE_UNDO_RUNTIME_TYPE =
+    "Ldev/abotmaker/ramblerenhancements/RamblerRowSwipeRuntime;"
 internal const val WAVEFORM_RUNTIME_TYPE =
     "Ldev/abotmaker/ramblerenhancements/RamblerWaveformRuntime;"
 internal const val LEGACY_WAVEFORM_RUNTIME_TYPE =
@@ -167,6 +169,7 @@ internal enum class RamblerFeature {
     CLIPBOARD_REORDER,
     FULL_TRANSCRIPT_CHIP,
     VERBATIM_MODE,
+    ROW_SWIPE_UNDO,
     UNLIMITED_UNDO,
     ACCESSIBILITY_MENU_FIX,
 }
@@ -197,6 +200,8 @@ internal class RamblerPatchRunState {
     var appStartupTargets: AppStartupTargets? = null
     var agenticCtorHooked: Boolean = false
     var livePreviewHooked: Boolean = false
+    var undoExtensionTargets: UndoExtensionTargets? = null
+    var rowSwipeTouchHookInstalled: Boolean = false
 }
 
 internal data class NativeAtMentionTargets(
@@ -423,6 +428,24 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
 
         if (RamblerFeature.WRITING_TOOLS in state.selectedFeatures) {
             state.writingToolsTargets = installWritingToolsHooks(this)
+        }
+
+        if (RamblerFeature.ROW_SWIPE_UNDO in state.selectedFeatures) {
+            if (!installRowSwipeUndoTouchHook(this, state)) {
+                throw PatchException(
+                    "FAIL-CLOSED: SoftKeyboardView not found; cannot install Row Swipe Undo & Redo touch hook.",
+                )
+            }
+            val undoTargets = state.undoExtensionTargets
+                ?: resolveRowSwipeUndoExtensionTargets(this)?.also {
+                    state.undoExtensionTargets = it
+                }
+            if (undoTargets == null) {
+                throw PatchException(
+                    "FAIL-CLOSED: Could not resolve Gboard UndoExtension for Row Swipe Undo & Redo.",
+                )
+            }
+            installRowSwipeUndoExtensionHook(undoTargets)
         }
 
         rewriteDynamicConfigClinit(state)
@@ -1618,6 +1641,10 @@ internal fun rewriteDynamicConfigClinitOnClass(
     putBool("FEATURE_CLIPBOARD_REORDER", RamblerFeature.CLIPBOARD_REORDER in state.selectedFeatures)
     putBool("FEATURE_FULL_TRANSCRIPT_CHIP", RamblerFeature.FULL_TRANSCRIPT_CHIP in state.selectedFeatures)
     putBool("FEATURE_VERBATIM_MODE", RamblerFeature.VERBATIM_MODE in state.selectedFeatures)
+    putBool(
+        "FEATURE_ROW_SWIPE_UNDO",
+        RamblerFeature.ROW_SWIPE_UNDO in state.selectedFeatures && state.rowSwipeTouchHookInstalled,
+    )
     putBool("FEATURE_UNLIMITED_UNDO", RamblerFeature.UNLIMITED_UNDO in state.selectedFeatures)
     putBool("FEATURE_ACCESSIBILITY_MENU_FIX", RamblerFeature.ACCESSIBILITY_MENU_FIX in state.selectedFeatures)
     putBool("FEATURE_LIVE_PREVIEW", state.livePreviewHooked)
@@ -1772,6 +1799,17 @@ internal fun rewriteDynamicConfigClinitOnClass(
     val wt = state.collapsedWidgetThemeTargets
     putStr("STYLED_INFLATER_BG_COLOR_METHOD", wt?.styledInflaterBgColorMethod ?: "a")
     putStr("STYLED_INFLATER_FG_COLOR_METHOD", wt?.styledInflaterFgColorMethod ?: "d")
+
+    // Gboard UndoExtension bindings for Row Swipe Undo & Redo (resolved or 18.5.4 defaults)
+    val undoExt = state.undoExtensionTargets
+    putStr("UNDO_EXTENSION_CLASS", undoExt?.undoExtensionClassName ?: "ryr")
+    putStr("UNDO_EXTENSION_STACK_FIELD", undoExt?.undoStackFieldName ?: "c")
+    putStr("UNDO_EXTENSION_SUSPENDED_FIELD", undoExt?.undoSuspendedFieldName ?: "f")
+    putStr("UNDO_EXTENSION_STEP_METHOD", undoExt?.undoStepMethodName ?: "u")
+    putStr("UNDO_STACK_GET_RANGE_METHOD", undoExt?.undoStackGetRangeMethodName ?: "b")
+    putStr("UNDO_RANGE_OLDER_FIELD", undoExt?.undoRangeOlderFieldName ?: "b")
+    putStr("UNDO_RANGE_NEWER_FIELD", undoExt?.undoRangeNewerFieldName ?: "c")
+    putStr("UNDO_RANGE_CURRENT_ID_FIELD", undoExt?.undoRangeCurrentIdFieldName ?: "d")
 
     sb.appendLine("return-void")
     clinit.addInstructions(0, sb.toString().trimIndent())
@@ -2045,6 +2083,10 @@ internal val ramblerProductivityToolsResourcePatch = ramblerFeatureSelectionReso
 internal val ramblerWritingToolsResourcePatch = ramblerFeatureSelectionResourcePatch(
     RamblerFeature.WRITING_TOOLS,
     "Expose AI Write (Writing Tools V2) prompt fix and saved custom instructions manager.",
+)
+internal val gboardRowSwipeUndoResourcePatch = ramblerFeatureSelectionResourcePatch(
+    RamblerFeature.ROW_SWIPE_UNDO,
+    "Expose Row Swipe Undo & Redo controls inside Rambler Enhancements.",
 )
 internal val gboardUnlimitedUndoResourcePatch = ramblerFeatureSelectionResourcePatch(
     RamblerFeature.UNLIMITED_UNDO,

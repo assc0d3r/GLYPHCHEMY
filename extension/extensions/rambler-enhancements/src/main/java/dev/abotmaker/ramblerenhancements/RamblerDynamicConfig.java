@@ -32,9 +32,19 @@ public final class RamblerDynamicConfig {
     public static boolean FEATURE_FULL_TRANSCRIPT_CHIP = false;
     public static boolean FEATURE_VERBATIM_MODE = false;
     public static boolean FEATURE_UNLIMITED_UNDO = false;
+    public static boolean FEATURE_ROW_SWIPE_UNDO = false;
     public static boolean FEATURE_ACCESSIBILITY_MENU_FIX = false;
 
     // Patch targets that could not be fingerprinted and fell back to defaults or stayed off
+    public static String UNDO_EXTENSION_CLASS = "ryr";
+    public static String UNDO_EXTENSION_STACK_FIELD = "c";
+    public static String UNDO_EXTENSION_SUSPENDED_FIELD = "f";
+    public static String UNDO_EXTENSION_STEP_METHOD = "u";
+    public static String UNDO_STACK_GET_RANGE_METHOD = "b";
+    public static String UNDO_RANGE_OLDER_FIELD = "b";
+    public static String UNDO_RANGE_NEWER_FIELD = "c";
+    public static String UNDO_RANGE_CURRENT_ID_FIELD = "d";
+
     public static String DEFAULTED_BINDINGS = "";
 
     // Who makes this Gboard startable: "gboardwu", "other", "standalone" or "none"

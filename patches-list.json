@@ -2778,6 +2778,21 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Row Swipe Undo & Redo",
+      "description": "Adds horizontal left/right swipe gestures on the 2nd (A-L) and 3rd (Z-M) keyboard rows to Undo (or Delete previous word, Flexboard style) and Redo via Gboard's native Undo engine with Android editor fallback. Leaves Top-Row Swipe, Shift, Backspace, Spacebar, and long-press popups untouched. Controls live in Rambler Enhancements > Dictation & reliability > Dictation behavior.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

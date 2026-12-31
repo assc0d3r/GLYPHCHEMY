@@ -1087,6 +1087,7 @@ public final class RamblerEnhancementsActivity extends Activity {
                 || RamblerDynamicConfig.FEATURE_APP_CONTEXT
                 || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
                 || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO
+                || RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO
                 || RamblerDynamicConfig.FEATURE_PERSONAL_DICTIONARY
                 || RamblerDynamicConfig.FEATURE_CONTACT_NAMES) {
             addSectionHeader(hubBodyContainer, "Behavior & power tools");
@@ -1095,7 +1096,8 @@ public final class RamblerEnhancementsActivity extends Activity {
             if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING
                     || RamblerDynamicConfig.FEATURE_APP_CONTEXT
                     || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
-                    || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO) {
+                    || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO
+                    || RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO) {
                 List<String> parts = new ArrayList<String>();
                 if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING) {
                     parts.add("Append-only "
@@ -2553,6 +2555,42 @@ public final class RamblerEnhancementsActivity extends Activity {
                     "Enable Gboard's hidden proactive undo flags (chunk fusion, larger undo chunk budget, and undo handling for autocorrect).",
                     RamblerEnhancementsSettings.readProactiveUndoEnabled(this),
                     checked -> RamblerEnhancementsSettings.writeProactiveUndoEnabled(this, checked));
+        }
+        if (RamblerDynamicConfig.FEATURE_ROW_SWIPE_UNDO) {
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "row_swipe_undo",
+                    "Row swipe undo & redo",
+                    null,
+                    "Swipe left or right on the 2nd (A-L) and 3rd (Z-M) keyboard rows to undo or redo via Gboard's native Undo engine, with editor fallback.",
+                    RamblerEnhancementsSettings.readRowSwipeUndoEnabled(this),
+                    checked -> RamblerEnhancementsSettings.writeRowSwipeUndoEnabled(this, checked));
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "row_swipe_delete_word",
+                    "Swipe delete previous word",
+                    null,
+                    "In Row swipe mode, swiping left deletes the previous word (Flexboard style) and swiping right restores it instead of undo/redo.",
+                    RamblerEnhancementsSettings.ROW_SWIPE_MODE_DELETE_WORD.equals(
+                            RamblerEnhancementsSettings.readRowSwipeUndoMode(this)),
+                    checked -> RamblerEnhancementsSettings.writeRowSwipeUndoMode(
+                            this,
+                            checked
+                                    ? RamblerEnhancementsSettings.ROW_SWIPE_MODE_DELETE_WORD
+                                    : RamblerEnhancementsSettings.ROW_SWIPE_MODE_UNDO_REDO));
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "row_swipe_third_row",
+                    "Enable swipe on 3rd (Z-M) row",
+                    null,
+                    "When off, row swipe gestures only run on the 2nd (A-L) keyboard row.",
+                    !RamblerEnhancementsSettings.ROW_SWIPE_ROWS_SECOND_ONLY.equals(
+                            RamblerEnhancementsSettings.readRowSwipeUndoRows(this)),
+                    checked -> RamblerEnhancementsSettings.writeRowSwipeUndoRows(
+                            this,
+                            checked
+                                    ? RamblerEnhancementsSettings.ROW_SWIPE_ROWS_BOTH
+                                    : RamblerEnhancementsSettings.ROW_SWIPE_ROWS_SECOND_ONLY));
         }
         if (behaviorGroup.getChildCount() > 0) {
             addGroupToParent(contentContainer, behaviorGroup);
