@@ -2748,6 +2748,36 @@
           }
         }
       ]
+    },
+    {
+      "name": "TalkBack Features Menu Fix",
+      "description": "Fixes TalkBack accessibility focus and window-state announcements when opening Gboard's 4-square features menu (AccessPointsPanel) by setting a pane title and moving accessibility focus to the first actionable tool button (ported from PixelBoard, GPL-3.0). Applied to Gboard 18.8.3; newer versions are best-effort and verified by fail-closed resolution.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Unlimited Undo History",
+      "description": "Removes Gboard's chunk-count and 65,536-character Undo stack eviction caps with a live toggle in Rambler Enhancements so long typing/dictation sessions stay undoable. Also enables Gboard's proactive undo flags when Proactive Undo is switched on (ported from PixelBoard, GPL-3.0). Applied to Gboard 18.8.3; newer versions are best-effort and verified by fail-closed resolution.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }

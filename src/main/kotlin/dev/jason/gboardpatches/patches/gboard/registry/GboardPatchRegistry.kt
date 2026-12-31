@@ -68,6 +68,8 @@ import dev.abotmaker.ramblerenhancements.patches.gboardHiddenFlagsOverridePatch
 import dev.abotmaker.ramblerenhancements.patches.fullTranscriptChipPatch
 import dev.abotmaker.ramblerenhancements.patches.verbatimModePatch
 import dev.abotmaker.ramblerenhancements.patches.ramblerSpoofVersionPatch
+import dev.abotmaker.ramblerenhancements.patches.gboardUnlimitedUndoPatch
+import dev.abotmaker.ramblerenhancements.patches.gboardFeaturesMenuAccessibilityPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardAdapterTrimPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardColumnCountPatch
 import dev.jason.gboardpatches.patches.gboard.features.clipboard.gboardClipboardItemBindPatch
@@ -1776,6 +1778,8 @@ object GboardPublishedPatchCatalog {
         fullTranscriptChipPatch,
         verbatimModePatch,
         ramblerSpoofVersionPatch,
+        gboardUnlimitedUndoPatch,
+        gboardFeaturesMenuAccessibilityPatch,
         ramblerAtMentionSuggestionsPatch,
         gboardClipboardReorderPatch,
         gboardHiddenFlagsOverridePatch,

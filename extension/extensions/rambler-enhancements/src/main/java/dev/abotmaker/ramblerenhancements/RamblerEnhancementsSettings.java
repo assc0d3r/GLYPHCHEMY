@@ -34,6 +34,10 @@ public final class RamblerEnhancementsSettings {
     public static final String PREF_KEY_USE_DICTIONARY_WORDS =
             "pref_rambler_use_dictionary_words";
     public static final String PREF_KEY_APPEND_ONLY = "pref_rambler_append_only";
+    public static final String PREF_KEY_UNLIMITED_UNDO_ENABLED =
+            "pref_rambler_unlimited_undo_enabled";
+    public static final String PREF_KEY_PROACTIVE_UNDO_ENABLED =
+            "pref_rambler_proactive_undo_enabled";
     public static final String PREF_KEY_CURSOR_EDITING_ENABLED =
             "pref_rambler_cursor_editing_enabled";
     public static final String PREF_KEY_RESELECT_AFTER_EDIT =
@@ -152,6 +156,8 @@ public final class RamblerEnhancementsSettings {
 
     public static final boolean DEFAULT_USE_DICTIONARY_WORDS = true;
     public static final boolean DEFAULT_APPEND_ONLY = false;
+    public static final boolean DEFAULT_UNLIMITED_UNDO_ENABLED = true;
+    public static final boolean DEFAULT_PROACTIVE_UNDO_ENABLED = false;
     public static final boolean DEFAULT_CURSOR_EDITING_ENABLED = true;
     public static final boolean DEFAULT_RESELECT_AFTER_EDIT = false;
     public static final boolean DEFAULT_SMART_CURSOR_AFTER_EDIT = true;
@@ -395,6 +401,16 @@ public final class RamblerEnhancementsSettings {
 
     public static boolean readAppendOnly(Context context) {
         return readLiveBoolean(context, PREF_KEY_APPEND_ONLY, DEFAULT_APPEND_ONLY);
+    }
+
+    public static boolean readUnlimitedUndoEnabled(Context context) {
+        return readDedicatedBoolean(
+                context, PREF_KEY_UNLIMITED_UNDO_ENABLED, DEFAULT_UNLIMITED_UNDO_ENABLED);
+    }
+
+    public static boolean readProactiveUndoEnabled(Context context) {
+        return readDedicatedBoolean(
+                context, PREF_KEY_PROACTIVE_UNDO_ENABLED, DEFAULT_PROACTIVE_UNDO_ENABLED);
     }
 
     public static boolean readCursorEditingEnabled(Context context) {
@@ -889,6 +905,20 @@ public final class RamblerEnhancementsSettings {
     public static boolean writeAppendOnly(Context context, boolean enabled) {
         RamblerFlagRuntime.seedApplicationContext(context);
         boolean ok = writeLiveBoolean(context, PREF_KEY_APPEND_ONLY, enabled);
+        RamblerFlagRuntime.refreshLiveFlags();
+        return ok;
+    }
+
+    public static boolean writeUnlimitedUndoEnabled(Context context, boolean enabled) {
+        RamblerFlagRuntime.seedApplicationContext(context);
+        boolean ok = writeDedicatedBoolean(context, PREF_KEY_UNLIMITED_UNDO_ENABLED, enabled);
+        RamblerFlagRuntime.refreshLiveFlags();
+        return ok;
+    }
+
+    public static boolean writeProactiveUndoEnabled(Context context, boolean enabled) {
+        RamblerFlagRuntime.seedApplicationContext(context);
+        boolean ok = writeDedicatedBoolean(context, PREF_KEY_PROACTIVE_UNDO_ENABLED, enabled);
         RamblerFlagRuntime.refreshLiveFlags();
         return ok;
     }

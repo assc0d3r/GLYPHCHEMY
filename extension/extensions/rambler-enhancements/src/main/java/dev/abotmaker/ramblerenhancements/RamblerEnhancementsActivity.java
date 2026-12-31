@@ -1086,6 +1086,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING
                 || RamblerDynamicConfig.FEATURE_APP_CONTEXT
                 || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
+                || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO
                 || RamblerDynamicConfig.FEATURE_PERSONAL_DICTIONARY
                 || RamblerDynamicConfig.FEATURE_CONTACT_NAMES) {
             addSectionHeader(hubBodyContainer, "Behavior & power tools");
@@ -1093,7 +1094,8 @@ public final class RamblerEnhancementsActivity extends Activity {
 
             if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING
                     || RamblerDynamicConfig.FEATURE_APP_CONTEXT
-                    || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS) {
+                    || RamblerDynamicConfig.FEATURE_PRODUCTIVITY_TOOLS
+                    || RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO) {
                 List<String> parts = new ArrayList<String>();
                 if (RamblerDynamicConfig.FEATURE_CURSOR_EDITING) {
                     parts.add("Append-only "
@@ -2533,6 +2535,24 @@ public final class RamblerEnhancementsActivity extends Activity {
                         RamblerEnhancementsSettings.readRescueDetachedTranscript(this),
                         checked -> RamblerEnhancementsSettings.writeRescueDetachedTranscript(this, checked));
             }
+        }
+        if (RamblerDynamicConfig.FEATURE_UNLIMITED_UNDO) {
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "unlimited_undo",
+                    "Unlimited undo history",
+                    null,
+                    "Remove Gboard's Undo stack chunk-count and 65,536-character eviction caps so long typing or dictation sessions stay undoable.",
+                    RamblerEnhancementsSettings.readUnlimitedUndoEnabled(this),
+                    checked -> RamblerEnhancementsSettings.writeUnlimitedUndoEnabled(this, checked));
+            addGroupToggleRow(
+                    behaviorGroup,
+                    "proactive_undo",
+                    "Proactive undo",
+                    null,
+                    "Enable Gboard's hidden proactive undo flags (chunk fusion, larger undo chunk budget, and undo handling for autocorrect).",
+                    RamblerEnhancementsSettings.readProactiveUndoEnabled(this),
+                    checked -> RamblerEnhancementsSettings.writeProactiveUndoEnabled(this, checked));
         }
         if (behaviorGroup.getChildCount() > 0) {
             addGroupToParent(contentContainer, behaviorGroup);

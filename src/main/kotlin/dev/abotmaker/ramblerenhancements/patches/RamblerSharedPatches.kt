@@ -167,6 +167,8 @@ internal enum class RamblerFeature {
     CLIPBOARD_REORDER,
     FULL_TRANSCRIPT_CHIP,
     VERBATIM_MODE,
+    UNLIMITED_UNDO,
+    ACCESSIBILITY_MENU_FIX,
 }
 
 internal class RamblerPatchRunState {
@@ -242,7 +244,8 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
                 it == RamblerFeature.RAMBLER_EXTRAS ||
                 it == RamblerFeature.HIDDEN_FLAGS ||
                 it == RamblerFeature.AT_MENTION_SUGGESTIONS ||
-                it == RamblerFeature.VERBATIM_MODE
+                it == RamblerFeature.VERBATIM_MODE ||
+                it == RamblerFeature.UNLIMITED_UNDO
         }
 
         if (needsFlags) {
@@ -1615,6 +1618,8 @@ internal fun rewriteDynamicConfigClinitOnClass(
     putBool("FEATURE_CLIPBOARD_REORDER", RamblerFeature.CLIPBOARD_REORDER in state.selectedFeatures)
     putBool("FEATURE_FULL_TRANSCRIPT_CHIP", RamblerFeature.FULL_TRANSCRIPT_CHIP in state.selectedFeatures)
     putBool("FEATURE_VERBATIM_MODE", RamblerFeature.VERBATIM_MODE in state.selectedFeatures)
+    putBool("FEATURE_UNLIMITED_UNDO", RamblerFeature.UNLIMITED_UNDO in state.selectedFeatures)
+    putBool("FEATURE_ACCESSIBILITY_MENU_FIX", RamblerFeature.ACCESSIBILITY_MENU_FIX in state.selectedFeatures)
     putBool("FEATURE_LIVE_PREVIEW", state.livePreviewHooked)
     putBool("FEATURE_MINIMIZE_KEYBOARD_BUTTON", state.minimizeKeyboardButtonHooked)
     putBool("FEATURE_ROTATION_GRACE", state.rotationGraceHooked)
@@ -2040,6 +2045,14 @@ internal val ramblerProductivityToolsResourcePatch = ramblerFeatureSelectionReso
 internal val ramblerWritingToolsResourcePatch = ramblerFeatureSelectionResourcePatch(
     RamblerFeature.WRITING_TOOLS,
     "Expose AI Write (Writing Tools V2) prompt fix and saved custom instructions manager.",
+)
+internal val gboardUnlimitedUndoResourcePatch = ramblerFeatureSelectionResourcePatch(
+    RamblerFeature.UNLIMITED_UNDO,
+    "Expose Unlimited Undo History & Proactive Undo toggles inside Rambler Enhancements.",
+)
+internal val gboardFeaturesMenuAccessibilityResourcePatch = ramblerFeatureSelectionResourcePatch(
+    RamblerFeature.ACCESSIBILITY_MENU_FIX,
+    "Expose TalkBack Features Menu Focus fix inside Rambler Enhancements.",
 )
 
 internal const val DRAWABLE_ICON_HUB = "@drawable/ic_rambler_enh_hub"
