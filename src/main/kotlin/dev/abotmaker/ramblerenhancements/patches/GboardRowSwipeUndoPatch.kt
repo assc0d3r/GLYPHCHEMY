@@ -1,7 +1,7 @@
 /*
  * Row Swipe Undo & Redo patch for Gboard.
  *
- * Ported and adapted from Rambler Bangla / PixelBoard (GPL-3.0).
+ * Ported and adapted from Rambler / PixelBoard (GPL-3.0).
  */
 package dev.abotmaker.ramblerenhancements.patches
 

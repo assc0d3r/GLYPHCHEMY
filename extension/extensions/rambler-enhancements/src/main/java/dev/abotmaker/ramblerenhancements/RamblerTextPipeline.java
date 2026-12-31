@@ -673,7 +673,7 @@ public final class RamblerTextPipeline {
                 || ch == '\u3002' // Ideographic full stop (Chinese / Japanese: 。)
                 || ch == '\uFF0E' // Fullwidth full stop (．)
                 || ch == '\uFF61' // Halfwidth ideographic full stop (｡)
-                || ch == '\u0964' // Devanagari danda (Hindi / Marathi / Bengali: ।)
+                || ch == '\u0964' // Devanagari danda (Hindi / Marathi)
                 || ch == '\u06D4'; // Arabic/Urdu full stop (۔)
     }
 

@@ -28,7 +28,7 @@ GROUPS = [
         "AMOLED dark keyboard", "Key Shape Selection", "Frosted Glass", "G Logo on Spacebar", "Custom Theme",
         "Change Emoji Size", "Glass Panel", "Glass Press Effect", "Immersive Keyboard", "Theme Follows Dark Mode",
         "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects", "Liquid Glass Keys",
-        "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel", "Material 3 Expressive Look", "Material 3 Expressive Look Bangla", "Key Bounce Bangla",
+        "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel", "Material 3 Expressive Look",
         "Z-Board UI & Glass", "Z-Board OnePlus Motion & Haptics", "Panta Science Theme", "ColorOS 17 UI & Glass",
     ]),
     ("⌨️ Typing, editing & suggestions", "Gesture typing, deletion controls, candidate handling, haptics and text-entry behaviour.", [
@@ -45,20 +45,20 @@ GROUPS = [
     "Long Press Quick Actions Pointer Owner", "Selection Caps Cycling", "Swipe Left Delete Pointer Owner",
     "Circle to Search Enter Key", "Cursor Magnifier", "Shift Case Cycling", "Typing Statistics & Typo Analyze", "WhatsApp Enter Key",
         "Shift Recase Guard Selection Hook", "Smart Space Commit Hook", "Shift + Backspace Forward Delete",
-        "Suggestion Strip Slots", "Typing & Layout Flags (18.8.3)",
+        "Suggestion Strip Slots", "Row Swipe Undo & Redo", "Unlimited Undo History", "Typing & Layout Flags (18.8.3)",
     ]),
     ("🎙️ Voice typing & dictation", "Rambler integration, voice dictionaries, spoken editing, custom endpoints and microphone controls.", [
         "Rambler personal dictionary", "Rambler custom instructions", "Rambler cursor-aware editing", "Rambler app context",
         "Rambler Personal Dictionary", "Rambler Custom Instructions", "Rambler Cursor-Aware Editing", "Rambler App Context",
         "Rambler stop after silence", "Rambler voice typing", "Rambler Custom Endpoint", "Advanced Voice Typing",
         "Use Bluetooth Microphone", "Auto unblock microphone", "Dictation filler cleaner", "Rambler Waveform Animation", "Rambler Contact Names",
-        "Rambler Bangla Phonetic & Multilingual Engine", "Rambler Bangla", "Mic During Call",
+        "Rambler Phonetic & Multilingual Engine", "Mic During Call",
         "Full Transcript Chip", "Verbatim Mode", "GigaAM-Dev & Cloud Voice", "Voice & Rambler Flags (18.8.3)",
     ]),
     ("✍️ Writing, language & text tools", "Writing assistance, scan-to-text, autofill, grammar, smart suggestions and translation behaviour.", [
         "AI Writing Tools", "Enable OCR / Scan Text", "Enable Inline Autofill Suggestions", "Grammar Checker",
         "Inline Suggestions", "Remove Translate Limit", "Field adaptation",
-        "Rambler Bangla Lite Script Policy", "Rambler AI Write & Saved Prompts", "Learned words backup",
+        "Rambler Script Policy", "Rambler AI Write & Saved Prompts", "Learned words backup",
         "One-Tap AI Rewrite Button", "Dictionaries & Predictions",
     ]),
     ("📋 Clipboard, toolbar & productivity", "Clipboard controls, toolbar actions, quick insertion, local file transfer, scripts, backup and automation.", [
@@ -75,7 +75,7 @@ GROUPS = [
         "Zhuyin Bottom Row Key Sizes", "Zhuyin Quick Traditional/Simplified Toggle", "Zhuyin Slide Input",
         "Emoji Key On Right", "iOS QWERTY layout", "iOS flick layout", "Space bar row height",
         "Latin Globe Key Ignore Interval", "Per-app keyboard language", "Zhuyin Slide Input Pointer Anchor",
-        "Swipe Space to Switch Language", "Full keyboard option (18.8.3)",
+        "Swipe Space to Switch Language", "Rambler Hinglish Keyboard Layout", "Full keyboard option (18.8.3)",
  "Mozkey Japanese Engine",
         "Emoji Frequent Enhancements", "Emoji Search Fallback",
     "Hide Long-Press Accents", "Vietnamese Tone Style", "Emoji Kitchen Browse",
@@ -88,7 +88,7 @@ GROUPS = [
         "Remove Extra Files", "Remove Permissions", "Remove Google components", "Key Mapper Watchdog", "Per-app profiles", "Panta Offline Mode",
         "Hidden Flags Override", "Hermetic flag overrides (18.8.3+)", "Suggested Settings", "Install a Copy", "Add Gboard Signature Bypass",
         "Incognito Mode Toggle", "Custom Settings", "Gboard Flag Family Composer", "Gboard Pointer Owner Composer",
-        "App Name & ID", "Z-Board MicroG RE Support",
+        "App Name & ID", "Z-Board MicroG RE Support", "Spoof Version", "TalkBack Features Menu Fix",
     ]),
 ]
 

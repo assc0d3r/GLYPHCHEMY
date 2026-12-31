@@ -1,7 +1,7 @@
 /*
  * Rambler enhancements - Opt-in AndroidManifest versionCode spoof patch for original-package installs.
  *
- * Copyright (C) 2026 muhib-karim & Rambler contributors
+ * Copyright (C) 2026 GLYPHCHEMY contributors
  * Licensed under the GNU General Public License v3.0. See LICENSE and ATTRIBUTION.md.
  */
 package dev.abotmaker.ramblerenhancements.patches

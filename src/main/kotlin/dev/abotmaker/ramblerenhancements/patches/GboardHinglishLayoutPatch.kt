@@ -3,7 +3,7 @@
  *
  * Adds an optional two-page 11-11-9 Devanagari keyboard under Hindi, built on the
  * existing QWERTY body layouts, with a setting to hide/restore the stock Hindi
- * ZWNJ/ZWJ bottom-row key. No Bangla identifiers or resources are used.
+ * ZWNJ/ZWJ bottom-row key. Uses only Hindi, Hinglish and stock Gboard resources.
  */
 package dev.abotmaker.ramblerenhancements.patches
 

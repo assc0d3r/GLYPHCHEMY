@@ -343,7 +343,7 @@ public final class RamblerEnhancementsActivity extends Activity {
             }
         } else if (status == android.content.pm.PackageInstaller.STATUS_SUCCESS) {
             pendingInstallConfirmIntent = null;
-            showToast("Rambler Bangla updated successfully!");
+            showToast("Rambler updated successfully!");
         } else if (status == android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED) {
             showToast("Update installation cancelled.");
         } else {
@@ -494,7 +494,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         if (!RamblerAutoUpdater.canRequestPackageInstalls(this)) {
             new AlertDialog.Builder(this)
                     .setTitle("Allow in-app updates")
-                    .setMessage("Android requires allowing 'Install unknown apps' once for Rambler Bangla so updates can install in 1 tap without leaving the app.")
+                    .setMessage("Android requires allowing 'Install unknown apps' once for Rambler so updates can install in 1 tap without leaving the app.")
                     .setNegativeButton("Cancel", null)
                     .setPositiveButton("Open permission", (d, w) -> {
                         try {
@@ -510,7 +510,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         statusView.setPadding(dp(24), dp(16), dp(24), dp(8));
         statusView.setText("Downloading " + info.tagName + " and verifying SHA-256...");
         AlertDialog progressDialog = new AlertDialog.Builder(this)
-                .setTitle("Updating Rambler Bangla")
+                .setTitle("Updating Rambler")
                 .setView(statusView)
                 .setCancelable(false)
                 .create();
@@ -1272,8 +1272,8 @@ public final class RamblerEnhancementsActivity extends Activity {
 
         // In-app footer (upstream credits live in GitHub repository docs)
         TextView creditView = new TextView(this);
-        creditView.setText("Rambler Bangla v" + RamblerAutoUpdater.CURRENT_VERSION
-                + " — by muhib-karim (GPLv3)");
+        creditView.setText("Rambler v" + RamblerAutoUpdater.CURRENT_VERSION
+                + " — GLYPHCHEMY (GPLv3)");
         creditView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         creditView.setTextColor(pal.secondary);
         LinearLayout.LayoutParams creditParams = matchWrap();
@@ -1355,7 +1355,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         boolean autoUpdateOn = RamblerEnhancementsSettings.readAutoCheckUpdates(this);
         addToggleRow(
                 "Auto-check for updates",
-                "Automatically checks muhib-karim/Rambler-Bangla on GitHub Releases (at most once every 12h when opening Settings). Downloads are SHA-256 verified before 1-tap install.",
+                "Automatically checks GitHub Releases (at most once every 12h when opening Settings). Downloads are SHA-256 verified before 1-tap install.",
                 autoUpdateOn,
                 checked -> {
                     RamblerEnhancementsSettings.writeAutoCheckUpdates(this, checked);
@@ -1371,7 +1371,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         String updateSummary;
         if (checkingForUpdates) {
             updateBadge = "Checking...";
-            updateSummary = "Checking GitHub Releases for a newer Rambler Bangla build...";
+            updateSummary = "Checking GitHub Releases for a newer Rambler build...";
         } else if (pendingUpdate != null && RamblerAutoUpdater.isNewerVersion(pendingUpdate.tagName, RamblerAutoUpdater.CURRENT_VERSION)) {
             updateBadge = "Update " + pendingUpdate.tagName;
             updateSummary = "New release ready (" + pendingUpdate.tagName + "). Tap to download, verify SHA-256, and update in-place.";
@@ -1399,7 +1399,7 @@ public final class RamblerEnhancementsActivity extends Activity {
         infoView.setText("Updates download exclusively from github.com/"
                 + RamblerAutoUpdater.REPO_SLUG
                 + " and verify SHA256SUMS.txt before handing off to Android's installer.\n\n"
-                + "Note: Because Rambler Bangla is an ~89 MB full keyboard package, Android typically takes 20–30 seconds after you tap Update (and 'Install without scanning' if prompted) to verify and complete the update in the background. Please wait — your keyboard will refresh automatically.");
+                + "Note: Because Rambler is a full keyboard package, Android typically takes 20–30 seconds after you tap Update (and 'Install without scanning' if prompted) to verify and complete the update in the background. Please wait — your keyboard will refresh automatically.");
         infoView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         infoView.setTextColor(pal.secondary);
         LinearLayout.LayoutParams infoParams = new LinearLayout.LayoutParams(

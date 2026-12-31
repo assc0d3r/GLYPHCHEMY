@@ -1,7 +1,7 @@
 /*
  * Shared cached reflection helpers for Gboard bytecode hooks.
  *
- * Copyright (C) 2026 muhib-karim & Rambler Bangla contributors
+ * Copyright (C) 2026 GLYPHCHEMY contributors
  * Licensed under the GNU General Public License v3.0. See LICENSE and ATTRIBUTION.md.
  */
 package dev.abotmaker.ramblerenhancements;

@@ -3,7 +3,7 @@ package dev.abotmaker.ramblerenhancements;
 /** Deterministic horizontal swipe gesture state machine for Gboard's 2nd, 3rd, and Spacebar rows. */
 public final class RamblerRowSwipeGesture {
     public static final float TRIGGER_MIN_DP = 38f, TRIGGER_KEY_WIDTHS = 1.15f, SPACEBAR_TRIGGER_MIN_DP = 28f;
-    /** AOSP LatinIME / Ridmik spacebar slide threshold: 0.8 x spacebar width. */
+    /** AOSP LatinIME spacebar slide threshold: 0.8 x spacebar width. */
     public static final float SPACEBAR_TRIGGER_WIDTH_RATIO = 0.8f;
     public static final float HOLD_HORIZONTAL_RATIO = 1.8f, TRIGGER_HORIZONTAL_RATIO = 2.0f;
     public static final float SPACEBAR_HOLD_HORIZONTAL_RATIO = 1.6f, SPACEBAR_TRIGGER_HORIZONTAL_RATIO = 1.75f;
@@ -17,7 +17,7 @@ public final class RamblerRowSwipeGesture {
     private int state = STATE_IDLE, pointerId = -1;
     private float startX, startY, lastX, keyWidthPx, keyHeightPx, consumedSpacebarThresholdPx;
     private long downTimeMs;
-    private boolean spacebarMode, spacebarRidmikFullWidth, hasLeftTouchSlop;
+    private boolean spacebarMode, spacebarFullWidth, hasLeftTouchSlop;
 
     public void begin(int id, float x, float y, long downTime, float keyWidth, float keyHeight) {
         startTracking(id, x, y, downTime, keyWidth, keyHeight, false);
@@ -27,9 +27,9 @@ public final class RamblerRowSwipeGesture {
         beginSpacebar(id, x, y, downTime, keyWidth, keyHeight, false);
     }
 
-    public void beginSpacebar(int id, float x, float y, long downTime, float keyWidth, float keyHeight, boolean ridmikFullWidth) {
+    public void beginSpacebar(int id, float x, float y, long downTime, float keyWidth, float keyHeight, boolean fullWidth) {
         startTracking(id, x, y, downTime, keyWidth, keyHeight, true);
-        spacebarRidmikFullWidth = ridmikFullWidth;
+        spacebarFullWidth = fullWidth;
     }
 
     private void startTracking(int id, float x, float y, long downTime, float keyWidth, float keyHeight, boolean spacebar) {
@@ -48,7 +48,7 @@ public final class RamblerRowSwipeGesture {
 
     public MoveOutcome onMove(int id, float x, float y, long eventTime, float density, float touchSlop, long longPressTimeout) {
         if (state == STATE_CONSUMED) {
-            if (spacebarMode && spacebarRidmikFullWidth && id == pointerId) lastX = x;
+            if (spacebarMode && spacebarFullWidth && id == pointerId) lastX = x;
             return MoveOutcome.SWALLOW_CONSUMED;
         }
         if ((state != STATE_TRACKING && state != STATE_HOLDING) || id != pointerId) return MoveOutcome.PASS_THROUGH;
@@ -61,9 +61,9 @@ public final class RamblerRowSwipeGesture {
         if (eventTime > 0L && downTimeMs > 0L && eventTime >= downTimeMs) {
             long elapsed = eventTime - downTimeMs;
             long effectiveLp = longPressTimeout > 0L ? Math.min(longPressTimeout, DEFAULT_LONG_PRESS_TIMEOUT_MS) : DEFAULT_LONG_PRESS_TIMEOUT_MS;
-            // Quick mode keeps the 600ms flick cap; Ridmik full-width slides may take as long as
+            // Quick mode keeps the 600ms flick cap; Full-width spacebar slides may take as long as
             // the finger stays down. A stationary hold past long-press still cancels either mode.
-            if (((!spacebarMode || !spacebarRidmikFullWidth) && elapsed > MAX_SWIPE_DURATION_MS)
+            if (((!spacebarMode || !spacebarFullWidth) && elapsed > MAX_SWIPE_DURATION_MS)
                     || ((withinSlop || !hasLeftTouchSlop) && elapsed >= effectiveLp)) {
                 disqualify(); return MoveOutcome.PASS_THROUGH;
             }
@@ -78,12 +78,12 @@ public final class RamblerRowSwipeGesture {
             disqualify(); return MoveOutcome.PASS_THROUGH;
         }
         float triggerDistance = spacebarMode
-                ? ((spacebarRidmikFullWidth && keyWidthPx > 0f)
+                ? ((spacebarFullWidth && keyWidthPx > 0f)
                         ? keyWidthPx * SPACEBAR_TRIGGER_WIDTH_RATIO : SPACEBAR_TRIGGER_MIN_DP * safeDensity)
                 : Math.max(TRIGGER_MIN_DP * safeDensity, keyWidthPx * TRIGGER_KEY_WIDTHS);
         if (absDx >= triggerDistance && absDx >= absDy * triggerRatio) {
             state = STATE_CONSUMED;
-            if (spacebarMode && spacebarRidmikFullWidth) {
+            if (spacebarMode && spacebarFullWidth) {
                 consumedSpacebarThresholdPx = triggerDistance;
                 return MoveOutcome.SWALLOW_CONSUMED;
             }
@@ -97,9 +97,9 @@ public final class RamblerRowSwipeGesture {
     }
 
     public boolean isConsumed() { return state == STATE_CONSUMED; }
-    /** Spacebar swipes commit the language switch on finger-up, matching Ridmik's LatinIME behaviour. */
+    /** Spacebar swipes commit the language switch on finger-up, matching AOSP LatinIME behaviour. */
     public boolean isSpacebarSwipeReady() {
-        return spacebarMode && spacebarRidmikFullWidth && state == STATE_CONSUMED
+        return spacebarMode && spacebarFullWidth && state == STATE_CONSUMED
                 && Math.abs(lastX - startX) >= consumedSpacebarThresholdPx;
     }
     public int spacebarSwipeDirection() { return lastX < startX ? -1 : (lastX > startX ? 1 : 0); }
@@ -112,6 +112,6 @@ public final class RamblerRowSwipeGesture {
         pointerId = -1;
         startX = startY = lastX = keyWidthPx = keyHeightPx = consumedSpacebarThresholdPx = 0f;
         downTimeMs = 0L;
-        spacebarMode = spacebarRidmikFullWidth = hasLeftTouchSlop = false;
+        spacebarMode = spacebarFullWidth = hasLeftTouchSlop = false;
     }
 }
