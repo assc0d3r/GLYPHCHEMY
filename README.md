@@ -35,9 +35,9 @@
     <img src="https://img.shields.io/badge/LIVE%20SITE-CATALOGUE-FF658C?style=for-the-badge&logo=googlechrome&logoColor=FFF5EB&labelColor=140E24" alt="Open GLYPHCHEMY website" />
   </a>
   <!-- PATCH-STATS:START -->
-  <img src="https://img.shields.io/badge/MANIFEST-1.10.0-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
-  <img src="https://img.shields.io/badge/PATCHES-178-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
-  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-178-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
+  <img src="https://img.shields.io/badge/MANIFEST-2.0.2-8a6df0?style=for-the-badge&logo=json&logoColor=white&labelColor=171528" alt="Manifest version">
+  <img src="https://img.shields.io/badge/PATCHES-183-a78bfa?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=171528" alt="Patch count">
+  <img src="https://img.shields.io/badge/ON%20BY%20DEFAULT-183-16a36a?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=171528" alt="Patches on by default">
   <img src="https://img.shields.io/badge/OFF%20BY%20DEFAULT-0-c58b39?style=for-the-badge&logo=toggleleft&logoColor=white&labelColor=171528" alt="Patches off by default">
 <!-- PATCH-STATS:END -->
 </p>
@@ -97,12 +97,12 @@ Patch names, ON/OFF defaults, summary badges, and compatibility counts are recon
 <!-- PATCH-COMPAT:START -->
 | Package | Gboard build | Manifest coverage |
 | --- | --- | :---: |
-| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **9 / 178 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **143 / 178 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **1 / 178 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **84 / 178 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **1 / 178 patches** |
-| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **178 / 178 patches** |
+| `com.google.android.inputmethod.latin` | `18.5.4.993608717-release-arm64-v8a` | **13 / 183 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-arm64-v8a` | **148 / 183 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.1.1022711984-beta-arm64-v8a` | **1 / 183 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-arm64-v8a` | **89 / 183 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-beta-arm64-v8a` | **1 / 183 patches** |
+| `com.google.android.inputmethod.latin` | `18.8.3.1022711984-release-arm64-v8a` | **183 / 183 patches** |
 <!-- PATCH-COMPAT:END -->
 
 > [!NOTE]
@@ -245,7 +245,7 @@ Generated from every package/build pair in `compatiblePackages`; coverage counts
 ## Patch Features
 
 <!-- PATCH-FEATURES:START -->
-**Manifest:** `1.10.0` · **178 patches** · **178 ON by default** · **0 OFF by default**
+**Manifest:** `2.0.2` · **183 patches** · **183 ON by default** · **0 OFF by default**
 
 > 🟢 **ON** means Morphe selects the patch by default. 🟠 **OFF** means it is opt-in. These labels describe source defaults only; they do not tell you what is currently installed or active on your phone.
 
@@ -264,7 +264,6 @@ Theme creation, key styling, blur, transparency, animated feedback and keyboard 
 | **Frosted Glass** | 🟢 **ON** | Add live background blur and custom theme transparency to the keyboard, with separate background and key opacity and an option to extend into the navigation bar. Blur needs Android 12 or newer. |
 | **G Logo on Spacebar** | 🟢 **ON** | Show a built-in icon or your own PNG, WebP, or JPEG on the spacebar. Keep its original colors or choose a single color, adjust its size, and hide the language label. |
 | **Custom Theme** | 🟢 **ON** | Import custom ZIP themes from Gboard's own theme screen and browse ready-made theme packs, downloaded on demand and verified by checksum. Adds the INTERNET permission. |
-| **Change Emoji Size** | 🟢 **ON** | Customize Gboard emoji display size. |
 | **Glass Panel** | 🟢 **ON** | Turns the translucent keyboard panel into glass, with the system's own glass material on vivo OriginOS and lit edges and a sheen elsewhere. Keys are left as they are. Works on top of Translucent Bottom Bar and Frosted Glass. |
 | **Glass Press Effect** | 🟢 **ON** | Adds vivo-style liquid glass touch feedback: a soft light blooms out from your finger across the keyboard background, and the keys around your finger dip and spring back. |
 | **Immersive Keyboard** | 🟢 **ON** | Extends the keyboard under the camera cutout in landscape instead of leaving an empty strip beside it. |
@@ -273,6 +272,7 @@ Theme creation, key styling, blur, transparency, animated feedback and keyboard 
 | **Gboard Default (Gradient) Listening Bar** | 🟢 **ON** | Paints Gboard's own Rambler listening bar with the GLIF colour wheel instead of the flat theme accent, keeping Gboard's geometry, fade and visibility. |
 | **Candidate Emoji Vibrancy** | 🟢 **ON** | Draws emoji in the suggestion strip at full opacity with vivid colours instead of inheriting the translucent secondary candidate text colour. |
 | **Typing Effects** | 🟢 **ON** | Visual typing effects: rainbow swipe trail, glitter particles and tap/release explosions, each tunable in Settings. Ported from GinType (srwi/GinType, GPLv3). |
+| **Liquid Glass Keys** | 🟢 **ON** | Render keyboard keys with a real-time AGSL liquid glass shader (Fresnel rim, angled glare, chromatic dispersion, pressed-key lens, and spring squish) that pairs cleanly with Frosted Glass. ???????????? ??????? ? ????? ??????? ?????? ? ??????? AGSL-??????? (???????????? ????, ?????, ????????????? ?????????, ?????? ????? ??? ??????? ? ????????? ??????). |
 | **Toolbar Round Chips** | 🟢 **ON** | Draw adaptive circular backgrounds behind the top toolbar icons and keep a fixed chip behind the menu grid button. Both toggles live in Gboard Patches settings. |
 | **Key Press Visual Effects** | 🟢 **ON** | Add layered keyboard-underlay and keycap visual effects with customizable palettes. |
 | **Rounded Keyboard Panel** | 🟢 **ON** | Adjust keyboard panel corner radii, with per-corner radius control. |
@@ -299,6 +299,7 @@ Gesture typing, deletion controls, candidate handling, haptics and text-entry be
 | **Swipe Left to Delete** | 🟢 **ON** | Sliding left anywhere on the keyboard acts as backspace and deletes characters while you drag; keep holding to delete whole words. **Requires:** `Swipe Left Delete Pointer Owner`. |
 | **Punctuation spacing** | 🟢 **ON** | Deletes the space Gboard leaves before punctuation that the language sets tight against the word, so a typed period after a word commits without the extra space. |
 | **Smart Pair Auto-Close & Wrap Selection** | 🟢 **ON** | Typing `(`, `[`, `{`, `"`, or `` ` `` wraps the selected text or inserts the matching pair and places the cursor between them; backspacing between an empty pair deletes both characters. **Requires:** `Toolbar Text Action Service Capture`. |
+| **Text Shortcuts** | 🟢 **ON** | Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid. |
 | **Custom Hold Popups** | 🟢 **ON** | Edit and add custom characters, symbols, emojis and text snippets to the long-press popups of keys, across all keyboard languages. Ported from GinType (srwi/GinType, GPLv3). |
 | **MultiGlide** | 🟢 **ON** | Two-finger swipe and tap+swipe chorded gesture typing powered by the Kinetica algorithm and Gboard's own dictionary. Ported from GinType (srwi/GinType, GPLv3). |
 | **Thicc Top Bar** | 🟢 **ON** | Vertical word suggestions with up/down swipe and a 2D sentence matrix in Gboard's own suggestion strip. Ported from GinType (srwi/GinType, GPLv3). |
@@ -343,6 +344,10 @@ Rambler integration, voice dictionaries, spoken editing, custom endpoints and mi
 | **Rambler custom instructions** | 🟢 **ON** | Adds Custom instructions to Gboard settings → Voice typing → Rambler. Your text is added to Rambler's own instructions, not a replacement for them: Rambler receives it with every dictation and follows it for style only, such as spelling, punctuation, vocabulary and tone. **Requires:** `Rambler voice typing`. |
 | **Rambler cursor-aware editing** | 🟢 **ON** | Rambler also sees the text after the cursor, so spoken edits reach the whole text and dictating in the middle of a text fits in. With text selected, only the selection is sent, and the result is selected again for the next edit. **Requires:** `Rambler voice typing`. |
 | **Rambler app context** | 🟢 **ON** | Rambler also receives the name of the app you dictate in and the text field's hint, so it can match the tone of a chat, an e-mail or a search, and custom instructions can depend on the app. This tells Google which app you are typing in. **Requires:** `Rambler voice typing`. |
+| **Rambler Personal Dictionary** | 🟢 **ON** | Live MUSE_STATS voice dictionary with add, .txt import/export, strict anti-hallucination guard, and experimental dual-stream phonetic arbitration. |
+| **Rambler Custom Instructions** | 🟢 **ON** | Persistent default, per-app, and per-language (locale) custom style rules, searchable app picker, disabled apps, and per-app behavior overrides. Includes an opt-in native Indic script preference for online and on-device dictation. |
+| **Rambler Cursor-Aware Editing** | 🟢 **ON** | Cursor-aware & selection-only voice edits, smart cursor placement after mid-text edits (18.8+), ping-pong undo transcript toggle, and Append-only dictation. |
+| **Rambler App Context** | 🟢 **ON** | Shares active app name, input type, and field hint with Rambler so it adapts formatting (live toggle). |
 | **Rambler stop after silence** | 🟢 **ON** | Rambler stops by itself after 3 seconds without speech and keeps the text. Change the time to 3, 5, 8 or 10 seconds, or switch it off under Gboard settings → Voice typing → Rambler → Stop after silence. **Requires:** `Rambler voice typing`. |
 | **Rambler voice typing** | 🟢 **ON** | Adds Google's Rambler to Gboard settings → Voice typing, as a choice next to Standard voice typing, which Parakeet voice typing renames to Parakeet. Rambler sends your speech to Google's servers, which turn it into finished text and carry out spoken edits. Standard (Parakeet) stays the default. |
 | **Rambler Custom Endpoint** | 🟢 **ON** | Points Rambler at your own speech server instead of Google's. With the switch on, the mic key and Spacebar long-press stream audio to a Protocol v1 STT + LLM / Voxtral gateway you host. Configure an endpoint before using the custom route. **Requires:** `Rambler voice typing`. |
@@ -351,7 +356,7 @@ Rambler integration, voice dictionaries, spoken editing, custom endpoints and mi
 | **Auto unblock microphone** | 🟢 **ON** | Turns the system microphone privacy toggle off while Gboard is dictating and restores it afterwards, but only if this patch was the one that unblocked it. Needs Shizuku and Android 12+; off by default. |
 | **Dictation filler cleaner** | 🟢 **ON** | Removes um, uh, er and similar fillers, plus stutters such as I-I or th-the, from each final on-device dictation chunk, and offers a one-tap Undo chip. Partial results, password and private fields, and unknown editors are never changed. Off by default. |
 | **Rambler Waveform Animation** | 🟢 **ON** | Replaces Gboard Rambler's light bar with Hex by Anomaly's animations. Listening (while you speak): Hex Dot Scope (braided dot oscilloscope), Hex Android Wave (7-row scrolling sine wave), or Gboard Default. Processing (after you stop speaking while transcribing): Flow, Pulse, or Sweep. Includes independent Listening/Processing colors and minimal Hex tuning (Strip trace vs iOS halo, dot spacing, glow, voice response). Works alongside upstream GboardWu (requires Advanced Voice Typing in GboardWu). Also draws the bar on Android 10-12, where Gboard itself has no Rambler light bar. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
-| **Rambler Contact Names** | 🟢 **ON** | Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. |
+| **Rambler Contact Names** | 🟢 **ON** | Seeds up to 1,000 phone contact names into Rambler's MUSE_STATS voice dictionary (credited to nl-morphe-patches) when Contacts permission is granted, plus manual sync and reset controls. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified. **Requires:** `Rambler Personal Dictionary`. |
 | **Mic During Call** | 🟢 **ON** | Allows voice typing to work during active phone calls by keeping the microphone accessible. Requires Android 11+. |
 | **Full Transcript Chip** | 🟢 **ON** | Shows the undoable Full transcript chip whenever Gboard AI rewrites dictated text, suppressing dead chips on lone trailing periods. |
 | **Verbatim Mode** | 🟢 **ON** | Commits spoken ASR transcripts verbatim while keeping an undoable 'Cleaned up' chip for the AI-edited text and bypassing on-device Lite cleanup when enabled. **Requires:** `Full Transcript Chip`. |
