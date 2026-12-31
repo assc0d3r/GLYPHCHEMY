@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.2](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.0.1...v2.0.2) (2026-12-31)
+
+### Bug Fixes
+
+* **ci:** sync patch inventory and README feature registry ([af71172](https://github.com/assc0d3r/GLYPHCHEMY/commit/af71172d86ada4d654b20a82a0c1bce478d2fbd9))
+
 ## [2.0.1](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.0.0...v2.0.1) (2026-12-31)
 
 ### Bug Fixes
