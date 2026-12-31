@@ -15,15 +15,9 @@ import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboard
 import dev.jason.gboardpatches.patches.gboard.features.emojikitchenbrowse.gboardEmojiKitchenBrowseFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.englishqwerty.gboardEnglishUppercaseToggleFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.accesspointsmenu.gboardAccessPointsMenuFlagValuePatch
-import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.quickinsert.gboardQuickInsertFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.emojibar.gboardEmojiFastAccessRowFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.showallemoji.gboardShowAllEmojiFeatureMarkerPatch
-import dev.jason.gboardpatches.patches.gboard.features.emojisize.gboardEmojiSizeFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.accesspointcount.gboardAccessPointCountFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.advisor.gboardPatchAdvisorPatch
@@ -213,6 +207,9 @@ import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarHotk
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarHotkeysFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbar.gboardToolbarIdAdmissionPatch
 import dev.jason.gboardpatches.patches.gboard.features.playstoreupdates.gboardDisablePlayStoreUpdatesResourcePatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassPopupPatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardSmoothSuggestionsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
@@ -319,36 +316,22 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
-val gboardQuickInsertPatch = gboardPublicResourcePatch(
-    featureId = "quick_insert",
-    name = "Quick Insert",
-    description = "Enable the Quick Insert panel and toolbar access point.",
+val gboardTextShortcutsPatch = gboardPublicResourcePatch(
+    featureId = "text_shortcuts",
+    name = "Text Shortcuts",
+    description = "Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid.",
     default = true,
 ) {
-    compatibleWith(gboardCompatibility18_8_3())
+    compatibleWith(COMPATIBILITY_GBOARD)
 
     dependsOn(
         gboardPatchesSettingsPatch,
-        gboardQuickInsertFeatureMarkerPatch,
-        gboardQuickInsertFlagValuePatch,
+        gboardTextShortcutsFeatureMarkerPatch,
+        gboardToolbarRoundChipsSoftKeyPatch,
     )
 }
 
-@Suppress("unused")
-val gboardAccessPointsMenuStylePatch = gboardPublicResourcePatch(
-    featureId = "access_points_menu_style",
-    name = "Access Points menu style",
-    description = "Switch between the new and legacy Access Points menu styles.",
-    default = true,
-) {
-    compatibleWith(gboardCompatibility18_8_3())
 
-    dependsOn(
-        gboardPatchesSettingsPatch,
-        gboardAccessPointsMenuFeatureMarkerPatch,
-        gboardAccessPointsMenuFlagValuePatch,
-    )
-}
 
 
 @Suppress("unused")
@@ -714,22 +697,6 @@ val gboardEmojiKitchenBrowsePatch = gboardPublicResourcePatch(
     )
 }
 
-@Suppress("unused")
-val gboardEmojiSizePatch = gboardPublicResourcePatch(
-    featureId = "emoji_size",
-    name = "Change Emoji Size",
-    description = "自訂 Gboard Emoji 顯示大小\n" +
-        "Customize Gboard emoji display size.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_GBOARD)
-
-    dependsOn(
-        gboardPatchesExtensionCarrierPatch,
-        gboardEmojiSizeFeatureMarkerPatch,
-        gboardEmojiSizeFlagValuePatch,
-    )
-}
 
 @Suppress("unused")
 val gboardEmojiFastAccessRowPatch = gboardPublicResourcePatch(
@@ -1362,6 +1329,24 @@ val gboardGlassPressEffectPublicPatch = gboardDirectResourcePatch(
 }
 
 @Suppress("unused")
+val gboardLiquidGlassPatch = gboardPublicResourcePatch(
+    featureId = "liquid_glass",
+    name = "Liquid Glass Keys",
+    description = "Render keyboard keys with a real-time AGSL liquid glass shader (Fresnel rim, angled glare, chromatic dispersion, pressed-key lens, and spring squish) that pairs cleanly with Frosted Glass.\n" +
+        "???????????? ??????? ? ????? ??????? ?????? ? ??????? AGSL-??????? (???????????? ????, ?????, ????????????? ?????????, ?????? ????? ??? ??????? ? ????????? ??????).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardLiquidGlassFeatureMarkerPatch,
+        gboardLiquidGlassSoftKeyPatch,
+        gboardLiquidGlassPopupPatch,
+    )
+}
+
+@Suppress("unused")
 val gboardThemeFollowsDarkModePublicPatch = gboardDirectResourcePatch(
     name = "Theme Follows Dark Mode",
     description = "Adds a \"Light & dark pair\" menu to the top of Gboard's Themes screen, so the " +
@@ -1701,6 +1686,7 @@ object GboardPublishedPatchCatalog {
         gboardTranslucentBottomBarPublicPatch,
         gboardGlassPanelPublicPatch,
         gboardGlassPressEffectPublicPatch,
+        gboardLiquidGlassPatch,
         gboardThemeFollowsDarkModePublicPatch,
         gboardKeyMapperWatchdogPublicPatch,
         gintypeMultiglidePatch,
@@ -1714,14 +1700,12 @@ object GboardPublishedPatchCatalog {
         gboardToolbarIdAdmissionPatch,
         gboardToolbarHotkeysFeatureMarkerPatch,
         gboardDisablePlayStoreUpdatesResourcePatch,
-        gboardTextShortcutsFeatureMarkerPatch,
+        gboardTextShortcutsPatch,
         gboardSmoothSuggestionsFeatureMarkerPatch,
         gboardWhatsAppEnterFeatureMarkerPatch,
         gboardTypingStatsPatch,
         gboardAutofillToolbarButtonPatch,
         gboardWhatsAppEnterKeyPatch,
-        gboardQuickInsertPatch,
-        gboardAccessPointsMenuStylePatch,
         gboardCircleToSearchEnterKeyPatch,
         gboardTopRowNumberHintsPatch,
         gboardCursorMagnifierPatch,
@@ -1756,7 +1740,6 @@ object GboardPublishedPatchCatalog {
         gboardVoiceFlagsPatch,
         gboardFullKeyboardOptionPatch,
         gboardEmojiKitchenBrowsePatch,
-        gboardEmojiSizePatch,
         gboardEmojiFastAccessRowPatch,
         gboardShowAllEmojiPatch,
         gboardSwipeSelectionPatch,

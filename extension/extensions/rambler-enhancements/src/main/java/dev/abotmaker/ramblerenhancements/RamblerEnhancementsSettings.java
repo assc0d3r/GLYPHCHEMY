@@ -122,6 +122,8 @@ public final class RamblerEnhancementsSettings {
             "pref_rambler_dictation_sounds_headphones_only";
     public static final String PREF_KEY_MINIMIZE_KEYBOARD_BUTTON =
             "pref_rambler_minimize_keyboard_button";
+    private static final String PREF_KEY_PREFER_NATIVE_INDIC_SCRIPT =
+            "pref_rambler_prefer_native_indic_script";
     public static final String PREF_KEY_AUTO_LEARN_FIXES =
             "pref_rambler_auto_learn_fixes";
     public static final String PREF_KEY_AUTO_LEARN_TOAST =
@@ -216,7 +218,7 @@ public final class RamblerEnhancementsSettings {
     public static final String DEFAULT_DICTATION_SOUNDS_VOLUME = SOUND_VOLUME_SUBTLE;
     public static final boolean DEFAULT_DICTATION_SOUNDS_HEADPHONES_ONLY = false;
     public static final boolean DEFAULT_MINIMIZE_KEYBOARD_BUTTON = true;
-    public static final boolean DEFAULT_SURVIVE_SCREEN_ROTATION = true;
+    public static final boolean DEFAULT_SURVIVE_SCREEN_ROTATION = false;
     public static final boolean DEFAULT_AUTO_LEARN_FIXES = false;
     public static final boolean DEFAULT_AUTO_LEARN_TOAST = true;
     public static final boolean DEFAULT_WRITING_TOOLS_PROMPT_FIX = true;
@@ -731,6 +733,10 @@ public final class RamblerEnhancementsSettings {
         return readPostActionChipsAutoTimeoutSeconds(context) * 1000L;
     }
 
+    public static boolean readPreferNativeIndicScript(Context context) {
+        return readDedicatedBoolean(context, PREF_KEY_PREFER_NATIVE_INDIC_SCRIPT, false);
+    }
+
     public static boolean readDictationHapticsEnabled(Context context) {
         return readDedicatedBoolean(
                 context, PREF_KEY_DICTATION_HAPTICS_ENABLED, DEFAULT_DICTATION_HAPTICS_ENABLED);
@@ -1139,6 +1145,10 @@ public final class RamblerEnhancementsSettings {
             logWarningSafely("Failed to persist post-action chips timeout", err);
             return false;
         }
+    }
+
+    public static boolean writePreferNativeIndicScript(Context context, boolean enabled) {
+        return writeDedicatedBoolean(context, PREF_KEY_PREFER_NATIVE_INDIC_SCRIPT, enabled);
     }
 
     public static boolean writeDictationHapticsEnabled(Context context, boolean enabled) {

@@ -27,7 +27,7 @@ GROUPS = [
         "Glide Trail Customization", "AMOLED Gboard Settings", "Gboard Theme Builder", "Keyboard Icon Packs",
         "AMOLED dark keyboard", "Key Shape Selection", "Frosted Glass", "G Logo on Spacebar", "Custom Theme",
         "Change Emoji Size", "Glass Panel", "Glass Press Effect", "Immersive Keyboard", "Theme Follows Dark Mode",
-        "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects",
+        "Translucent Bottom Bar", "Gboard Default (Gradient) Listening Bar", "Candidate Emoji Vibrancy", "Typing Effects", "Liquid Glass Keys",
         "Toolbar Round Chips", "Key Press Visual Effects", "Rounded Keyboard Panel", "Material 3 Expressive Look", "Material 3 Expressive Look Bangla", "Key Bounce Bangla",
         "Z-Board UI & Glass", "Z-Board OnePlus Motion & Haptics", "Panta Science Theme", "ColorOS 17 UI & Glass",
     ]),

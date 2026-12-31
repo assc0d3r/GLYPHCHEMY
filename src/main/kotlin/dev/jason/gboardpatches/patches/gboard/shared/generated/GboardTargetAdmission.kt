@@ -40,6 +40,7 @@ internal object GboardTargetAdmission {
         "english_qwerty_up_flick_uppercase" to setOf("english_qwerty_up_flick_uppercase.pointer", "english_qwerty_up_flick_uppercase.soft_key"),
         "floating_web_search" to setOf("floating_web_search.access_point"),
         "frosted_glass" to setOf("frosted_glass.lifecycle"),
+        "liquid_glass" to setOf("liquid_glass.soft_key", "liquid_glass.popup"),
         "g_logo_on_spacebar" to setOf("g_logo_on_spacebar.after_bind", "g_logo_on_spacebar.before_bind"),
         "grammar_checker" to setOf("grammar_checker.flag"),
         "hide_long_press_accents" to setOf("hide_long_press_accents.soft_key"),

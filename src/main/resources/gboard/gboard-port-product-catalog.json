@@ -1794,6 +1794,15 @@
       ]
     },
     {
+      "feature_id": "liquid_glass",
+      "public_patch_name": "Liquid Glass Keys",
+      "feature_marker": "dev.jason.gboardpatches.feature.liquid_glass",
+      "target_family_ids": [],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [],
+      "contributions": []
+    },
+    {
       "feature_id": "long_press_editing_shortcuts",
       "public_patch_name": "Long-Press Editing Shortcuts",
       "feature_marker": "dev.jason.gboardpatches.feature.long_press_quick_actions",
@@ -2050,58 +2059,6 @@
       ]
     },
     {
-      "feature_id": "space_swipe_language",
-      "public_patch_name": "Swipe Space to Switch Language",
-      "feature_marker": "dev.jason.gboardpatches.feature.space_swipe_language",
-      "target_family_ids": [
-        "spaceswipe"
-      ],
-      "migration_scope": "version-sensitive",
-      "consumer_files": [
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/spaceswipe/GboardSpaceSwipeLanguageBytecodePatch.kt",
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/spaceswipe/GboardSpaceSwipeLanguageFeatureMarkerPatch.kt",
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
-      ],
-      "contributions": [
-        {
-          "contribution_id": "space_swipe_language.input",
-          "anchor_family_id": "dedicated_bytecode",
-          "phase": "dedicated",
-          "order": 2030,
-          "required_bindings": [],
-          "runtime_calls": [
-            "SPACE_SWIPE_LANGUAGE_RUNTIME_ON_INPUT"
-          ]
-        }
-      ]
-    },
-    {
-      "feature_id": "suggestion_slots",
-      "public_patch_name": "Suggestion Strip Slots",
-      "feature_marker": "dev.jason.gboardpatches.feature.suggestion_slots",
-      "target_family_ids": [
-        "suggestionslots"
-      ],
-      "migration_scope": "version-sensitive",
-      "consumer_files": [
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/suggestionslots/GboardSuggestionSlotsBytecodePatch.kt",
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/suggestionslots/GboardSuggestionSlotsFeatureMarkerPatch.kt",
-        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
-      ],
-      "contributions": [
-        {
-          "contribution_id": "suggestion_slots.holder_count",
-          "anchor_family_id": "dedicated_bytecode",
-          "phase": "dedicated",
-          "order": 2020,
-          "required_bindings": [],
-          "runtime_calls": [
-            "SUGGESTION_SLOTS_RUNTIME_COUNT"
-          ]
-        }
-      ]
-    },
-    {
       "feature_id": "shift_case_cycling",
       "public_patch_name": "Shift Case Cycling",
       "feature_marker": "dev.jason.gboardpatches.feature.shift_case_cycling",
@@ -2179,6 +2136,58 @@
             "CALCULATOR_RUNTIME_ON_INPUT_VIEW_STARTED",
             "CALCULATOR_RUNTIME_ON_SELECTION_UPDATED",
             "CALCULATOR_RUNTIME_ON_INPUT_WINDOW_HIDDEN"
+          ]
+        }
+      ]
+    },
+    {
+      "feature_id": "space_swipe_language",
+      "public_patch_name": "Swipe Space to Switch Language",
+      "feature_marker": "dev.jason.gboardpatches.feature.space_swipe_language",
+      "target_family_ids": [
+        "spaceswipe"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/spaceswipe/GboardSpaceSwipeLanguageBytecodePatch.kt",
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/spaceswipe/GboardSpaceSwipeLanguageFeatureMarkerPatch.kt",
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "space_swipe_language.input",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 2030,
+          "required_bindings": [],
+          "runtime_calls": [
+            "SPACE_SWIPE_LANGUAGE_RUNTIME_ON_INPUT"
+          ]
+        }
+      ]
+    },
+    {
+      "feature_id": "suggestion_slots",
+      "public_patch_name": "Suggestion Strip Slots",
+      "feature_marker": "dev.jason.gboardpatches.feature.suggestion_slots",
+      "target_family_ids": [
+        "suggestionslots"
+      ],
+      "migration_scope": "version-sensitive",
+      "consumer_files": [
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/suggestionslots/GboardSuggestionSlotsBytecodePatch.kt",
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/suggestionslots/GboardSuggestionSlotsFeatureMarkerPatch.kt",
+        "src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "suggestion_slots.holder_count",
+          "anchor_family_id": "dedicated_bytecode",
+          "phase": "dedicated",
+          "order": 2020,
+          "required_bindings": [],
+          "runtime_calls": [
+            "SUGGESTION_SLOTS_RUNTIME_COUNT"
           ]
         }
       ]

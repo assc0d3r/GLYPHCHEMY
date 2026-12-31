@@ -74,9 +74,9 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a",
           "18.5.4.993608717-release-arm64-v8a",
-          "18.8.3.1022711984-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
+          "18.8.3.1022711984-arm64-v8a"
         ]
       },
       "options": [
@@ -212,20 +212,6 @@
     {
       "name": "Candidate Emoji Vibrancy",
       "description": "Draws emoji in the suggestion strip at full opacity with vivid colours instead of inheriting the translucent secondary candidate text colour.",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.1.1022711984-arm64-v8a",
-          "18.8.3.1022711984-arm64-v8a",
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Change Emoji Size",
-      "description": "自訂 Gboard Emoji 顯示大小\nCustomize Gboard emoji display size.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1364,7 +1350,7 @@
     },
     {
       "name": "Rambler AI Write & Saved Prompts",
-      "description": "Save your own AI prompts and use them with one tap. Choose which built-in styles to show, or use your own AI service. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+      "description": "Save your own AI prompts and use them with one tap. Choose which built-in styles to show, or use your own AI service.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1379,9 +1365,11 @@
     },
     {
       "name": "Rambler Contact Names",
-      "description": "Helps Rambler spell your contacts' names, if you allow access to contacts. Needs Rambler Personal Dictionary. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+      "description": "Auto-seeds up to 1,000 phone contacts into Rambler's voice dictionary when Contacts permission is granted.",
       "use": true,
-      "dependencies": [],
+      "dependencies": [
+        "Rambler Personal Dictionary"
+      ],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
           "18.5.4.993608717-release-arm64-v8a",
@@ -1409,7 +1397,7 @@
     },
     {
       "name": "Rambler Productivity Tools",
-      "description": "More ways to dictate: hold or swipe the space bar, a toolbar button, pause, translation, shortcuts, sounds, history, find and replace, backup and more. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+      "description": "Long-press Spacebar trigger, opt-in Dictation Sounds (5 styles) & Haptics, Auto-Learn (Beta), Smart Search Bars, Toolbar button, Voice Send/Search, Snippets, Find & Replace, Stats & History (1-Tap Fix & Learn), Auto Retry, Longer Sessions & JSON Backup.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -1439,7 +1427,7 @@
     },
     {
       "name": "Rambler Waveform Animation",
-      "description": "Replaces Rambler's light bar with animations you can pick and color. Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+      "description": "Replaces Rambler's light bar with Hex Dot Scope / Android Wave (listening) and Flow / Pulse / Sweep (processing) animations, custom colors, and glow tuning.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -2602,6 +2590,94 @@
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Liquid Glass Keys",
+      "description": "Render keyboard keys with a real-time AGSL liquid glass shader (Fresnel rim, angled glare, chromatic dispersion, pressed-key lens, and spring squish) that pairs cleanly with Frosted Glass.\n???????????? ??????? ? ????? ??????? ?????? ? ??????? AGSL-??????? (???????????? ????, ?????, ????????????? ?????????, ?????? ????? ??? ??????? ? ????????? ??????).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rambler App Context",
+      "description": "Shares active app name, input type, and field hint with Rambler so it adapts formatting (live toggle).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rambler Cursor-Aware Editing",
+      "description": "Cursor-aware & selection-only voice edits, smart cursor placement after mid-text edits (18.8+), ping-pong undo transcript toggle, and Append-only dictation.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rambler Custom Instructions",
+      "description": "Persistent default, per-app, and per-language (locale) custom style rules, searchable app picker, disabled apps, and per-app behavior overrides. Includes an opt-in native Indic script preference for online and on-device dictation.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rambler Personal Dictionary",
+      "description": "Live MUSE_STATS voice dictionary with add, .txt import/export, strict anti-hallucination guard, and experimental dual-stream phonetic arbitration.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Text Shortcuts",
+      "description": "Add Samsung Keyboard-style case-sensitive Text Shortcuts with top-bar suggestion pill, optional Space auto-replace, and a quick-access tile in the toolbar grid.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
           "18.8.3.1022711984-release-arm64-v8a"
         ]
       },
