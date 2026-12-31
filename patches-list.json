@@ -239,7 +239,7 @@
     },
     {
       "name": "Change package name",
-      "description": "Installs Gboard under its own package name, alongside the stock Gboard that most phones have built in. Off by default: Gboard features that are tied to the stock package name keep working only when the package is left alone. Enabling it requires uninstalling the built-in Gboard first, because a patched copy is not signed with Google's key.",
+      "description": "Installs Gboard under its own package name, alongside the stock Gboard that most phones have built in. On by default for side-by-side installs. Gboard features tied to the stock package name may work only when the package is left alone. Enabling it may require uninstalling the built-in Gboard first, because a patched copy is not signed with Google's key.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
@@ -263,7 +263,7 @@
     {
       "name": "Circle to Search Enter Key",
       "description": "Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1008,7 +1008,7 @@
     {
       "name": "Hide Top Row Number Hints",
       "description": "Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -1729,7 +1729,7 @@
     {
       "name": "Shift Case Cycling",
       "description": "Cycle the case of selected text by tapping Shift: lowercase, Capitalized, UPPERCASE. Keep selection when you cycle. Off by default.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2013,7 +2013,7 @@
     {
       "name": "Swipe Space to Switch Language",
       "description": "在空白鍵上左右滑動切換鍵盤語言，而不是移動游標。\nSwipe left or right on the space bar to switch keyboard language instead of moving the cursor.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2198,7 +2198,7 @@
     {
       "name": "Typing Statistics & Typo Analyze",
       "description": "Inspired by Samsung Keys Cafe: local typing statistics dashboard (WPM speed, word count, accuracy %, Today/7-day toggle), visual mini-keyboard Typo Analyze heatmap (Typo vs Expected), Top-3 frequent typos, and a quick-access tile in the toolbar grid. Strictly privacy-first: never logs typed text and auto-pauses in passwords and Incognito mode.",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2311,7 +2311,7 @@
     {
       "name": "Z-Board MicroG RE Support",
       "description": "Redirects Gboard's Google Play Services (GMS) references to Morphe GmsCore / microG RE for non-root Google sign-in and Gemini features. Optional (off by default).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
@@ -2562,7 +2562,7 @@
     {
       "name": "Panta Offline Mode",
       "description": "Remove the INTERNET permission: the keyboard cannot connect to any server. Online voice typing, GIF and sticker search, language pack downloads and in-app dictionary/model downloads stop working (import those files from storage instead).",
-      "use": false,
+      "use": true,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [
