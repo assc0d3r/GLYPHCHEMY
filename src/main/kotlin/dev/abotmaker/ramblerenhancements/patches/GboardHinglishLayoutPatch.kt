@@ -33,6 +33,9 @@ import org.w3c.dom.Element
 
 internal const val HINGLISH_VARIANT_NAME = "hinglish_devanagari"
 internal const val HINGLISH_LABEL_KEY = "rambler_layout_hinglish"
+internal const val HINGLISH_ROMAN_VARIANT_NAME = "hinglish_roman"
+internal const val HINGLISH_ROMAN_LABEL_KEY = "rambler_layout_hinglish_roman"
+internal const val HINGLISH_ROMAN_GROUP_XML_NAME = "rambler_keyboard_group_hi_hinglish_roman"
 internal const val HINGLISH_SOFTKEYS_XML_NAME = "rambler_softkeys_hi_hinglish"
 internal const val HINGLISH_KEYMAPPING_XML_NAME = "rambler_keymapping_hi_hinglish"
 internal const val HINGLISH_KEYBOARD_XML_NAME = "rambler_keyboard_hi_hinglish"
@@ -80,7 +83,7 @@ internal val HINGLISH_KEYS: List<HinglishKeySpec> =
         hinglishRow(2, 'C', "\u0914", "\u0905\u0902", "\u0905\u0903", "\u093E", "\u093F", "\u0940", "\u0941", "\u0942", "\u0947", "\u0948", "\u094B") +
         hinglishRow(2, 'B', "\u094C", "\u0902", "\u0903", "\u094D", "\u0943", "\u0945", "\u0949", "\u093C", "\u0964")
 
-internal data class HinglishDexAnchors(val hiXmlIds: Set<Int>, val ruXmlIds: Set<Int>)
+internal data class HinglishDexAnchors(val hiXmlIds: Set<Int>, val ruXmlIds: Set<Int>, val enXmlIds: Set<Int>)
 private val resolvedHinglishDexAnchors = AtomicReference<HinglishDexAnchors?>(null)
 
 private val HINGLISH_RETURN_OPCODES = setOf(
@@ -107,10 +110,11 @@ internal fun resolveHinglishDexAnchors(context: BytecodePatchContext): HinglishD
     )
     val hiXmlIds = hinglishResolveLanguageXmlIds(context, method, "hi-IN")
     val ruXmlIds = hinglishResolveLanguageXmlIds(context, method, "ru-RU")
-    if (hiXmlIds.isEmpty() || ruXmlIds.isEmpty()) {
-        failGboardPatch("FAIL-CLOSED: Resolved empty XML anchors (hi-IN=$hiXmlIds, ru-RU=$ruXmlIds)")
+    val enXmlIds = hinglishResolveLanguageXmlIds(context, method, "en-US")
+    if (hiXmlIds.isEmpty() || ruXmlIds.isEmpty() || enXmlIds.isEmpty()) {
+        failGboardPatch("FAIL-CLOSED: Resolved empty XML anchors (hi-IN=$hiXmlIds, ru-RU=$ruXmlIds, en-US=$enXmlIds)")
     }
-    return HinglishDexAnchors(hiXmlIds, ruXmlIds)
+    return HinglishDexAnchors(hiXmlIds, ruXmlIds, enXmlIds)
 }
 
 private fun hinglishResolveLanguageXmlIds(
@@ -274,12 +278,14 @@ internal val gboardHinglishLayoutResourcePatch = resourcePatch(
         val idToXmlName = hinglishParsePublicXmlTypeEntries(this["res/values/public.xml", false], "xml")
         val hiCandidatePaths = anchors.hiXmlIds.mapNotNull { idToXmlName[it]?.let { n -> "res/xml/$n.xml" } }
         val ruCandidatePaths = anchors.ruXmlIds.mapNotNull { idToXmlName[it]?.let { n -> "res/xml/$n.xml" } }
-        val allCandidates = (hiCandidatePaths + ruCandidatePaths).distinct()
+        val enCandidatePaths = anchors.enXmlIds.mapNotNull { idToXmlName[it]?.let { n -> "res/xml/$n.xml" } }
+        val allCandidates = (hiCandidatePaths + ruCandidatePaths + enCandidatePaths).distinct()
             .ifEmpty { failGboardPatch("FAIL-CLOSED: No XML resource paths matched DEX anchors hi=$anchors") }
         decode(*allCandidates.toTypedArray())
 
         val (hiImePath, hiGroupRef, hiStockMainDefRef) = hinglishResolveHiImeDetails(hiCandidatePaths)
         val ruMainDefRef = hinglishResolveRuMainDefRef(ruCandidatePaths)
+        val enRefs = hinglishResolveEnUsQwertyRefs(enCandidatePaths)
         val hiGroupPath = hinglishXmlRefToResPath(hiGroupRef)
         val hiStockMainDefPath = hinglishXmlRefToResPath(hiStockMainDefRef)
         val ruMainDefPath = hinglishXmlRefToResPath(ruMainDefRef)
@@ -335,6 +341,8 @@ internal val gboardHinglishLayoutResourcePatch = resourcePatch(
             .hinglishWriteUtf8WithParents(hinglishBuildKeymappingXml(HINGLISH_KEYS))
         this["res/xml/$HINGLISH_KEYBOARD_XML_NAME.xml", false]
             .hinglishWriteUtf8WithParents(hinglishBuildKeyboardXml(ruRefs.basePrimeRef, bottomPunctRef, taggedRuRefs))
+        this["res/xml/$HINGLISH_ROMAN_GROUP_XML_NAME.xml", false]
+            .hinglishWriteUtf8WithParents(hinglishBuildRomanGroupXml(enRefs))
 
         val idNameToId = hinglishParsePublicXmlTypeEntries(this["res/values/public.xml", false], "id")
             .entries.associate { (k, v) -> v to k }
@@ -349,7 +357,10 @@ internal val gboardHinglishLayoutResourcePatch = resourcePatch(
             )
         }
 
-        document("res/values/strings.xml").use { ensureString(it, HINGLISH_LABEL_KEY, "Hinglish") }
+        document("res/values/strings.xml").use {
+            ensureString(it, HINGLISH_LABEL_KEY, "Hinglish")
+            ensureString(it, HINGLISH_ROMAN_LABEL_KEY, "Hinglish (Roman)")
+        }
         document("res/values/ids.xml").use {
             ensureIdDeclarations(it, HINGLISH_KEYS.map { k -> k.softkeyIdName } + HINGLISH_BODY_MARKER_ID_NAME)
         }
@@ -358,8 +369,13 @@ internal val gboardHinglishLayoutResourcePatch = resourcePatch(
                 if (!publicIds.idExists(type, name)) publicIds.createPublicId(type, name)
             }
             ensurePublic("string", HINGLISH_LABEL_KEY)
-            listOf(HINGLISH_SOFTKEYS_XML_NAME, HINGLISH_KEYMAPPING_XML_NAME, HINGLISH_KEYBOARD_XML_NAME)
-                .forEach { ensurePublic("xml", it) }
+            ensurePublic("string", HINGLISH_ROMAN_LABEL_KEY)
+            listOf(
+                HINGLISH_SOFTKEYS_XML_NAME,
+                HINGLISH_KEYMAPPING_XML_NAME,
+                HINGLISH_KEYBOARD_XML_NAME,
+                HINGLISH_ROMAN_GROUP_XML_NAME,
+            ).forEach { ensurePublic("xml", it) }
             listOf(
                 HINGLISH_BODY_TABLET_LAYOUT_NAME,
                 HINGLISH_BODY_SPLIT_DUP_LAYOUT_NAME,
@@ -370,7 +386,7 @@ internal val gboardHinglishLayoutResourcePatch = resourcePatch(
             (HINGLISH_KEYS.map { it.softkeyIdName } + HINGLISH_BODY_MARKER_ID_NAME)
                 .forEach { ensurePublic("id", it) }
         }
-        document(hiImePath).use { hinglishInjectVariantIntoImeDocument(it, hiGroupRef) }
+        document(hiImePath).use { hinglishInjectVariantsIntoImeDocument(it, hiGroupRef, enRefs) }
     }
 }
 
@@ -534,6 +550,84 @@ private fun ResourcePatchContext.hinglishResolveRuMainDefRef(candidates: List<St
     }
     return matches.distinct().singleOrNull()
         ?: failGboardPatch("FAIL-CLOSED: Expected unique russian main_def among $candidates, got $matches")
+}
+
+private data class HinglishEnRefs(
+    val langDefRef: String,
+    val mainDefRef: String,
+    val layoutThemeIncRef: String,
+    val nonPrimeIncRef: String,
+)
+
+private fun ResourcePatchContext.hinglishResolveEnUsQwertyRefs(enCandidates: List<String>): HinglishEnRefs {
+    val decodable = listDecodableFiles("res/xml/").toHashSet()
+    var fallback: HinglishEnRefs? = null
+    for (path in enCandidates) {
+        val file = this[path, false].takeIf { it.isFile } ?: continue
+        val includes = hinglishParseXmlReadOnly(file).documentElement.childElements("ime")
+            .firstOrNull { it.getAttribute("language") == "en-US" }
+            ?.childElements("include").orEmpty()
+        for (inc in includes) {
+            val incVariant = inc.getAttribute("variant")
+            if (incVariant.isNotEmpty() && incVariant != "qwerty") continue
+            var langDef = inc.getAttribute("lang_def").takeIf { it.startsWith("@xml/") }
+            var mainDef = inc.getAttribute("main_def").takeIf { it.startsWith("@xml/") }
+            var layoutThemeInc: String? = null
+            var nonPrimeInc: String? = null
+            var groupIsQwerty = incVariant == "qwerty"
+            val href = inc.getAttribute("href").takeIf { it.startsWith("@xml/") }
+            if (href != null) {
+                val grpPath = hinglishXmlRefToResPath(href)
+                val grpFile = this[grpPath, false].takeIf { it.isFile } ?: run {
+                    if (grpPath in decodable) decode(grpPath)
+                    this[grpPath, false].takeIf { it.isFile }
+                }
+                val grpRoot = grpFile?.let { hinglishParseXmlReadOnly(it).documentElement }
+                if (grpRoot != null) {
+                    val kbdGroup = grpRoot.childElements("keyboard_group").firstOrNull { it.getAttribute("variant") == "qwerty" }
+                        ?: grpRoot.childElements("keyboard_group").firstOrNull()
+                    if (kbdGroup != null) {
+                        if (kbdGroup.getAttribute("variant") == "qwerty") groupIsQwerty = true
+                        val children = kbdGroup.childElements()
+                        val kbdIdx = children.indexOfFirst { it.tagName == "keyboard" && it.getAttribute("type") == "prime" }
+                        val grpIncludes = children.mapIndexedNotNull { idx, el ->
+                            if (el.tagName == "include") idx to el else null
+                        }
+                        layoutThemeInc = grpIncludes.firstOrNull { (_, el) -> el.getAttribute("support_a11y_keyboard") == "true" }
+                            ?.second?.getAttribute("href")?.takeIf { it.startsWith("@xml/") }
+                            ?: grpIncludes.firstOrNull { (idx, _) -> kbdIdx < 0 || idx < kbdIdx }
+                                ?.second?.getAttribute("href")?.takeIf { it.startsWith("@xml/") }
+                        nonPrimeInc = grpIncludes.firstOrNull { (idx, el) ->
+                            !el.hasAttribute("support_a11y_keyboard") && (kbdIdx < 0 || idx > kbdIdx)
+                        }?.second?.getAttribute("href")?.takeIf { it.startsWith("@xml/") }
+                            ?: grpIncludes.lastOrNull { (_, el) -> !el.hasAttribute("support_a11y_keyboard") }
+                                ?.second?.getAttribute("href")?.takeIf { it.startsWith("@xml/") }
+                    }
+                    if (langDef == null) {
+                        langDef = grpRoot.getAttribute("lang_def").takeIf { it.startsWith("@xml/") }
+                            ?: hinglishCollectElementsByTag(grpRoot, "keyboard")
+                                .firstOrNull { it.getAttribute("type") == "prime" }
+                                ?.getAttribute("def")?.takeIf { it.startsWith("@xml/") }
+                    }
+                    if (mainDef == null) {
+                        mainDef = grpRoot.getAttribute("main_def").takeIf { it.startsWith("@xml/") }
+                            ?: hinglishCollectElementsByTag(grpRoot, "keyboard")
+                                .firstOrNull { it.getAttribute("type") == "prime" }
+                                ?.childElements("merge")?.firstOrNull()
+                                ?.getAttribute("def")?.takeIf { it.startsWith("@xml/") }
+                    }
+                }
+            }
+            if (langDef != null && mainDef != null && layoutThemeInc != null && nonPrimeInc != null) {
+                val refs = HinglishEnRefs(langDef, mainDef, layoutThemeInc, nonPrimeInc)
+                if (groupIsQwerty) return refs
+                if (fallback == null) fallback = refs
+            }
+        }
+    }
+    return fallback ?: failGboardPatch(
+        "FAIL-CLOSED: Could not resolve en-US QWERTY refs (lang_def/main_def/layoutThemeInc/nonPrimeInc) from $enCandidates",
+    )
 }
 
 private fun hinglishFindSimpleAlphabetTemplateIdRef(templatesDoc: Document): String? =
@@ -715,15 +809,41 @@ private fun hinglishBuildKeyboardXml(
     </framework>
 """.trimIndent() + "\n"
 
-private fun hinglishInjectVariantIntoImeDocument(imeDoc: Document, hiKeyboardGroupRef: String): Boolean {
+private fun hinglishBuildRomanGroupXml(refs: HinglishEnRefs): String = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <framework lang_def="" main_def="" pk_language_tag="" pk_layout_type="" variant="" variant_label="" variant_name_mandatory="true">
+      <keyboard_group pk_language_tag="{pk_language_tag}" pk_layout_type="{pk_layout_type}" supports_one_handed_mode="true" supports_split_mode="true" variant="{variant}" variant_label="{variant_label}" variant_name_mandatory="{variant_name_mandatory}">
+        <include href="${hinglishEscapeXmlAttr(refs.layoutThemeIncRef)}" support_a11y_keyboard="true" />
+        <keyboard def="${hinglishEscapeXmlAttr(refs.langDefRef)}" type="prime">
+          <merge def="${hinglishEscapeXmlAttr(refs.mainDefRef)}" />
+        </keyboard>
+        <include href="${hinglishEscapeXmlAttr(refs.nonPrimeIncRef)}" />
+      </keyboard_group>
+    </framework>
+""".trimIndent() + "\n"
+
+private fun hinglishInjectVariantsIntoImeDocument(
+    imeDoc: Document,
+    hiKeyboardGroupRef: String,
+    enRefs: HinglishEnRefs,
+): Int {
     val ime = imeDoc.documentElement.childElements("ime")
         .firstOrNull { it.getAttribute("language") == "hi" }
         ?: failGboardPatch("FAIL-CLOSED: Missing <ime language=\"hi\"> in IME document")
-    if (ime.childElements("include").any { it.getAttribute("variant") == HINGLISH_VARIANT_NAME }) return false
+    val existingVariants = ime.childElements("include").map { it.getAttribute("variant") }.toHashSet()
     val stockInclude = ime.childElements("include")
         .firstOrNull { it.getAttribute("variant") == HINGLISH_STOCK_VARIANT }
         ?: failGboardPatch("FAIL-CLOSED: Missing stock $HINGLISH_STOCK_VARIANT <include> in hi IME document")
-    val hinglishInclude = imeDoc.createElement("include").apply {
+    var insertAfter = stockInclude
+    var added = 0
+    fun addInclude(variant: String, build: Element.() -> Unit) {
+        if (variant in existingVariants) return
+        val el = imeDoc.createElement("include").apply(build)
+        insertAfter.nextSibling?.let { ime.insertBefore(el, it) } ?: ime.appendChild(el)
+        insertAfter = el
+        added++
+    }
+    addInclude(HINGLISH_VARIANT_NAME) {
         setAttribute("href", hiKeyboardGroupRef)
         setAttribute("main_def", "@xml/$HINGLISH_KEYBOARD_XML_NAME")
         setAttribute("pk_language_tag", "hi-Deva-IN")
@@ -731,8 +851,16 @@ private fun hinglishInjectVariantIntoImeDocument(imeDoc: Document, hiKeyboardGro
         setAttribute("variant", HINGLISH_VARIANT_NAME)
         setAttribute("variant_label", "@string/$HINGLISH_LABEL_KEY")
     }
-    stockInclude.nextSibling?.let { ime.insertBefore(hinglishInclude, it) } ?: ime.appendChild(hinglishInclude)
-    return true
+    addInclude(HINGLISH_ROMAN_VARIANT_NAME) {
+        setAttribute("href", "@xml/$HINGLISH_ROMAN_GROUP_XML_NAME")
+        setAttribute("lang_def", enRefs.langDefRef)
+        setAttribute("main_def", enRefs.mainDefRef)
+        setAttribute("pk_language_tag", "hi-Latn-IN")
+        setAttribute("pk_layout_type", "qwerty")
+        setAttribute("variant", HINGLISH_ROMAN_VARIANT_NAME)
+        setAttribute("variant_label", "@string/$HINGLISH_ROMAN_LABEL_KEY")
+    }
+    return added
 }
 
 private fun File.hinglishWriteUtf8WithParents(text: String) {
