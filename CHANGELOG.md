@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.1.1...v2.2.0) (2026-12-31)
+
+### Features
+
+* generalize Bangla Lite Script Policy and Phonetic Engine for English/Hindi/Hinglish ([ab8df99](https://github.com/assc0d3r/GLYPHCHEMY/commit/ab8df99f438bde6a6aaa99ccfd5b889002c1ada5))
+* port Row Swipe Undo & Redo from Rambler-Bangla ([b6369e1](https://github.com/assc0d3r/GLYPHCHEMY/commit/b6369e1ce364c52e8a0c4ff69d873150c0a27a09))
+* port Unlimited Undo History and TalkBack Features Menu Fix from Rambler-Bangla ([05cc076](https://github.com/assc0d3r/GLYPHCHEMY/commit/05cc0767e0af6ba24f5eb1dd419a02ed304716a3))
+* restore quick insert, access points menu style, emoji size; port spoof version ([5405d1a](https://github.com/assc0d3r/GLYPHCHEMY/commit/5405d1a57f0d6aeb0574659a4940d4d997de7f4e))
+
 ## [2.1.1](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.1.0...v2.1.1) (2026-12-31)
 
 ### Bug Fixes
