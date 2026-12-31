@@ -252,10 +252,9 @@ import dev.custom.gboardpatches.patches.shared.encarnianSettingsHubPatch
 import dev.custom.gboardpatches.patches.shared.gboardSettingsUiBridgePatch
 import dev.arch.gboardairewrite.patches.oneTapAiRewritePatch
 import dev.custom.gboardpatches.patches.punctuation.punctuationSpacingPatch
-import dev.mozkey.panta.patches.pantaBrandingPatch
-import dev.mozkey.panta.patches.pantaMozkeyEnginePatch
-import dev.mozkey.panta.patches.pantaOfflinePatch
-import dev.mozkey.panta.patches.pantaScienceThemePatch
+import dev.panta.patches.pantaBrandingPatch
+import dev.panta.patches.pantaOfflinePatch
+import dev.panta.patches.pantaScienceThemePatch
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -1829,7 +1828,6 @@ object GboardPublishedPatchCatalog {
         encarnianSettingsHubPatch,
         gboardSettingsUiBridgePatch,
         oneTapAiRewritePatch,
-        pantaMozkeyEnginePatch,
         pantaScienceThemePatch,
         pantaBrandingPatch,
         pantaOfflinePatch,

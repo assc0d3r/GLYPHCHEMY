@@ -76,7 +76,6 @@ GROUPS = [
         "Emoji Key On Right", "iOS QWERTY layout", "iOS flick layout", "Space bar row height",
         "Latin Globe Key Ignore Interval", "Per-app keyboard language", "Zhuyin Slide Input Pointer Anchor",
         "Swipe Space to Switch Language", "Rambler Hinglish Keyboard Layout", "Full keyboard option (18.8.3)",
- "Mozkey Japanese Engine",
         "Emoji Frequent Enhancements", "Emoji Search Fallback",
     "Hide Long-Press Accents", "Vietnamese Tone Style", "Emoji Kitchen Browse",
     "Hide Top Row Number Hints", "Show All Emoji", "Stable Emoji Fast-Access Row", "Z-Board Fonts & Emoji Packs",

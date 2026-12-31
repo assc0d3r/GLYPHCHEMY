@@ -1,4 +1,4 @@
-package dev.mozkey.panta.patches.offline
+package dev.panta.patches.offline
 
 import dev.jason.gboardpatches.patches.gboard.shared.childElements
 import dev.jason.gboardpatches.patches.gboard.shared.manifestAndroidAttribute

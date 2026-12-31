@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "patches": [
     {
       "name": "AI Writing Tools",
@@ -2505,37 +2505,6 @@
       "options": []
     },
     {
-      "name": "Mozkey Japanese Engine",
-      "description": "Replace Gboard's Japanese IME engine with Mozkey + Zenz neural conversion, SoftCommit, SegmentStrip, and built-in Mozkey Settings (dictionary & Zenz model downloadable in-app).",
-      "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": [
-        {
-          "key": "mozc_data_path",
-          "title": "Optional mozc.data path",
-          "description": "Optional local path to mozc.data to embed at patch time. Leave empty to download or import mozc.data from Mozkey Settings after installation.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": null,
-          "values": null
-        },
-        {
-          "key": "zenz_model_path",
-          "title": "Optional zenz.gguf path",
-          "description": "Optional local path to zenz.gguf to embed at patch time. Leave empty to download or import zenz.gguf from Mozkey Settings after installation.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": null,
-          "values": null
-        }
-      ]
-    },
-    {
       "name": "Panta Branding",
       "description": "Apply Panta launcher icon and labels across settings and keyboard UI.",
       "use": true,
@@ -2549,7 +2518,7 @@
     },
     {
       "name": "Panta Offline Mode",
-      "description": "Remove the INTERNET permission: the keyboard cannot connect to any server. Online voice typing, GIF and sticker search, language pack downloads and in-app dictionary/model downloads stop working (import those files from storage instead).",
+      "description": "Remove the INTERNET permission: the keyboard cannot connect to any server. Online voice typing, GIF and sticker search and language pack downloads stop working.",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {

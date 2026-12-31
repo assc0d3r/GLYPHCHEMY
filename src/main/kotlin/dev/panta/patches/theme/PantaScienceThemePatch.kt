@@ -1,4 +1,4 @@
-package dev.mozkey.panta.patches.theme
+package dev.panta.patches.theme
 
 import dev.jason.gboardpatches.patches.gboard.shared.childElements
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
@@ -31,7 +31,7 @@ internal class ScienceTheme(
 /** The Science family, after Science Tokyo's palette (Science Blue #1C3177, its sub #7F96C2). */
 internal val SCIENCE_THEMES: List<ScienceTheme> = listOf(
     ScienceTheme(
-        "science", "Science", "blue", "mozkey_theme_spec", "mozkey_theme_title", 0xFF7F96C2L,
+        "science", "Science", "blue", "panta_theme_spec", "panta_theme_title", 0xFF7F96C2L,
         mapOf(
             "default_keyboard_background_secondary_color" to 0xFF13235AL,
             "default_keyboard_background_primary_color" to 0xFF1C3177L,
@@ -48,7 +48,7 @@ internal val SCIENCE_THEMES: List<ScienceTheme> = listOf(
     ),
     ScienceTheme(
         "science_light", "Science Light", "light_pink",
-        "mozkey_theme_spec_light", "mozkey_theme_title_light", 0xFF1C3177L,
+        "panta_theme_spec_light", "panta_theme_title_light", 0xFF1C3177L,
         mapOf(
             "default_keyboard_background_secondary_color" to 0xFFDCE2EEL,
             "default_keyboard_background_primary_color" to 0xFFF2F4F9L,
@@ -63,7 +63,7 @@ internal val SCIENCE_THEMES: List<ScienceTheme> = listOf(
     ),
     ScienceTheme(
         "science_paper", "Science Paper", "light_pink",
-        "mozkey_theme_spec_paper", "mozkey_theme_title_paper", 0xFF1C3177L,
+        "panta_theme_spec_paper", "panta_theme_title_paper", 0xFF1C3177L,
         mapOf(
             "default_keyboard_background_secondary_color" to 0xFFE9EDF6L,
             "default_keyboard_background_primary_color" to 0xFFFFFFFFL,
@@ -78,7 +78,7 @@ internal val SCIENCE_THEMES: List<ScienceTheme> = listOf(
     ),
     ScienceTheme(
         "science_midnight", "Science Midnight", "blue",
-        "mozkey_theme_spec_midnight", "mozkey_theme_title_midnight", 0xFF7F96C2L,
+        "panta_theme_spec_midnight", "panta_theme_title_midnight", 0xFF7F96C2L,
         mapOf(
             "default_keyboard_background_secondary_color" to 0xFF08102AL,
             "default_keyboard_background_primary_color" to 0xFF0D1838L,
@@ -95,7 +95,7 @@ internal val SCIENCE_THEMES: List<ScienceTheme> = listOf(
     ),
     ScienceTheme(
         "science_ink", "Science Ink", "blue",
-        "mozkey_theme_spec_ink", "mozkey_theme_title_ink", 0xFFF7BB25L,
+        "panta_theme_spec_ink", "panta_theme_title_ink", 0xFFF7BB25L,
         mapOf(
             "default_keyboard_background_secondary_color" to 0xFF03060FL,
             "default_keyboard_background_primary_color" to 0xFF070B18L,
