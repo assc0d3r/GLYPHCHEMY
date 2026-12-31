@@ -2166,7 +2166,9 @@ public final class RamblerEnhancementsActivity extends Activity {
         }
         addGroupToParent(contentContainer, defGroup);
 
-        if (RamblerDynamicConfig.FEATURE_SCRIPT_OUTPUT) {
+        if (RamblerDynamicConfig.FEATURE_SCRIPT_OUTPUT
+                || RamblerDynamicConfig.FEATURE_SCRIPT_POLICY
+                || RamblerDynamicConfig.FEATURE_PHONETIC_ENGINE) {
             addSectionHeader(contentContainer, "Rambler output script");
             LinearLayout scriptGroup = RamblerUiKit.createCardGroup(this, false);
             addGroupToggleRow(
@@ -2183,6 +2185,143 @@ public final class RamblerEnhancementsActivity extends Activity {
                             refreshUiPreservingScroll();
                         }
                     });
+            if (RamblerDynamicConfig.FEATURE_SCRIPT_POLICY) {
+                String policyMode = RamblerEnhancementsSettings.readScriptPolicyMode(this);
+                addGroupToggleRow(
+                        scriptGroup,
+                        "script_policy_native",
+                        "Native Indic script preservation",
+                        "AUTO",
+                        "Keep Hindi and other Indic languages in their native script (Devanagari "
+                                + "for Hindi) and keep English words in Latin script. Auto mode "
+                                + "already does this when a native Indic language is enabled.",
+                        RamblerEnhancementsSettings.SCRIPT_POLICY_NATIVE.equals(policyMode),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writeScriptPolicyMode(
+                                    this,
+                                    checked
+                                            ? RamblerEnhancementsSettings.SCRIPT_POLICY_NATIVE
+                                            : RamblerEnhancementsSettings.SCRIPT_POLICY_AUTO)) {
+                                showToast("Couldn't save the script policy.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "script_policy_hinglish",
+                        "Romanized Hinglish output",
+                        "",
+                        "Transcribe Hindi and other Indic speech in Romanized Latin script "
+                                + "(Hinglish) instead of native scripts.",
+                        RamblerEnhancementsSettings.SCRIPT_POLICY_HINGLISH.equals(policyMode),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writeScriptPolicyMode(
+                                    this,
+                                    checked
+                                            ? RamblerEnhancementsSettings.SCRIPT_POLICY_HINGLISH
+                                            : RamblerEnhancementsSettings.SCRIPT_POLICY_AUTO)) {
+                                showToast("Couldn't save the script policy.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "script_policy_english",
+                        "English / Latin only output",
+                        "",
+                        "Keep all output in English/ASCII Latin script and phonetically "
+                                + "Romanize any Indic words. Never emits Devanagari or other "
+                                + "Indic Unicode script.",
+                        RamblerEnhancementsSettings.SCRIPT_POLICY_ENGLISH.equals(policyMode),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writeScriptPolicyMode(
+                                    this,
+                                    checked
+                                            ? RamblerEnhancementsSettings.SCRIPT_POLICY_ENGLISH
+                                            : RamblerEnhancementsSettings.SCRIPT_POLICY_AUTO)) {
+                                showToast("Couldn't save the script policy.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "script_policy_off",
+                        "Disable script policy",
+                        "",
+                        "Leave Gboard's stock Hinglish override rule unchanged.",
+                        RamblerEnhancementsSettings.SCRIPT_POLICY_OFF.equals(policyMode),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writeScriptPolicyMode(
+                                    this,
+                                    checked
+                                            ? RamblerEnhancementsSettings.SCRIPT_POLICY_OFF
+                                            : RamblerEnhancementsSettings.SCRIPT_POLICY_AUTO)) {
+                                showToast("Couldn't save the script policy.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+            }
+            if (RamblerDynamicConfig.FEATURE_PHONETIC_ENGINE) {
+                addGroupToggleRow(
+                        scriptGroup,
+                        "phonetic_engine_enabled",
+                        "Phonetic & multilingual engine",
+                        "",
+                        "Normalize Devanagari and mixed Hindi/English text (Unicode NFC) after "
+                                + "dictation. Applies to committed dictation text and skips "
+                                + "password and incognito fields.",
+                        RamblerEnhancementsSettings.readPhoneticEngineEnabled(this),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writePhoneticEngineEnabled(this, checked)) {
+                                showToast("Couldn't save the phonetic engine preference.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "phonetic_hinglish_to_devanagari",
+                        "Hinglish → Devanagari",
+                        "",
+                        "Transliterate Romanized Hindi (Hinglish) words into Devanagari while "
+                                + "keeping common English words, URLs, emails, #hashtags and "
+                                + "@handles in Latin script.",
+                        RamblerEnhancementsSettings.readPhoneticHinglishToDevanagari(this),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writePhoneticHinglishToDevanagari(
+                                    this, checked)) {
+                                showToast("Couldn't save the phonetic engine preference.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "phonetic_devanagari_to_hinglish",
+                        "Devanagari → Hinglish",
+                        "",
+                        "Romanize Devanagari words into Latin Hinglish.",
+                        RamblerEnhancementsSettings.readPhoneticDevanagariToHinglish(this),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writePhoneticDevanagariToHinglish(
+                                    this, checked)) {
+                                showToast("Couldn't save the phonetic engine preference.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+                addGroupToggleRow(
+                        scriptGroup,
+                        "phonetic_devanagari_digits",
+                        "Devanagari digits",
+                        "",
+                        "Convert numbers in Devanagari text to Devanagari numerals (०-९).",
+                        RamblerEnhancementsSettings.readPhoneticDevanagariDigits(this),
+                        checked -> {
+                            if (!RamblerEnhancementsSettings.writePhoneticDevanagariDigits(
+                                    this, checked)) {
+                                showToast("Couldn't save the phonetic engine preference.");
+                                refreshUiPreservingScroll();
+                            }
+                        });
+            }
             addGroupToParent(contentContainer, scriptGroup);
         }
 

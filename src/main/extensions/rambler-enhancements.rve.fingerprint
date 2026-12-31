@@ -1,3 +1,3 @@
 # Fingerprint of the sources compiled into this dex; refresh with
 # ./tools/build-extension.sh --update (or --write on this script).
-a039b51ce206f9d43be0e27b51510b36fe1c5f2a45c1c84abc62c4084dba2bd8  rambler-enhancements.rve  (84 source files, LF, path-sorted)
+34ec7eafea5c1e05b6679588d08625d223d612b9a3d0fd74ed3ba557bc2e4736  rambler-enhancements.rve  (85 source files, LF, path-sorted)

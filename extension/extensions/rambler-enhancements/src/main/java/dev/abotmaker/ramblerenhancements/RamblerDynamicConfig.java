@@ -34,6 +34,8 @@ public final class RamblerDynamicConfig {
     public static boolean FEATURE_UNLIMITED_UNDO = false;
     public static boolean FEATURE_ROW_SWIPE_UNDO = false;
     public static boolean FEATURE_ACCESSIBILITY_MENU_FIX = false;
+    public static boolean FEATURE_SCRIPT_POLICY = false;
+    public static boolean FEATURE_PHONETIC_ENGINE = false;
 
     // Patch targets that could not be fingerprinted and fell back to defaults or stayed off
     public static String UNDO_EXTENSION_CLASS = "ryr";

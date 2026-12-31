@@ -134,6 +134,23 @@ public final class RamblerEnhancementsSettings {
             "pref_rambler_minimize_keyboard_button";
     private static final String PREF_KEY_PREFER_NATIVE_INDIC_SCRIPT =
             "pref_rambler_prefer_native_indic_script";
+    public static final String PREF_KEY_SCRIPT_POLICY_MODE =
+            "pref_rambler_script_policy_mode";
+    public static final String SCRIPT_POLICY_AUTO = "auto";
+    public static final String SCRIPT_POLICY_NATIVE = "native";
+    public static final String SCRIPT_POLICY_HINGLISH = "hinglish";
+    public static final String SCRIPT_POLICY_ENGLISH = "english";
+    public static final String SCRIPT_POLICY_OFF = "off";
+    public static final String DEFAULT_SCRIPT_POLICY_MODE = SCRIPT_POLICY_AUTO;
+    public static final String PREF_KEY_PHONETIC_ENGINE_ENABLED =
+            "pref_rambler_phonetic_engine_enabled";
+    public static final String PREF_KEY_PHONETIC_HINGLISH_TO_DEVANAGARI =
+            "pref_rambler_phonetic_hinglish_to_devanagari";
+    public static final String PREF_KEY_PHONETIC_DEVANAGARI_TO_HINGLISH =
+            "pref_rambler_phonetic_devanagari_to_hinglish";
+    public static final String PREF_KEY_PHONETIC_DEVANAGARI_DIGITS =
+            "pref_rambler_phonetic_devanagari_digits";
+    public static final boolean DEFAULT_PHONETIC_ENGINE_ENABLED = true;
     public static final String PREF_KEY_AUTO_LEARN_FIXES =
             "pref_rambler_auto_learn_fixes";
     public static final String PREF_KEY_AUTO_LEARN_TOAST =
@@ -794,6 +811,65 @@ public final class RamblerEnhancementsSettings {
 
     public static boolean readPreferNativeIndicScript(Context context) {
         return readDedicatedBoolean(context, PREF_KEY_PREFER_NATIVE_INDIC_SCRIPT, false);
+    }
+
+    public static String normalizeScriptPolicyMode(String raw) {
+        if (raw == null) return DEFAULT_SCRIPT_POLICY_MODE;
+        String value = raw.trim().toLowerCase(java.util.Locale.ROOT);
+        switch (value) {
+            case SCRIPT_POLICY_NATIVE:
+            case SCRIPT_POLICY_HINGLISH:
+            case SCRIPT_POLICY_ENGLISH:
+            case SCRIPT_POLICY_OFF:
+            case SCRIPT_POLICY_AUTO:
+                return value;
+            default:
+                return DEFAULT_SCRIPT_POLICY_MODE;
+        }
+    }
+
+    public static String readScriptPolicyMode(Context context) {
+        String raw = readDedicatedString(
+                context, PREF_KEY_SCRIPT_POLICY_MODE, DEFAULT_SCRIPT_POLICY_MODE);
+        return normalizeScriptPolicyMode(raw);
+    }
+
+    public static boolean writeScriptPolicyMode(Context context, String mode) {
+        return writeDedicatedString(
+                context, PREF_KEY_SCRIPT_POLICY_MODE, normalizeScriptPolicyMode(mode));
+    }
+
+    public static boolean readPhoneticEngineEnabled(Context context) {
+        return readDedicatedBoolean(
+                context, PREF_KEY_PHONETIC_ENGINE_ENABLED, DEFAULT_PHONETIC_ENGINE_ENABLED);
+    }
+
+    public static boolean writePhoneticEngineEnabled(Context context, boolean enabled) {
+        return writeDedicatedBoolean(context, PREF_KEY_PHONETIC_ENGINE_ENABLED, enabled);
+    }
+
+    public static boolean readPhoneticHinglishToDevanagari(Context context) {
+        return readDedicatedBoolean(context, PREF_KEY_PHONETIC_HINGLISH_TO_DEVANAGARI, false);
+    }
+
+    public static boolean writePhoneticHinglishToDevanagari(Context context, boolean enabled) {
+        return writeDedicatedBoolean(context, PREF_KEY_PHONETIC_HINGLISH_TO_DEVANAGARI, enabled);
+    }
+
+    public static boolean readPhoneticDevanagariToHinglish(Context context) {
+        return readDedicatedBoolean(context, PREF_KEY_PHONETIC_DEVANAGARI_TO_HINGLISH, false);
+    }
+
+    public static boolean writePhoneticDevanagariToHinglish(Context context, boolean enabled) {
+        return writeDedicatedBoolean(context, PREF_KEY_PHONETIC_DEVANAGARI_TO_HINGLISH, enabled);
+    }
+
+    public static boolean readPhoneticDevanagariDigits(Context context) {
+        return readDedicatedBoolean(context, PREF_KEY_PHONETIC_DEVANAGARI_DIGITS, false);
+    }
+
+    public static boolean writePhoneticDevanagariDigits(Context context, boolean enabled) {
+        return writeDedicatedBoolean(context, PREF_KEY_PHONETIC_DEVANAGARI_DIGITS, enabled);
     }
 
     public static boolean readDictationHapticsEnabled(Context context) {

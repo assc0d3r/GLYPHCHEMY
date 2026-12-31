@@ -172,6 +172,8 @@ internal enum class RamblerFeature {
     ROW_SWIPE_UNDO,
     UNLIMITED_UNDO,
     ACCESSIBILITY_MENU_FIX,
+    SCRIPT_POLICY,
+    PHONETIC_ENGINE,
 }
 
 internal class RamblerPatchRunState {
@@ -185,6 +187,8 @@ internal class RamblerPatchRunState {
     var prefLaunchTargets: PreferenceLaunchTargets? = null
     var sessionBundleTargets: SessionBundleTargets? = null
     var scriptOutputHooked: Boolean = false
+    var scriptPolicyRuleHooked: Boolean = false
+    var phoneticEngineHookInstalled: Boolean = false
     var minimizeKeyboardButtonHooked: Boolean = false
     var rotationGraceHooked: Boolean = false
     var collapsedWidgetThemeTargets: CollapsedWidgetThemeTargets? = null
@@ -307,10 +311,15 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
             val sessionBundle = RamblerDynamicResolver.resolveSessionBundleTargets(agentic.extensionClass)
             state.sessionBundleTargets = sessionBundle
             installPerAppCustomInstructionHook(sessionBundle)
+        }
+        if (RamblerFeature.CUSTOM_INSTRUCTIONS in state.selectedFeatures ||
+            RamblerFeature.SCRIPT_POLICY in state.selectedFeatures
+        ) {
             val scriptOutput = RamblerDynamicResolver.resolveScriptOutputTarget(this)
             if (scriptOutput != null) {
                 installScriptOutputHook(scriptOutput)
                 state.scriptOutputHooked = true
+                if (scriptOutput.ruleInsertIndex != null) state.scriptPolicyRuleHooked = true
                 RamblerDynamicResolver.resolveScriptSpeechLocaleTarget(this)
                     ?.let(::installScriptSpeechLocaleHook)
             }
@@ -318,7 +327,8 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
 
         val needsActivateHook =
             RamblerFeature.CUSTOM_INSTRUCTIONS in state.selectedFeatures ||
-                RamblerFeature.PRODUCTIVITY_TOOLS in state.selectedFeatures
+                RamblerFeature.PRODUCTIVITY_TOOLS in state.selectedFeatures ||
+                RamblerFeature.PHONETIC_ENGINE in state.selectedFeatures
         if (needsActivateHook) {
             val agentic = state.agenticTargets ?: RamblerDynamicResolver.resolveAgenticExtension(this)
                 .also { state.agenticTargets = it }
@@ -328,7 +338,8 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
         }
 
         val needsCommitPipeline =
-            RamblerFeature.PRODUCTIVITY_TOOLS in state.selectedFeatures
+            RamblerFeature.PRODUCTIVITY_TOOLS in state.selectedFeatures ||
+                RamblerFeature.PHONETIC_ENGINE in state.selectedFeatures
         if (needsCommitPipeline) {
             val agentic = state.agenticTargets ?: RamblerDynamicResolver.resolveAgenticExtension(this)
                 .also { state.agenticTargets = it }
@@ -338,28 +349,33 @@ internal val ramblerSharedExtensionPatch = bytecodePatch(
             val pipelineTargets = RamblerDynamicResolver.resolveCommitPipelineTargets(this, spacing)
             state.commitPipelineTargets = pipelineTargets
             installCommitPipelineHook(pipelineTargets)
-            val lifecycleTargets = RamblerDynamicResolver.resolveVoiceLifecycleTargets(
-                this,
-                agentic.extensionClass,
-            )
-            state.voiceLifecycleTargets = lifecycleTargets
-            installVoiceLifecycleStatsHooks(lifecycleTargets)
-            val learnedTargets = RamblerDynamicResolver.resolveLearnedFixesTargets(
-                this,
-                agentic.extensionClass,
-            )
-            state.learnedFixesTargets = learnedTargets
-            installLearnedFixesHooks(learnedTargets)
-            state.rotationGraceHooked = installRamblerRotationHooks(this, agentic.extensionClass)
-            val minimizeTargets = RamblerDynamicResolver.resolveRamblerMinimizeButtonTargets(this)
-            if (minimizeTargets != null) {
-                installRamblerMinimizeButtonHooks(minimizeTargets)
-                state.minimizeKeyboardButtonHooked = true
-                val collapsedThemeTargets =
-                    RamblerDynamicResolver.resolveCollapsedWidgetThemeTargets(this)
-                if (collapsedThemeTargets != null) {
-                    state.collapsedWidgetThemeTargets = collapsedThemeTargets
-                    installCollapsedWidgetThemeHook(collapsedThemeTargets)
+            if (RamblerFeature.PHONETIC_ENGINE in state.selectedFeatures) {
+                state.phoneticEngineHookInstalled = true
+            }
+            if (RamblerFeature.PRODUCTIVITY_TOOLS in state.selectedFeatures) {
+                val lifecycleTargets = RamblerDynamicResolver.resolveVoiceLifecycleTargets(
+                    this,
+                    agentic.extensionClass,
+                )
+                state.voiceLifecycleTargets = lifecycleTargets
+                installVoiceLifecycleStatsHooks(lifecycleTargets)
+                val learnedTargets = RamblerDynamicResolver.resolveLearnedFixesTargets(
+                    this,
+                    agentic.extensionClass,
+                )
+                state.learnedFixesTargets = learnedTargets
+                installLearnedFixesHooks(learnedTargets)
+                state.rotationGraceHooked = installRamblerRotationHooks(this, agentic.extensionClass)
+                val minimizeTargets = RamblerDynamicResolver.resolveRamblerMinimizeButtonTargets(this)
+                if (minimizeTargets != null) {
+                    installRamblerMinimizeButtonHooks(minimizeTargets)
+                    state.minimizeKeyboardButtonHooked = true
+                    val collapsedThemeTargets =
+                        RamblerDynamicResolver.resolveCollapsedWidgetThemeTargets(this)
+                    if (collapsedThemeTargets != null) {
+                        state.collapsedWidgetThemeTargets = collapsedThemeTargets
+                        installCollapsedWidgetThemeHook(collapsedThemeTargets)
+                    }
                 }
             }
         }
@@ -837,6 +853,20 @@ internal fun installAtMentionLifecycleHooksOnClass(
 }
 
 internal fun installScriptOutputHook(target: ScriptOutputTarget) {
+    val ruleInsertIndex = target.ruleInsertIndex
+    val ruleRegister = target.ruleRegister
+    val languagesRegister = target.languagesRegister
+    if (ruleInsertIndex != null && ruleRegister != null && languagesRegister != null) {
+        // Choose the language-requirements rule from the enabled languages and the user's
+        // Script Policy mode before Gboard substitutes {HINGLISH_OVERRIDE_RULE}.
+        target.method.addInstructions(
+            ruleInsertIndex + 1,
+            """
+            invoke-static {v$ruleRegister, v$languagesRegister}, $SCRIPT_OUTPUT_TYPE->selectOverrideRule(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v$ruleRegister
+            """.trimIndent(),
+        )
+    }
     val register = "v${target.templateRegister}"
     target.method.addInstructions(
         target.insertIndex,
@@ -1647,6 +1677,14 @@ internal fun rewriteDynamicConfigClinitOnClass(
     )
     putBool("FEATURE_UNLIMITED_UNDO", RamblerFeature.UNLIMITED_UNDO in state.selectedFeatures)
     putBool("FEATURE_ACCESSIBILITY_MENU_FIX", RamblerFeature.ACCESSIBILITY_MENU_FIX in state.selectedFeatures)
+    putBool(
+        "FEATURE_SCRIPT_POLICY",
+        RamblerFeature.SCRIPT_POLICY in state.selectedFeatures && state.scriptPolicyRuleHooked,
+    )
+    putBool(
+        "FEATURE_PHONETIC_ENGINE",
+        RamblerFeature.PHONETIC_ENGINE in state.selectedFeatures && state.phoneticEngineHookInstalled,
+    )
     putBool("FEATURE_LIVE_PREVIEW", state.livePreviewHooked)
     putBool("FEATURE_MINIMIZE_KEYBOARD_BUTTON", state.minimizeKeyboardButtonHooked)
     putBool("FEATURE_ROTATION_GRACE", state.rotationGraceHooked)
@@ -2095,6 +2133,14 @@ internal val gboardUnlimitedUndoResourcePatch = ramblerFeatureSelectionResourceP
 internal val gboardFeaturesMenuAccessibilityResourcePatch = ramblerFeatureSelectionResourcePatch(
     RamblerFeature.ACCESSIBILITY_MENU_FIX,
     "Expose TalkBack Features Menu Focus fix inside Rambler Enhancements.",
+)
+internal val ramblerScriptPolicyResourcePatch = ramblerFeatureSelectionResourcePatch(
+    RamblerFeature.SCRIPT_POLICY,
+    "Expose Rambler Script Policy controls inside Rambler Enhancements.",
+)
+internal val ramblerPhoneticEngineResourcePatch = ramblerFeatureSelectionResourcePatch(
+    RamblerFeature.PHONETIC_ENGINE,
+    "Expose Rambler Phonetic & Multilingual Engine controls inside Rambler Enhancements.",
 )
 
 internal const val DRAWABLE_ICON_HUB = "@drawable/ic_rambler_enh_hub"

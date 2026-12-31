@@ -141,6 +141,9 @@ internal data class ScriptOutputTarget(
     val method: MutableMethod,
     val insertIndex: Int,
     val templateRegister: Int,
+    val ruleInsertIndex: Int? = null,
+    val ruleRegister: Int? = null,
+    val languagesRegister: Int? = null,
 )
 
 internal data class RamblerToolbarFlagReadSite(
@@ -832,7 +835,45 @@ internal object RamblerDynamicResolver {
 
         // This is the intermediate template after screen-context selection and before any
         // draft or preference text is interpolated. The original template stays intact for retries.
-        return ScriptOutputTarget(method, index, templateRegister)
+        val ruleRegister = (instructions.getOrNull(index + 1) as? OneRegisterInstruction)?.registerA
+        val languagesRegister = run {
+            val languagesIndex = instructions.indices.firstOrNull {
+                it > index && stringAt(it) == "{ENABLED_LANGUAGES}"
+            } ?: return@run null
+            val invoke = instructions.getOrNull(languagesIndex + 1) as? FiveRegisterInstruction
+                ?: return@run null
+            val ref = (invoke as? ReferenceInstruction)?.reference as? MethodReference
+                ?: return@run null
+            if (invoke.opcode != Opcode.INVOKE_VIRTUAL ||
+                ref.definingClass != "Ljava/lang/String;" || ref.name != "replace" ||
+                ref.parameterTypes.map { it.toString() } !=
+                    listOf("Ljava/lang/CharSequence;", "Ljava/lang/CharSequence;") ||
+                ref.returnType != "Ljava/lang/String;"
+            ) return@run null
+            val register = invoke.registerE
+            if ((instructions.getOrNull(languagesIndex) as? OneRegisterInstruction)?.registerA !=
+                invoke.registerD
+            ) return@run null
+            // The enabled-languages string must stay live until it is substituted into the prompt.
+            if ((index + 2 until languagesIndex).any { instructions[it].gboardWritesRegister(register) }) {
+                return@run null
+            }
+            register
+        }
+        return if (ruleRegister != null && languagesRegister != null &&
+            ruleRegister <= 15 && languagesRegister <= 15
+        ) {
+            ScriptOutputTarget(
+                method = method,
+                insertIndex = index,
+                templateRegister = templateRegister,
+                ruleInsertIndex = index + 1,
+                ruleRegister = ruleRegister,
+                languagesRegister = languagesRegister,
+            )
+        } else {
+            ScriptOutputTarget(method, index, templateRegister)
+        }
     }
 
     fun resolveScriptSpeechLocaleTarget(context: BytecodePatchContext): ScriptSpeechLocaleTarget? {

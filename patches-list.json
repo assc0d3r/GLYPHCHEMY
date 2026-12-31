@@ -2793,6 +2793,36 @@
         ]
       },
       "options": []
+    },
+    {
+      "name": "Rambler Phonetic & Multilingual Engine",
+      "description": "Deterministic post-ASR phonetic and multilingual engine for English, Hindi/Devanagari and Hinglish voice typing. Normalizes Devanagari and mixed-script text (Unicode NFC), optionally transliterates Romanized Hinglish words into Devanagari (keeping common English words in Latin script), optionally romanizes Devanagari into Hinglish, and optionally converts digits to Devanagari numerals for Devanagari text. Preserves URLs, emails, #hashtags and @handles and bypasses sensitive fields. Controls live in Rambler Enhancements > Rambler output script.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Rambler Script Policy",
+      "description": "Controls the script rule used by Gboard Rambler / Jetson Lite cleanup prompts for English, Hindi/Devanagari and Hinglish. Auto mode preserves native Indic scripts (Devanagari for Hindi) when a native Indic language is enabled, keeps Romanized Hinglish when only a Latin-script Indic variant (such as hi-Latn) is enabled, and drops the Hinglish override when no Indic language is enabled. Additional modes force native Indic script preservation, Romanized Hinglish, or strict English/Latin output. Controls live in Rambler Enhancements > Rambler output script.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.5.4.993608717-release-arm64-v8a",
+          "18.8.1.1022711984-arm64-v8a",
+          "18.8.3.1022711984-arm64-v8a",
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
     }
   ]
 }
