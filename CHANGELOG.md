@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.3.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.2.0...v2.3.0) (2026-12-31)
+
+### Features
+
+* **zboard:** port v3.2.1, v3.2.2 and v3.2.4 to Gboard 18.8.3 ([110ae12](https://github.com/assc0d3r/GLYPHCHEMY/commit/110ae124534194db762fe339508021070f57f75c))
+
 ## [2.2.0](https://github.com/assc0d3r/GLYPHCHEMY/compare/v2.1.1...v2.2.0) (2026-12-31)
 
 ### Features
